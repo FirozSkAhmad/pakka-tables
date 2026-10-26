@@ -1,0 +1,13 @@
+{
+  "name": "pakka-tables-ad",
+  "version": "1.0.0",
+  "description": "Renders the Pakka Tables promo video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash make.sh"
+  },
+  "dependencies": {
+    "playwright-core": "^1.63.0"
+  }
+}
