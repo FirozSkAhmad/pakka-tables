@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_bg">#1F2E78</color>
+    <color name="paper">#FBF6F4</color>
+    <color name="paper_dark">#14151D</color>
+    <color name="nav_legacy">#221F2A</color>
+</resources>
