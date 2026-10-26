@@ -1,0 +1,2468 @@
+<title>Pakka Tables</title>
+<meta name="theme-color" content="#1F2E78">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@500;600&family=Kalam:wght@700&display=swap">
+<style>
+:root{
+  --paper:#FBF6F4;
+  --paper-2:#F3E8E5;
+  --card:#FFFFFF;
+  --line:#EBD8D5;
+  --print:#D35F6B;
+  --print-soft:#EDBFC3;
+  --print-text:#AE3C49;
+  --ink:#1F2E78;
+  --on-ink:#FFFFFF;
+  --ink-wash:#E9ECF9;
+  --sheet:#FFFFFF; --sheet-line:#E6D2CE; --scrim:rgba(30,18,26,.5);
+  --text:#221F2A;
+  --muted:#6C6571;
+  --ok:#137A52;
+  --ok-wash:#E2F3EA;
+  --bad:#C0392B;
+  --bad-wash:#FBE6E2;
+  --on-bad:#FFFFFF;
+  --l1:#D5462E; --l2:#EFA93F; --l3:#8FA5EA; --l4:#1F2E78;
+  --on-l1:#FFFFFF; --on-l2:#2B1A00; --on-l3:#101B4D; --on-l4:#FFFFFF;
+  --shadow:0 1px 0 rgba(90,35,45,.05),0 10px 24px -16px rgba(90,35,45,.35);
+  --f-ui:"Bricolage Grotesque",ui-sans-serif,"Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --f-hand:"Kalam","Segoe Print","Bradley Hand",cursive;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#14151D; --paper-2:#1C1E29; --card:#212330; --line:#34303C;
+    --print:#E47F8A; --print-soft:#5E3E48; --print-text:#F19CA5;
+    --ink:#A8B7FF; --on-ink:#10142D; --ink-wash:#252B4B; --sheet:#292B3B; --sheet-line:#454258; --scrim:rgba(3,4,10,.72);
+    --text:#EEEBF2; --muted:#A49DAA;
+    --ok:#55CC93; --ok-wash:#163327; --bad:#FF8674; --bad-wash:#3C1E1B; --on-bad:#2A0B07;
+    --l1:#E6644D; --l2:#E5AD4E; --l3:#5D73C8; --l4:#A8B7FF;
+    --on-l1:#1E0804; --on-l2:#241600; --on-l3:#FFFFFF; --on-l4:#10142D;
+    --shadow:0 1px 0 rgba(0,0,0,.25),0 10px 24px -16px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14151D; --paper-2:#1C1E29; --card:#212330; --line:#34303C;
+  --print:#E47F8A; --print-soft:#5E3E48; --print-text:#F19CA5;
+  --ink:#A8B7FF; --on-ink:#10142D; --ink-wash:#252B4B; --sheet:#292B3B; --sheet-line:#454258; --scrim:rgba(3,4,10,.72);
+  --text:#EEEBF2; --muted:#A49DAA;
+  --ok:#55CC93; --ok-wash:#163327; --bad:#FF8674; --bad-wash:#3C1E1B; --on-bad:#2A0B07;
+  --l1:#E6644D; --l2:#E5AD4E; --l3:#5D73C8; --l4:#A8B7FF;
+  --on-l1:#1E0804; --on-l2:#241600; --on-l3:#FFFFFF; --on-l4:#10142D;
+  --shadow:0 1px 0 rgba(0,0,0,.25),0 10px 24px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--text);font:400 16px/1.45 var(--f-ui);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance}
+p,dl,dd{margin:0}
+ol,ul{margin:0;padding:0;list-style:none}
+svg{display:block}
+
+.label{font:600 11.5px/1.2 var(--f-mono);text-transform:uppercase;letter-spacing:.09em;color:var(--print-text)}
+.hand{font-family:var(--f-hand);font-weight:700;color:var(--ink)}
+.scrawl{font-family:var(--f-hand);font-weight:700;color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px;font-size:1.12em}
+.fine{font-size:13px;color:var(--muted);line-height:1.45}
+.note{font-size:14px;color:var(--print-text)}
+
+/* ---------- shell ---------- */
+.wrap{max-width:540px;margin-inline:auto;padding-inline:16px;padding-block:14px calc(100px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font:700 18px/1 var(--f-ui);box-shadow:0 0 0 3px var(--paper),0 0 0 4.5px var(--print)}
+h1{font-size:25px;font-weight:800;letter-spacing:-.025em;font-variation-settings:"opsz" 48}
+.icon-btn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--muted);flex:none}
+.icon-btn:hover{background:var(--paper-2);color:var(--text)}
+.icon-btn svg{width:22px;height:22px}
+.tagline{color:var(--muted);font-size:15.5px;max-width:42ch;margin-top:-12px}
+.tagline .hand{font-size:1.1em;white-space:nowrap}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.block{display:grid;gap:12px}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.links{display:flex;gap:16px}
+.link{color:var(--ink);font-weight:600;font-size:14px;padding:6px 0}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- summary ---------- */
+.summary{display:grid;gap:14px}
+.sum-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 18px;flex-wrap:wrap}
+.big{font-size:46px;font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;font-variation-settings:"opsz" 96;margin-top:6px}
+.big .of{font-size:18px;font-weight:600;color:var(--muted);margin-left:6px;letter-spacing:0}
+.sum-stats{display:flex;gap:18px}
+.sum-stats div{display:grid;gap:3px}
+.sum-stats dt{font:500 10.5px/1.2 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.sum-stats dd{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.levelbar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--paper-2)}
+.levelbar span{height:100%;box-shadow:inset -2px 0 0 var(--card)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--print-soft);display:inline-block;flex:none}
+
+.lv0{background:transparent}
+.lv1{background:var(--l1);border-color:var(--l1)!important;color:var(--on-l1)!important}
+.lv2{background:var(--l2);border-color:var(--l2)!important;color:var(--on-l2)!important}
+.lv3{background:var(--l3);border-color:var(--l3)!important;color:var(--on-l3)!important}
+.lv4{background:var(--l4);border-color:var(--l4)!important;color:var(--on-l4)!important}
+
+/* ---------- table picker (OMR bubbles) ---------- */
+.bubbles{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:9px 6px}
+/* Practice → Tables: a row button, then that row's five tables */
+.tpick{display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:9px 8px;align-items:center}
+.tblock{min-width:64px;min-height:36px;padding:0 10px;border-radius:99px;border:1.5px solid var(--line);font:600 13px/1 var(--f-mono);color:var(--print-text);white-space:nowrap;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s,border-color .15s}
+.tblock[aria-pressed="true"]{background:var(--ink-wash);border-color:var(--ink);color:var(--ink)}
+.tblock[aria-pressed="mixed"]{border-color:var(--ink);color:var(--ink)}
+/* Practice → Squares / Cubes: how far to go today */
+.upto{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.upto.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.upto button{min-height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s,border-color .15s}
+.upto button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink-wash);color:var(--ink)}
+.upto.lens{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#drill-sheet .upto button{background:transparent;border-color:var(--sheet-line)}
+#drill-sheet .upto button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink-wash)}
+.tb{width:100%;max-width:44px;aspect-ratio:1;justify-self:center;border-radius:50%;border:1.8px solid var(--print);color:var(--print-text);font:600 clamp(12px,3.6vw,15px)/1 var(--f-mono);display:grid;place-items:center;font-variant-numeric:tabular-nums;transition:background-color .15s,color .15s,border-color .15s,transform .1s}
+.tb[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.tb:active{transform:scale(.9)}
+
+/* ---------- modes ---------- */
+.modes{display:grid;gap:10px}
+.mode{display:grid;gap:4px;align-content:start;text-align:left;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .12s,border-color .15s}
+.mode:hover:not(:disabled){border-color:var(--print-soft)}
+.mode:active:not(:disabled){transform:scale(.985)}
+.mode:disabled{opacity:.45}
+.mode-title{font-size:18px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mode-desc{color:var(--muted);font-size:14px;line-height:1.4}
+.mode-meta{font:500 12px/1.3 var(--f-mono);color:var(--print-text);margin-top:8px}
+.mode-primary{background:var(--ink);color:var(--on-ink);border-color:var(--ink);padding:20px 18px 18px}
+.mode-primary .mode-title{font-size:23px;font-variation-settings:"opsz" 48}
+.mode-primary .mode-desc{color:var(--on-ink);opacity:.8;font-size:15px}
+.mode-primary .mode-meta{color:var(--on-ink);opacity:.72}
+.go{width:36px;height:36px;border-radius:50%;background:var(--on-ink);color:var(--ink);display:grid;place-items:center;flex:none}
+.go svg{width:18px;height:18px}
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:370px){.mode-row{grid-template-columns:1fr}}
+
+/* ---------- trouble list ---------- */
+.trouble{display:grid;border-top:1px dashed var(--print-soft)}
+.trow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px dashed var(--print-soft)}
+.trow .dot{width:13px;height:13px}
+.teq{font-weight:600;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.teq b{font-weight:800;color:var(--ink)}
+.tnote{font-size:13px;color:var(--muted);text-align:right;line-height:1.3}
+.tnote small{font:500 11px var(--f-mono);color:var(--muted);margin-left:2px}
+.empty{font-size:14.5px;color:var(--muted);padding:14px 16px;border:1px dashed var(--print-soft);border-radius:14px}
+
+/* ---------- buttons ---------- */
+.btn{min-height:52px;border-radius:14px;padding:0 18px;font-weight:700;font-size:16px;border:1.5px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.btn:hover{border-color:var(--print-soft)}
+.btn-primary{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.btn-primary:hover{border-color:var(--ink)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn-danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+.btn-danger.armed{background:var(--bad);color:var(--on-bad)}
+
+/* ---------- learn ---------- */
+.page-title{font-size:25px;font-weight:800;letter-spacing:-.025em}
+.scroller{display:flex;gap:8px;overflow-x:auto;margin-inline:-16px;padding:4px 16px 8px;scrollbar-width:none;scroll-padding-inline:16px}
+.scroller::-webkit-scrollbar{display:none}
+.scroller .tb{width:44px;height:44px;flex:none;max-width:none}
+.learn-card{display:grid;gap:14px}
+.learn-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.learn-head h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.toggle{font-weight:600;font-size:14px;padding:8px 12px;border-radius:99px;border:1.5px solid var(--line);white-space:nowrap}
+.toggle[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.hook{background:var(--ink-wash);border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:15px;line-height:1.45}
+.lrow{display:grid;grid-template-columns:1fr auto 14px;align-items:center;gap:14px;padding:7px 2px;border-bottom:1px dashed var(--print-soft);min-height:52px}
+.lrow:first-child{border-top:1px dashed var(--print-soft)}
+.lq{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.op{color:var(--print);font-weight:500}
+.la{font-family:var(--f-hand);font-weight:700;font-size:30px;line-height:1;color:var(--ink);min-width:2.2ch;text-align:right}
+.la-hidden{width:40px;height:40px;border-radius:50%;border:1.8px dashed var(--print);color:var(--print-text);font:600 15px var(--f-mono);display:grid;place-items:center;justify-self:end}
+.lrow .dot{width:12px;height:12px}
+
+/* ---------- progress ---------- */
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:4px}
+.stat dt{font:500 10.5px/1.2 var(--f-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.stat dd{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sheet-card{display:grid;gap:14px}
+.omr{display:grid;grid-template-columns:2em repeat(10,minmax(0,1fr));gap:5px 4px;align-items:center}
+.omr-col{font:500 10px/1 var(--f-mono);color:var(--print-text);text-align:center;padding-bottom:2px}
+.omr-row{font:600 12px/1 var(--f-mono);color:var(--print-text);text-align:right;padding-right:5px;font-variant-numeric:tabular-nums}
+.ob{width:100%;max-width:36px;aspect-ratio:1;justify-self:center;border-radius:50%;border:1.4px solid var(--print-soft);color:var(--print-text);font:600 clamp(8px,2.35vw,10.5px)/1 var(--f-mono);letter-spacing:-.04em;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.ob.lv0{color:var(--print-text);opacity:.8}
+.ob[aria-pressed="true"]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--text);opacity:1}
+.omr-detail{font-size:14.5px;color:var(--muted);min-height:2.9em;line-height:1.45}
+.omr-detail b{color:var(--text)}
+.omr-sq{grid-template-columns:repeat(10,minmax(0,1fr))}
+.omr-sq .ob{font-size:clamp(10px,3vw,12.5px)}
+
+/* ---------- squares ---------- */
+.pow{font-size:.58em;vertical-align:.62em;line-height:0;margin-left:.03em;font-weight:inherit}
+.q .rt{display:inline-flex;align-items:baseline}
+.q .rt .op{margin-right:.05em}
+.idx{font-size:.42em;vertical-align:1.05em;line-height:0;margin-right:-.3em;font-weight:600}
+.seg-lg label{padding:11px 0;font-size:15.5px}
+.sq-opts{display:grid;gap:16px}
+.scroller .tb.tb-wide{width:auto;padding:0 16px;border-radius:22px;aspect-ratio:auto;white-space:nowrap;font-family:var(--f-ui);font-size:15px}
+
+/* ---------- percent ---------- */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.62em;line-height:1.02;margin:0 .05em;font-variant-numeric:tabular-nums}
+.fr > span:first-child{border-bottom:.075em solid currentColor;padding:0 .14em .05em}
+.fr > span:last-child{padding-top:.05em}
+.fr.sm{font-size:.46em;margin-left:.08em}
+.q .word{font-size:.5em;font-weight:600;color:var(--muted)}
+.q .pc{display:inline-flex;align-items:center}
+.q.multi{flex-wrap:wrap;row-gap:.2em;width:100%}
+.q .brk{flex-basis:100%;height:0}
+.q .qtext{flex-basis:100%;font-size:.4em;font-weight:700;letter-spacing:-.01em;white-space:normal;line-height:1.2;margin-bottom:.15em}
+/* Percentage answers: "." or "/" sits next to 0 where the thumb already is (⌫ stays bottom-left as in
+   tables), and ✓ becomes a full-width bar underneath. Tables keep ⌫ 0 ✓. */
+.keypad .key-sym{display:none;align-items:center;justify-content:center}
+.keypad.dec .key-dot,.keypad.frac .key-slash{display:flex;order:3}
+.keypad.dec [data-k="del"],.keypad.frac [data-k="del"]{order:1}
+.keypad.dec [data-k="0"],.keypad.frac [data-k="0"]{order:2}
+/* the extra row must not push the correction panel off short screens, so these keys scale down a little */
+.keypad.dec .key,.keypad.frac .key{height:clamp(44px,7.2vh,62px)}
+.keypad.dec [data-k="ok"],.keypad.frac [data-k="ok"]{order:4;grid-column:1 / -1;height:clamp(44px,6vh,56px)}
+.key-sym .kl{display:none}
+.key-sym .sym{font-size:34px;font-weight:700;line-height:1}
+.key-dot .sym{font-size:46px;line-height:.4;padding-bottom:14px}
+.key .kl{font-size:15px;font-weight:600;color:var(--muted)}
+.pct-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+.pct-modes input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pct-modes label{display:grid;gap:2px;align-content:start;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
+.pct-modes label.wide{grid-column:1 / -1}
+.pct-modes label b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pct-modes label small{font-size:12.5px;color:var(--muted);line-height:1.3}
+.pct-modes input:checked + label{border-color:var(--ink);background:var(--ink-wash)}
+.pct-modes input:checked + label b{color:var(--ink)}
+.pct-modes input:focus-visible + label{outline:2.5px solid var(--ink);outline-offset:1px}
+.drill-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.drill-modes button{display:grid;gap:2px;align-content:start;text-align:left;padding:11px 12px;border-radius:12px;border:1.5px solid var(--sheet-line);background:transparent;min-width:0;transition:border-color .15s,background-color .15s}
+.drill-modes button.wide{grid-column:1 / -1}
+.drill-modes button b{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.drill-modes button small{font-size:12.5px;color:var(--muted);line-height:1.3}
+.drill-modes button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink-wash)}
+.drill-modes button[aria-pressed="true"] b{color:var(--ink)}
+.fam-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fam-chips button{min-height:38px;padding:0 11px;border-radius:99px;border:1.5px solid var(--sheet-line);font-size:14px;font-weight:600;transition:border-color .15s,background-color .15s,color .15s}
+.fam-chips button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink-wash);color:var(--ink)}
+#drill-sheet{overflow-y:auto;overscroll-behavior:contain}
+#drill-sheet .sheet-inner{padding-bottom:0}
+/* Start stays in reach even when a small screen has to scroll the pop-up */
+.drill-foot{position:sticky;bottom:0;z-index:1;background:var(--sheet);margin-top:-14px;padding:8px 0 18px}
+#drill-go:disabled{opacity:.45}
+#drill-go small{font-size:14px;font-weight:600;opacity:.72}
+.drill-modes button:disabled{opacity:.45}
+#drill-sheet .sheet-head{align-items:flex-start}
+.q .qnote{flex-basis:100%;display:flex;justify-content:center;margin-bottom:12px}
+.q .qnote span{font:700 15px/1.2 var(--f-ui);letter-spacing:0;padding:6px 14px;border-radius:99px;background:var(--ink-wash);color:var(--ink)}
+.q .qnote b{font-weight:800}
+/* a mixed-fraction answer box shaped like 12½: whole number, then a small stacked fraction */
+/* fraction and mixed-fraction answers are drawn as you type them: 1 2 1 / 2 shows as 12½ */
+.box.fx{display:inline-flex;align-items:center;justify-content:center;gap:.06em}
+.box.fx::after{content:none}
+.box .afr{font-size:.56em}
+.box .afr > span{min-width:.75em;text-align:center}
+.ph{color:var(--print-soft)}
+.cur::after{content:"";display:inline-block;width:.07em;height:.82em;margin-left:.05em;vertical-align:-.06em;background:currentColor;animation:blink 1.05s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.fb-row{display:block;margin-top:6px;font-size:19px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+.fb-row .fr{font-size:.7em}
+.la .la-sub{display:block;font-family:var(--f-ui);font-size:13px;font-weight:600;color:var(--muted);line-height:1.2;margin-top:2px}
+.lq .fr{font-size:.66em}
+.ob .fr1{font-size:.92em;letter-spacing:-.06em}
+.ptable-head,.prow{display:grid;grid-template-columns:60px 1fr 1fr 12px;align-items:center;column-gap:8px}
+.ptable-head{font:600 10px/1.2 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:2px 2px 8px}
+.ptable-head span:nth-child(2){text-align:center}
+.ptable-head span:nth-child(3){text-align:right}
+.fam{display:grid;gap:4px;padding-block:12px 4px;border-top:1px dashed var(--print-soft)}
+.fam-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.fam-head h3{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.fam-head .link{font-size:13.5px;padding:4px 0;white-space:nowrap}
+.fam-rule{font-size:14px;color:var(--muted);line-height:1.4;margin-bottom:4px}
+.prow{min-height:50px;padding-block:3px;border-top:1px solid var(--line)}
+.pf{font-size:26px;font-weight:700;line-height:1}
+.pm,.pd,.pboth{font-family:var(--f-hand);font-weight:700;font-size:24px;color:var(--ink);text-align:right;line-height:1.1;white-space:nowrap}
+.pm{text-align:center}
+.pm .fr.sm{font-size:.62em;margin-left:.1em}
+.pboth{grid-column:2 / 4}
+.prow .la-hidden{grid-column:2 / 4;justify-self:end}
+/* 5% steps: two columns as wide as their numbers, then the progress dot at the right edge like the other tables;
+   the space in the middle is 1 + 1/2 + 1/3 times the space on each side */
+.ptable-head.five,.prow.five{grid-template-columns:6fr 53px 11fr 24px 6fr 12px;column-gap:0}
+.prow.five > i{grid-column:6}
+.ptable-head.five span,.prow.five .pp,.prow.five .pfa{justify-self:center;white-space:nowrap}
+.ptable-head.five span:first-child,.prow.five .pp{grid-column:2}
+.ptable-head.five span:nth-child(2),.prow.five .pfa{grid-column:4}
+.pp{font-size:24px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;text-align:center}
+.pfa{font-family:var(--f-hand);font-weight:700;font-size:26px;color:var(--ink);line-height:1;text-align:center}
+.pfa .fr{font-size:.82em}
+.prow.five .la-hidden{grid-column:4;justify-self:center}
+
+/* ---------- tab bar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar-inner{max-width:540px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);padding-inline:8px}
+.tab{display:grid;justify-items:center;gap:3px;padding:9px 4px 10px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.tab svg{width:24px;height:24px}
+.tab[aria-current="page"]{color:var(--ink)}
+
+/* ---------- quiz ---------- */
+.quiz{position:fixed;inset:0;z-index:40;background:var(--paper);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);display:flex;outline:none}
+.quiz-inner{width:100%;max-width:540px;margin:0 auto;padding-inline:16px;display:flex;flex-direction:column;height:100%;min-height:0}
+.quiz-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding-top:8px}
+.quiz-count{text-align:center;font:600 14px/1.2 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.quiz-progress{height:6px;border-radius:99px;background:var(--paper-2);overflow:hidden;margin-top:6px}
+.quiz-progress span{display:block;height:100%;width:0;background:var(--ink);border-radius:inherit;transition:width .3s ease}
+.stage{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding-block:14px;text-align:center}
+@media (max-height:800px){.stage{gap:10px;padding-block:10px}}
+.q{display:flex;align-items:center;justify-content:center;gap:.26em;font-weight:800;letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums;white-space:nowrap;font-variation-settings:"opsz" 96;font-size:72px}
+.q .op{font-weight:500}
+.box{display:inline-block;min-width:2.3em;padding:.06em .14em 0;border:.035em solid var(--print-soft);border-radius:.16em;font-family:var(--f-hand);font-weight:700;color:var(--ink);text-align:center;letter-spacing:0;transition:border-color .15s,color .15s}
+.box.is-empty::after{content:"?";font-family:var(--f-ui);font-weight:500;color:var(--print-soft)}
+.box.ok{border-color:var(--ok);color:var(--ok)}
+.box.bad{border-color:var(--bad);color:var(--bad)}
+.box.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translateX(-.08em)}40%{transform:translateX(.08em)}60%{transform:translateX(-.05em)}80%{transform:translateX(.04em)}}
+.pace{width:min(240px,64%);height:4px;border-radius:99px;background:var(--paper-2);overflow:hidden}
+.pace span{display:block;height:100%;background:var(--ink);transform-origin:left center}
+.pace.run span{animation:pace 3s linear forwards}
+.pace.paused span{animation-play-state:paused}
+@keyframes pace{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.feedback{min-height:1.5em;font-weight:600;font-size:16px;width:100%;display:grid;justify-items:center}
+.fb-ok{color:var(--ok)}
+.fb-bad{color:var(--bad)}
+.fix{display:grid;gap:5px;justify-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;width:100%;max-width:400px;box-shadow:var(--shadow)}
+.fix-you{font-size:14px;color:var(--muted)}
+.fix-eq{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fix-eq b{color:var(--ok)}
+.fix-sub{font-size:15px;color:var(--muted)}
+.fix-sub b{color:var(--ok)}
+.fix-hint{font-size:14.5px;line-height:1.4}
+.fix-do{font:500 12.5px/1.4 var(--f-mono);color:var(--print-text);margin-top:4px}
+.fix-do .link{font:600 13px var(--f-ui);padding:2px 4px}
+
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-block:6px 12px}
+.key{height:clamp(50px,8.4vh,66px);border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 1.5px 0 var(--line);font-size:27px;font-weight:600;font-variant-numeric:tabular-nums;display:grid;place-items:center;user-select:none;-webkit-user-select:none}
+.key:active{background:var(--paper-2);transform:translateY(1px);box-shadow:none}
+.key svg{width:26px;height:26px}
+.key-del{color:var(--muted)}
+.key-ok{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.key-ok:active{background:var(--ink);opacity:.85}
+
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:6px 12px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);min-height:72px;text-align:left;transition:border-color .15s,background-color .15s}
+.opt .bub{width:30px;height:30px;border-radius:50%;border:1.8px solid var(--print);color:var(--print-text);font:600 13px/1 var(--f-mono);display:grid;place-items:center;flex:none;transition:background-color .15s,color .15s,border-color .15s}
+.opt .val{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.opt.picked .bub{background:var(--ink);border-color:var(--ink);color:var(--on-ink);animation:fill .22s ease-out}
+@keyframes fill{from{transform:scale(.6)}to{transform:scale(1)}}
+.opt.right{border-color:var(--ok);background:var(--ok-wash)}
+.opt.right .bub{border-color:var(--ok);color:var(--ok)}
+.opt.right.picked .bub{background:var(--ok);color:var(--card)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-wash)}
+.opt.wrong .val{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
+.opt.wrong.picked .bub{background:var(--bad);border-color:var(--bad);color:var(--on-bad)}
+.options .btn{grid-column:1/-1}
+
+.result{flex:1;min-height:0;overflow-y:auto;display:grid;align-content:start;gap:18px;padding-block:20px 16px}
+.res-head{position:relative;display:grid;gap:6px;padding-right:110px}
+.res-score{font-size:76px;font-weight:800;line-height:.95;letter-spacing:-.045em;font-variant-numeric:tabular-nums;font-variation-settings:"opsz" 96}
+.res-score .of{font-size:20px;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:8px}
+.res-line{font-size:16px;color:var(--muted)}
+.res-line b{color:var(--text)}
+.stamp{position:absolute;right:2px;top:6px;transform:rotate(-9deg);border:2.5px solid var(--print);color:var(--print);box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3.5px var(--print);font:600 12.5px/1.15 var(--f-mono);letter-spacing:.12em;padding:9px 10px;border-radius:8px;text-transform:uppercase;text-align:center;max-width:108px;animation:stamp .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes stamp{from{transform:rotate(-9deg) scale(1.7);opacity:0}to{transform:rotate(-9deg) scale(1);opacity:1}}
+.res-actions{display:grid;gap:10px}
+
+/* ---------- pop-up sheets: they slide up from the bottom edge over a dimmed page ---------- */
+dialog.sheet{border:0;padding:0 0 env(safe-area-inset-bottom,0px);background:var(--sheet);color:var(--text);width:100%;max-width:540px;max-height:calc(100% - 40px);margin:auto auto 0;border-radius:24px 24px 0 0;box-shadow:0 -1px 0 var(--line),0 -18px 44px -18px rgba(0,0,0,.55)}
+dialog.sheet[open]{animation:sheet-up .26s cubic-bezier(.2,.8,.2,1)}
+dialog.sheet::backdrop{background:var(--scrim)}
+dialog.sheet[open]::backdrop{animation:scrim-in .26s ease}
+@keyframes sheet-up{from{transform:translateY(48px);opacity:0}}
+@keyframes scrim-in{from{opacity:0}}
+.sheet-inner{padding:18px 18px 20px;display:grid;gap:20px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between}
+.sheet-head h2{font-size:21px;font-weight:800}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px;min-width:0}
+legend{padding:0;margin-bottom:8px}
+.seg{display:flex;gap:4px;background:var(--paper-2);padding:4px;border-radius:12px;position:relative}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seg label{flex:1;text-align:center;padding:9px 0;border-radius:9px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;color:var(--muted)}
+.seg input:checked + label{background:var(--card);box-shadow:var(--shadow);color:var(--ink)}
+.seg input:focus-visible + label{outline:2.5px solid var(--ink);outline-offset:1px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer}
+.switch-row span{display:grid;gap:1px;font-weight:600}
+.switch-row small{color:var(--muted);font-size:13px;font-weight:400}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:29px;border-radius:99px;background:var(--paper-2);border:1.5px solid var(--line);position:relative;flex:none;cursor:pointer;margin:0;transition:background-color .15s,border-color .15s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.sw:checked{background:var(--ink);border-color:var(--ink)}
+.sw:checked::after{transform:translateX(19px)}
+.sync{font-size:13.5px;color:var(--muted);padding:10px 12px;border-radius:12px;background:var(--paper-2)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .pace.run span{animation:none}
+}
+</style>
+
+<section class="wrap screen" id="scr-practice" aria-labelledby="h-practice">
+  <header class="top">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">×</span><h1 id="h-practice">Pakka Tables</h1></div>
+    <button class="icon-btn" id="btn-settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h3M13 17h7"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg>
+    </button>
+  </header>
+  <p class="tagline">Drill your tables until the answer comes before the doubt. <span class="hand">8 × 6 = 48</span>, every time.</p>
+
+  <section class="card summary" aria-label="Your progress">
+    <div class="sum-row">
+      <div>
+        <div class="label" id="sum-label">Exam-ready facts</div>
+        <div class="big"><span id="sum-ready">0</span><span class="of">/ <span id="sum-total">100</span></span></div>
+      </div>
+      <dl class="sum-stats">
+        <div><dt>Today</dt><dd id="sum-today">0</dd></div>
+        <div><dt>Streak</dt><dd id="sum-streak">0 days</dd></div>
+        <div><dt>Best sprint</dt><dd id="sum-best">–</dd></div>
+      </dl>
+    </div>
+    <div class="levelbar" id="levelbar" aria-hidden="true"></div>
+    <div class="legend" id="legend-home"></div>
+  </section>
+
+  <section class="block" aria-label="What to practise">
+    <div class="seg seg-lg" role="radiogroup" aria-label="What to practise">
+      <input type="radio" name="topic" id="topic-tables" value="tables"><label for="topic-tables">Tables</label>
+      <input type="radio" name="topic" id="topic-squares" value="squares"><label for="topic-squares">Squares</label>
+      <input type="radio" name="topic" id="topic-cubes" value="cubes"><label for="topic-cubes">Cubes</label>
+      <input type="radio" name="topic" id="topic-percent" value="percent"><label for="topic-percent">Percent</label>
+    </div>
+    <div class="block" id="panel-tables">
+      <div class="block-head">
+        <h2 class="label" id="h-pick">Tables to practise</h2>
+        <div class="links"><button class="link" id="sel-all">All</button><button class="link" id="sel-none">Clear</button></div>
+      </div>
+      <div class="tpick" id="table-picker" role="group" aria-labelledby="h-pick"></div>
+      <p class="note" id="sel-note" hidden>Pick at least one table to start a drill.</p>
+      <fieldset>
+        <legend class="label">Ask me</legend>
+        <div class="seg">
+          <input type="radio" name="tb-mode" id="tb-mode-mul" value="mul"><label for="tb-mode-mul">Multiply</label>
+          <input type="radio" name="tb-mode" id="tb-mode-div" value="div"><label for="tb-mode-div">Divide</label>
+          <input type="radio" name="tb-mode" id="tb-mode-mix" value="mix"><label for="tb-mode-mix">Both</label>
+        </div>
+      </fieldset>
+      <p class="fine" id="tb-example"></p>
+    </div>
+    <div class="sq-opts" id="panel-squares" hidden>
+      <fieldset>
+        <legend class="label">Squares up to</legend>
+        <div class="upto" id="sq-upto" role="group" aria-label="Squares up to"></div>
+      </fieldset>
+      <fieldset>
+        <legend class="label">Ask me</legend>
+        <div class="seg">
+          <input type="radio" name="sq-mode" id="sq-mode-root" value="root"><label for="sq-mode-root">Square roots</label>
+          <input type="radio" name="sq-mode" id="sq-mode-power" value="power"><label for="sq-mode-power">Squares</label>
+          <input type="radio" name="sq-mode" id="sq-mode-mix" value="mix"><label for="sq-mode-mix">Both</label>
+        </div>
+      </fieldset>
+      <p class="fine" id="sq-example"></p>
+    </div>
+    <div class="sq-opts" id="panel-cubes" hidden>
+      <fieldset>
+        <legend class="label">Cubes up to</legend>
+        <div class="upto c4" id="cu-upto" role="group" aria-label="Cubes up to"></div>
+      </fieldset>
+      <fieldset>
+        <legend class="label">Ask me</legend>
+        <div class="seg">
+          <input type="radio" name="cu-mode" id="cu-mode-root" value="root"><label for="cu-mode-root">Cube roots</label>
+          <input type="radio" name="cu-mode" id="cu-mode-power" value="power"><label for="cu-mode-power">Cubes</label>
+          <input type="radio" name="cu-mode" id="cu-mode-mix" value="mix"><label for="cu-mode-mix">Both</label>
+        </div>
+      </fieldset>
+      <p class="fine" id="cu-example"></p>
+    </div>
+    <div class="sq-opts" id="panel-percent" hidden>
+      <fieldset>
+        <legend class="label">Practise</legend>
+        <div class="pct-modes">
+          <input type="radio" name="pct-mode" id="pct-mode-mix" value="mix"><label for="pct-mode-mix" class="wide"><b>All mixed</b><small>All six conversions in random order, like the exam</small></label>
+          <input type="radio" name="pct-mode" id="pct-mode-f2d" value="f2d"><label for="pct-mode-f2d"><b>1/8 → 12.5%</b><small>Fraction → Decimal</small></label>
+          <input type="radio" name="pct-mode" id="pct-mode-f2m" value="f2m"><label for="pct-mode-f2m"><b>1/8 → 12½%</b><small>Fraction → Mixed fraction</small></label>
+          <input type="radio" name="pct-mode" id="pct-mode-d2f" value="d2f"><label for="pct-mode-d2f"><b>12.5% → 1/8</b><small>Decimal → Fraction</small></label>
+          <input type="radio" name="pct-mode" id="pct-mode-m2f" value="m2f"><label for="pct-mode-m2f"><b>12½% → 1/8</b><small>Mixed fraction → Fraction</small></label>
+          <input type="radio" name="pct-mode" id="pct-mode-d2m" value="d2m"><label for="pct-mode-d2m"><b>12.5% → 12½%</b><small>Decimal → Mixed fraction</small></label>
+          <input type="radio" name="pct-mode" id="pct-mode-m2d" value="m2d"><label for="pct-mode-m2d"><b>12½% → 12.5%</b><small>Mixed fraction → Decimal</small></label>
+          <input type="radio" name="pct-mode" id="pct-mode-use" value="use"><label for="pct-mode-use" class="wide"><b>12.5% of 640 = ?</b><small>Using it in quick sums</small></label>
+        </div>
+      </fieldset>
+      <p class="fine" id="pct-example"></p>
+      <label class="switch-row" for="pct-mult"><span>Include multiples<small>Once a row is strong, also ask 3/8 = 37.5% or 5/11 = 45.45%</small></span><input type="checkbox" class="sw" id="pct-mult" role="switch"></label>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-len">
+    <h2 class="label" id="h-len">Questions per round</h2>
+    <div class="upto lens" id="len-pick" role="group" aria-labelledby="h-len"></div>
+  </section>
+
+  <section class="block" aria-labelledby="h-modes">
+    <h2 class="label" id="h-modes">Choose a drill</h2>
+    <div class="modes">
+      <button class="mode mode-primary" data-mode="smart">
+        <span class="mode-title">Smart practice<span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></span>
+        <span class="mode-desc">Asks the facts you miss more often, and brings every mistake back until you get it right.</span>
+        <span class="mode-meta" id="meta-smart">20 questions</span>
+      </button>
+      <div class="mode-row">
+        <button class="mode" data-mode="sprint">
+          <span class="mode-title">60-second sprint</span>
+          <span class="mode-desc">Answer as many as you can before time runs out.</span>
+          <span class="mode-meta" id="meta-sprint">No best yet</span>
+        </button>
+        <button class="mode" data-mode="mcq">
+          <span class="mode-title">Look-alike quiz</span>
+          <span class="mode-desc" id="desc-mcq">Pick the right answer from close copies like 46, 48 and 84.</span>
+          <span class="mode-meta" id="meta-mcq">20 questions</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-trouble">
+    <div class="block-head">
+      <h2 class="label" id="h-trouble">Trouble spots</h2>
+      <button class="link" data-goto="progress">See all</button>
+    </div>
+    <ol class="trouble" id="trouble-home"></ol>
+    <p class="empty" id="trouble-home-empty">No mistakes yet. Start a drill and any fact you get wrong will show up here, with what you wrote.</p>
+  </section>
+</section>
+
+<section class="wrap screen" id="scr-learn" aria-labelledby="h-learn" hidden>
+  <header class="top"><h1 class="page-title" id="h-learn">Learn</h1></header>
+  <div class="scroller" id="learn-picker" role="group" aria-label="Choose a table"></div>
+  <section class="card learn-card">
+    <div class="learn-head">
+      <h2 id="learn-title">Table of 8</h2>
+      <button class="toggle" id="learn-hide" aria-pressed="false">Hide answers</button>
+    </div>
+    <div class="hook"><span class="label" id="learn-hook-label">Memory hook</span><span id="learn-hook"></span></div>
+    <div class="seg" id="pct-view" role="radiogroup" aria-label="How to show the table" hidden>
+      <input type="radio" name="pct-view" id="pct-view-family" value="family"><label for="pct-view-family">Families</label>
+      <input type="radio" name="pct-view" id="pct-view-order" value="order"><label for="pct-view-order">In order</label>
+      <input type="radio" name="pct-view" id="pct-view-five" value="five"><label for="pct-view-five">5% steps</label>
+    </div>
+    <ol id="learn-list"></ol>
+    <button class="btn btn-primary" id="learn-drill">Drill table 8</button>
+  </section>
+  <p class="fine">With answers hidden, say each answer out loud, then tap the circle to check. The dot on the right shows how well you know that fact.</p>
+</section>
+
+<section class="wrap screen" id="scr-progress" aria-labelledby="h-progress" hidden>
+  <header class="top"><h1 class="page-title" id="h-progress">Progress</h1></header>
+  <dl class="stats3">
+    <div class="stat"><dt>Answered</dt><dd id="st-answered">0</dd></div>
+    <div class="stat"><dt>Accuracy</dt><dd id="st-acc">–</dd></div>
+    <div class="stat"><dt>Days</dt><dd id="st-days">0</dd></div>
+  </dl>
+  <section class="card sheet-card" aria-labelledby="h-sheet">
+    <h2 class="label" id="h-sheet">Tables answer sheet</h2>
+    <div class="omr" id="omr"></div>
+    <p class="omr-detail" id="omr-detail" aria-live="polite">Each circle is one fact. Tap one to see how you do on it.</p>
+    <div class="legend" id="legend-progress"></div>
+    <p class="fine">Exam-ready means right three times in a row, typed in under 3 seconds (4 for squares, 5 for cubes and percentages).</p>
+  </section>
+  <section class="card sheet-card" aria-labelledby="h-sheet-sq">
+    <h2 class="label" id="h-sheet-sq">Squares answer sheet</h2>
+    <div class="omr omr-sq" id="omr-s" data-letter="s"></div>
+    <p class="omr-detail" id="omr-s-detail" aria-live="polite"></p>
+    <div class="legend" id="legend-s"></div>
+  </section>
+  <section class="card sheet-card" aria-labelledby="h-sheet-cu">
+    <h2 class="label" id="h-sheet-cu">Cubes answer sheet</h2>
+    <div class="omr omr-sq" id="omr-c" data-letter="c"></div>
+    <p class="omr-detail" id="omr-c-detail" aria-live="polite"></p>
+    <div class="legend" id="legend-c"></div>
+  </section>
+  <section class="card sheet-card" aria-labelledby="h-sheet-pct">
+    <h2 class="label" id="h-sheet-pct">Percentage table answer sheet</h2>
+    <div class="omr omr-sq" id="omr-p" data-letter="p"></div>
+    <p class="omr-detail" id="omr-p-detail" aria-live="polite"></p>
+    <div class="legend" id="legend-p"></div>
+  </section>
+  <section class="block" aria-labelledby="h-trouble-all">
+    <h2 class="label" id="h-trouble-all">Trouble spots</h2>
+    <ol class="trouble" id="trouble-full"></ol>
+    <p class="empty" id="trouble-full-empty">Nothing to fix yet. Facts you miss or answer slowly will be listed here.</p>
+    <button class="btn btn-primary" id="drill-trouble" hidden>Drill these</button>
+  </section>
+</section>
+
+<nav class="tabbar" aria-label="Sections">
+  <div class="tabbar-inner">
+    <button class="tab" data-tab="practice" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12z"/></svg>Practice
+    </button>
+    <button class="tab" data-tab="learn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2.5 5.5c3.2-1.4 6.3-1.2 9.5 1 3.2-2.2 6.3-2.4 9.5-1v13c-3.2-1.4-6.3-1.2-9.5 1-3.2-2.2-6.3-2.4-9.5-1z"/><path d="M12 6.5v13"/></svg>Learn
+    </button>
+    <button class="tab" data-tab="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="5.5" cy="5.5" r="2.4" fill="currentColor"/><circle cx="12" cy="5.5" r="2.4" fill="currentColor"/><circle cx="18.5" cy="5.5" r="2.4"/><circle cx="5.5" cy="12" r="2.4" fill="currentColor"/><circle cx="12" cy="12" r="2.4"/><circle cx="18.5" cy="12" r="2.4"/><circle cx="5.5" cy="18.5" r="2.4"/><circle cx="12" cy="18.5" r="2.4"/><circle cx="18.5" cy="18.5" r="2.4"/></svg>Progress
+    </button>
+  </div>
+</nav>
+
+<div class="quiz" id="quiz" role="dialog" aria-modal="true" aria-label="Drill" tabindex="-1" hidden>
+  <div class="quiz-inner">
+    <div class="quiz-top">
+      <button class="icon-btn" id="quiz-close" aria-label="End round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="quiz-count" id="quiz-count">1 / 20</div>
+      <button class="icon-btn" id="quiz-sound" aria-label="Sound" aria-pressed="true"></button>
+    </div>
+    <div class="quiz-progress"><span id="quiz-fill"></span></div>
+
+    <div class="stage" id="stage">
+      <div class="label" id="q-mode">Smart practice</div>
+      <div class="q" id="q"></div>
+      <div class="pace" id="pace"><span></span></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </div>
+
+    <div class="keypad" id="keypad">
+      <button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button>
+      <button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button>
+      <button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button>
+      <button class="key key-del" data-k="del" aria-label="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5.5h11.5v13H9L2.5 12z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>
+      <button class="key" data-k="0">0</button>
+      <button class="key key-sym key-dot" data-k="dot" aria-label="Decimal point"><span class="sym">.</span><span class="kl">decimal point</span></button>
+      <button class="key key-sym key-slash" data-k="slash" aria-label="Fraction bar"><span class="sym">/</span><span class="kl">fraction bar</span></button>
+      <button class="key key-ok" data-k="ok" aria-label="Check answer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>
+    </div>
+
+    <div class="options" id="options" hidden></div>
+
+    <div class="result" id="result" hidden>
+      <div class="res-head">
+        <div class="label" id="res-kicker">Round complete</div>
+        <div class="res-score"><span id="res-big">0</span><span class="of" id="res-of">/ 20 right</span></div>
+        <p class="res-line" id="res-line"></p>
+        <p class="res-line" id="res-ready"></p>
+        <div class="stamp" id="res-stamp" aria-hidden="true">Pakka</div>
+      </div>
+      <div class="block">
+        <h3 class="label">Fix these</h3>
+        <ol class="trouble" id="res-list"></ol>
+        <p class="empty" id="res-empty">No mistakes this round.</p>
+      </div>
+      <div class="res-actions">
+        <button class="btn btn-primary" id="res-drill">Drill my mistakes</button>
+        <button class="btn" id="res-again">Go again</button>
+        <button class="btn btn-ghost" id="res-done">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<dialog class="sheet" id="drill-sheet" aria-labelledby="drill-title">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <div><h2 id="drill-title">Drill Halves</h2><p class="fine" id="drill-rows"></p></div>
+      <button class="icon-btn" id="drill-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="block" id="drill-pick">
+      <div class="block-head">
+        <div class="label" id="drill-fams-h">Families to drill</div>
+        <div class="links"><button type="button" class="link" id="drill-all">All</button><button type="button" class="link" id="drill-none">Clear</button></div>
+      </div>
+      <div class="fam-chips" id="drill-fams" role="group" aria-labelledby="drill-fams-h"></div>
+    </div>
+    <div class="block" id="drill-upto-block" hidden>
+      <div class="label" id="drill-upto-h">Squares up to</div>
+      <div class="upto" id="drill-upto" role="group" aria-labelledby="drill-upto-h"></div>
+    </div>
+    <div class="block">
+      <div class="label">Choose how to drill</div>
+      <div class="drill-modes" id="drill-modes"></div>
+    </div>
+    <div class="block" id="drill-len-block" hidden>
+      <div class="label" id="drill-len-h">Questions</div>
+      <div class="upto lens" id="drill-len" role="group" aria-labelledby="drill-len-h"></div>
+    </div>
+    <div class="drill-foot"><button type="button" class="btn btn-primary" id="drill-go">Start drill <small id="drill-count"></small></button></div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="settings" aria-labelledby="settings-title">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2 id="settings-title">Settings</h2>
+      <button class="icon-btn" id="settings-close" aria-label="Close settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <label class="switch-row" for="set-auto"><span>Check answers automatically<small>Moves on as soon as you type enough digits</small></span><input type="checkbox" class="sw" id="set-auto" role="switch"></label>
+    <label class="switch-row" for="set-sound"><span>Sound<small>A short tone for right and wrong answers</small></span><input type="checkbox" class="sw" id="set-sound" role="switch"></label>
+    <label class="switch-row" for="set-vib"><span>Vibrate on mistakes<small>Works on most Android phones</small></span><input type="checkbox" class="sw" id="set-vib" role="switch"></label>
+    <p class="sync" id="sync-status">Progress is saved in this browser.</p>
+    <button class="btn btn-danger" id="reset">Reset all progress</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= constants ================= */
+var LS_KEY = 'pakka-tables-v1';
+var LEN_STEPS = [10, 20, 30, 50];   /* questions per round */
+var READY_MS = 3000;
+var LEVELS = ['Not tried', 'Weak', 'Learning', 'Strong', 'Exam-ready'];
+var MODE_NAMES = { smart: 'Smart practice', sprint: '60-second sprint', mcq: 'Look-alike quiz' };
+/* Squares and cubes share one code path. Fact keys: "s17" = 17², "c17" = 17³. */
+var POW = {
+  s: { deg: 2, topic: 'squares', label: 'squares', noun: 'square', max: 60, uptoKey: 'sqUpto', uptos: [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60],
+       modeKey: 'sqMode', ready: 4000, bestKey: 'bestSq', sup: '²', rootSign: '√', learn: 0, first: 1 },
+  c: { deg: 3, topic: 'cubes', label: 'cubes', noun: 'cube', max: 20, uptoKey: 'cuUpto', uptos: [5, 10, 15, 20],
+       modeKey: 'cuMode', ready: 5000, bestKey: 'bestCu', sup: '³', rootSign: '³√', learn: -1, first: 1 }
+};
+/* The percentage table: fact "p8" is the row 1/8 = 12½% = 12.5%. */
+var PCT = { topic: 'percent', label: 'percentages', maxKey: 'pctMax', modeKey: 'pctMode', ready: 5000, bestKey: 'bestPct', learn: -2, first: 2 };
+/* Every non-table topic, by the letter its fact keys start with. */
+var KIND = { s: POW.s, c: POW.c, p: PCT };
+var TOPIC_LETTER = { squares: 's', cubes: 'c', percent: 'p' };
+/* learn: table number to show on the Learn tab; 0 = squares, -1 = cubes, -2 = percentage table */
+var DEF = { max: 25, len: 20, tbMode: 'mul', auto: true, sound: true, vib: true, sel: [1,2,3,4,5,6,7,8,9,10], learn: 8,
+  topic: 'tables', sqUpto: 20, sqMode: 'root', cuUpto: 20, cuMode: 'root', pctMax: 25, pctMode: 'mix', pctView: 'family', pctMult: false, drillMode: 'mix', fiveMode: 'both' };
+
+function $(s){ return document.querySelector(s); }
+function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+function num(x, d){ x = Number(x); return isFinite(x) ? x : d; }
+
+/* ================= state ================= */
+function fresh(){
+  return { v: 1, facts: {}, days: {}, best: { sprint: 0, at: 0 }, bestSq: { sprint: 0, at: 0 }, bestCu: { sprint: 0, at: 0 }, bestPct: { sprint: 0, at: 0 },
+    settings: Object.assign({}, DEF, { sel: DEF.sel.slice() }), settingsAt: 0, resetAt: 0 };
+}
+function cleanBest(b){
+  return (b && typeof b === 'object') ? { sprint: Math.max(0, num(b.sprint, 0) | 0), at: num(b.at, 0) } : { sprint: 0, at: 0 };
+}
+function cleanFact(f){
+  if (!f || typeof f !== 'object') return null;
+  var o = { n: Math.max(0, num(f.n, 0) | 0), c: Math.max(0, num(f.c, 0) | 0),
+    h: (typeof f.h === 'string' && /^[01]{0,8}$/.test(f.h)) ? f.h : '',
+    ms: Math.max(0, num(f.ms, 0)), last: num(f.last, 0), wr: {} };
+  if (f.wr && typeof f.wr === 'object') Object.keys(f.wr).forEach(function(k){
+    if (/^[a-z]?[\d. \/]{1,12}$/.test(k)) o.wr[k] = Math.max(0, num(f.wr[k], 0) | 0);
+  });
+  if (o.c > o.n) o.c = o.n;
+  return o;
+}
+function normalize(s){
+  var b = fresh();
+  if (!s || typeof s !== 'object') return b;
+  if (s.facts && typeof s.facts === 'object') Object.keys(s.facts).forEach(function(k){
+    if (/^(\d{1,2}x\d{1,2}|[scp]\d{1,2}|p\d{1,2}\/\d{1,3})$/.test(k)) { var c = cleanFact(s.facts[k]); if (c) b.facts[k] = c; }
+  });
+  if (s.days && typeof s.days === 'object') Object.keys(s.days).forEach(function(k){
+    if (/^\d{4}-\d{2}-\d{2}$/.test(k)) b.days[k] = Math.max(0, num(s.days[k], 0) | 0);
+  });
+  b.best = cleanBest(s.best);
+  b.bestSq = cleanBest(s.bestSq);
+  b.bestCu = cleanBest(s.bestCu);
+  b.bestPct = cleanBest(s.bestPct);
+  if (s.settings && typeof s.settings === 'object') {
+    var t = s.settings, o = b.settings;
+    if ([10,20,30,50].indexOf(t.len) >= 0) o.len = t.len;
+    ['auto','sound','vib'].forEach(function(k){ if (typeof t[k] === 'boolean') o[k] = t[k]; });
+    if (['mul','div','mix'].indexOf(t.tbMode) >= 0) o.tbMode = t.tbMode;
+    else if (t.mix === true) o.tbMode = 'mix';   /* up to 1.28: the "Mix in ÷ and missing numbers" switch */
+    if (Array.isArray(t.sel)) o.sel = t.sel.map(Number).filter(function(n){ return n >= 1 && n <= 25 && Math.floor(n) === n; });
+    if (Math.floor(t.learn) === t.learn && t.learn >= -2 && t.learn <= 25) o.learn = t.learn;
+    if (['tables','squares','cubes','percent'].indexOf(t.topic) >= 0) o.topic = t.topic;
+    if (POW.s.uptos.indexOf(t.sqUpto) >= 0) o.sqUpto = t.sqUpto;
+    else if (t.sqMax === 20 || t.sqMax === 30) o.sqUpto = t.sqMax;   /* up to 1.26: "squares up to" 20 or 30 */
+    if (POW.c.uptos.indexOf(t.cuUpto) >= 0) o.cuUpto = t.cuUpto;
+    else if (t.cuMax === 15 || t.cuMax === 20) o.cuUpto = t.cuMax;
+    if (['root','power','mix'].indexOf(t.sqMode) >= 0) o.sqMode = t.sqMode;
+    else if (t.sqMode === 'square') o.sqMode = 'power';   /* 1.1 called it "square" */
+    if (['root','power','mix'].indexOf(t.cuMode) >= 0) o.cuMode = t.cuMode;
+    if (['mix','f2d','f2m','d2f','m2f','d2m','m2d','use'].indexOf(t.pctMode) >= 0) o.pctMode = t.pctMode;
+    else if (t.pctMode === 'table') o.pctMode = 'mix';   /* 1.3-1.5 called it "the table" */
+    if (t.pctView === 'family' || t.pctView === 'order' || t.pctView === 'five') o.pctView = t.pctView;
+    if (typeof t.pctMult === 'boolean') o.pctMult = t.pctMult;
+    if (['mix','f2d','f2m','d2f','m2f','d2m','m2d'].indexOf(t.drillMode) >= 0) o.drillMode = t.drillMode;
+    if (['both','d2f','f2d'].indexOf(t.fiveMode) >= 0) o.fiveMode = t.fiveMode;
+  }
+  b.settingsAt = num(s.settingsAt, 0);
+  b.resetAt = num(s.resetAt, 0);
+  return b;
+}
+function readLocal(){
+  try { var r = localStorage.getItem(LS_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+}
+function saveLocal(){ try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
+function persist(){ saveLocal(); }
+
+var S = normalize(readLocal());
+
+/* ================= dates ================= */
+function dayKey(d){
+  d = d || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function streak(){
+  var d = new Date(), n = 0;
+  if (!S.days[dayKey(d)]) d.setDate(d.getDate() - 1);
+  while (S.days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+/* ================= facts ================= */
+/* Fact keys: "8x6" is a table fact, "s17" is the square of 17 (asked as 17² or √289),
+   "c17" the cube of 17, "p8" the percentage-table row 1/8 = 12.5%. */
+function key(a, b){ return a + 'x' + b; }
+function parseKey(k){ var p = k.split('x'); return [Number(p[0]), Number(p[1])]; }
+function powOf(k){ return POW[k.charAt(0)] || null; }    /* squares and cubes only */
+function kindOf(k){ return KIND[k.charAt(0)] || null; }  /* any non-table topic */
+function isPct(k){ return k.charAt(0) === 'p'; }
+/* "p8" is the row 1/8; a 5% step that is not a 1/n row is "p7/20" (35% = 7/20) */
+function pctParts(k){ var s = k.slice(1), i = s.indexOf('/'); return i < 0 ? { k2: 1, d: +s } : { k2: +s.slice(0, i), d: +s.slice(i + 1) }; }
+function powN(k){ return Number(k.slice(1)); }
+function powVal(k){ return Math.pow(powN(k), powOf(k).deg); }
+function readyMs(k){ var P = kindOf(k); return P ? P.ready : READY_MS; }
+function eqText(k){
+  if (isPct(k)) { var t = pctParts(k), m = mixText(t.k2, t.d), dc = pctDec(t.k2, t.d); return t.k2 + '/' + t.d + ' = ' + (m === dc ? '' : m + '% = ') + dc + '%'; }
+  var P = powOf(k);
+  if (P) return powN(k) + P.sup + ' = ' + powVal(k);
+  var ab = parseKey(k); return ab[0] + ' × ' + ab[1] + ' = ' + (ab[0] * ab[1]);
+}
+function eqHTML(k){
+  if (isPct(k)) { var t = pctParts(k); return fracHTML(t.k2, t.d) + ' = <b>' + pctDec(t.k2, t.d) + '%</b>'; }
+  var P = powOf(k);
+  if (P) return powN(k) + '<sup class="pow">' + P.deg + '</sup> = <b>' + powVal(k) + '</b>';
+  var ab = parseKey(k); return ab[0] + ' × ' + ab[1] + ' = <b>' + (ab[0] * ab[1]) + '</b>';
+}
+function rootHTML(deg){ return deg === 3 ? '<sup class="idx">3</sup>√' : '√'; }
+function level(f, limit){
+  if (!f || !f.n || !f.h) return 0;
+  var h = f.h, recent = h.slice(-5), ones = 0, i;
+  for (i = 0; i < recent.length; i++) if (recent[i] === '1') ones++;
+  if (h[h.length - 1] === '0' || ones / recent.length < 0.6) return 1;
+  var run = 0;
+  for (i = h.length - 1; i >= 0 && h[i] === '1'; i--) run++;
+  if (run >= 3) return (f.ms && f.ms <= (limit || READY_MS)) ? 4 : 3;
+  return 2;
+}
+function lv(k){ return level(S.facts[k], readyMs(k)); }
+/* What the viewer typed wrong, as stored: "46" for a product, square, cube or "% of" answer;
+   "r13" a root guess; "f12.6" a percent for a fraction; "d9" a denominator; "c5" a ratio part. */
+function givenKey(q, val){
+  if (val === '' || val == null || (typeof val === 'number' && isNaN(val))) return null;
+  if (q.type === 'mul' || q.type === 'pow' || q.type === 'of') return String(val);
+  if (q.type === 'root') return 'r' + val;
+  if (q.type === 'div') return 'v' + val;
+  if (q.type === 'f2p' || q.type === 'm2d') return 'f' + normNum(val);
+  if (q.type === 'f2m' || q.type === 'd2m') return 'm' + String(val).trim();
+  if (q.type === 'p2f') return 'q' + val;
+  if (q.type === 'chg') return 'c' + val;
+  return null;
+}
+function givenHTML(g, k){
+  var c = g.charAt(0), v = g.slice(1);
+  if (c === 'f' || c === 'm') return '<s class="scrawl">' + v + '%</s>';
+  if (c === 'd') return '<s class="scrawl">1/' + v + '</s>';
+  if (c === 'q') return '<s class="scrawl">' + v + '</s>';
+  if (c === 'c') return '<s class="scrawl">' + v + ' :</s>';
+  if (c === 'v') return '<small>÷</small><s class="scrawl">' + v + '</s>';
+  if (c !== 'r') return '<s class="scrawl">' + g + '</s>';
+  var P = powOf(k);
+  return '<small>' + (P ? P.rootSign : '√') + '</small><s class="scrawl">' + v + '</s>';
+}
+function record(k, ok, ms, given, timed){
+  var f = S.facts[k] || (S.facts[k] = { n: 0, c: 0, h: '', ms: 0, last: 0, wr: {} });
+  f.n++; if (ok) f.c++;
+  f.h = (f.h + (ok ? '1' : '0')).slice(-8);
+  if (ok && timed) { var t = Math.min(ms, 15000); f.ms = f.ms ? Math.round(f.ms * 0.6 + t * 0.4) : Math.round(t); }
+  if (!ok && given) {
+    f.wr[given] = (f.wr[given] || 0) + 1;
+    var ks = Object.keys(f.wr).sort(function(x, y){ return f.wr[y] - f.wr[x]; });
+    ks.slice(5).forEach(function(x){ delete f.wr[x]; });
+  }
+  f.last = Date.now();
+  var dk = dayKey(); S.days[dk] = (S.days[dk] || 0) + 1;
+  persist();
+}
+function weightOf(k){
+  var f = S.facts[k], L = lv(k);
+  var w = [5, 9, 4, 1.6, 0.5][L];
+  if (f && f.ms > readyMs(k) + 1500 && L >= 2) w += 2;
+  if (f && f.last && Date.now() - f.last > 20 * 3600e3) w *= 1.5;
+  if (!kindOf(k)) { var ab = parseKey(k); if (ab[0] === 1 || ab[0] === 10 || ab[1] === 1 || ab[1] === 10) w *= 0.15; }
+  return w;
+}
+function rangeKeys(){
+  var out = [], max = S.settings.max;
+  for (var a = 1; a <= max; a++) for (var b = 1; b <= 10; b++) out.push(key(a, b));
+  return out;
+}
+/* the whole list of a topic: squares 1–60, cubes 1–20, the percentage table 1/2–1/25 */
+function topMax(K){ return K.max || S.settings[K.maxKey]; }
+function powKeys(letter){
+  var K = KIND[letter], out = [], max = topMax(K);
+  for (var n = K.first; n <= max; n++) out.push(letter + n);
+  return out;
+}
+/* what Practice drills: squares and cubes only up to the number picked for today */
+function practiceKeys(letter){
+  var K = KIND[letter], up = K.uptoKey ? S.settings[K.uptoKey] : 0;
+  return powKeys(letter).filter(function(k){ return !up || powN(k) <= up; });
+}
+function topicKeys(topic){
+  var L = TOPIC_LETTER[topic || S.settings.topic];
+  return L ? powKeys(L) : rangeKeys();
+}
+function allKeys(){ return rangeKeys().concat(powKeys('s'), powKeys('c'), powKeys('p')); }
+function tableKeys(list){
+  var out = [];
+  list.forEach(function(a){ for (var b = 1; b <= 10; b++) out.push(key(a, b)); });
+  return out;
+}
+function selTables(){
+  return S.settings.sel.filter(function(n){ return n <= S.settings.max; }).sort(function(a, b){ return a - b; });
+}
+function levelCounts(keys){
+  var c = [0,0,0,0,0];
+  keys.forEach(function(k){ c[lv(k)]++; });
+  return c;
+}
+
+function hint(a, b){
+  var p = a * b;
+  switch (b) {
+    case 1: return 'Anything × 1 stays the same: ' + p + '.';
+    case 2: return 'Double ' + a + ': ' + a + ' + ' + a + ' = ' + p + '.';
+    case 3: return 'Double ' + a + ' is ' + (2 * a) + ', add one more ' + a + ' → ' + p + '.';
+    case 4: return 'Double it twice: ' + a + ' → ' + (2 * a) + ' → ' + p + '.';
+    case 5: return 'Half of ' + a + ' × 10: ' + (10 * a) + ' ÷ 2 = ' + p + '.';
+    case 6: return a + ' × 5 = ' + (5 * a) + ', add one more ' + a + ' → ' + p + '.';
+    case 7: return a + ' × 5 = ' + (5 * a) + ', add ' + a + ' × 2 = ' + (2 * a) + ' → ' + p + '.';
+    case 8: return 'Double it three times: ' + a + ' → ' + (2 * a) + ' → ' + (4 * a) + ' → ' + p + '.';
+    case 9: return a + ' × 10 = ' + (10 * a) + ', take away ' + a + ' → ' + p + '.';
+    default: return 'Put a 0 after ' + a + ': ' + p + '.';
+  }
+}
+var HOOKS = {
+  1: 'Any number × 1 is the number itself.',
+  2: 'Just double the number. Every answer is even.',
+  3: 'The digits of every answer add up to 3, 6 or 9. For 3 × 8 = 24, 2 + 4 = 6.',
+  4: 'Double, then double again. 4 × 7: 7 → 14 → 28.',
+  5: 'Answers end in 5 or 0. It is half of × 10: 5 × 8 = 80 ÷ 2 = 40.',
+  6: '6 × an even number ends in that same number: 6 × 2 = 12, 6 × 4 = 24, 6 × 6 = 36, 6 × 8 = 48.',
+  7: 'The last digits run 7, 4, 1, 8, 5, 2, 9, 6, 3, 0. Every digit appears exactly once.',
+  8: 'Last digits repeat 8, 6, 4, 2, 0. Or double the other number three times: 8 × 6 → 12 → 24 → 48.',
+  9: 'The tens digit is one less than the number you multiply by, and the two digits add up to 9: 9 × 7 = 63.',
+  10: 'Put a 0 after the number.',
+  20: 'Double the number, then put a 0 after it: 20 × 7 = 140.',
+  25: 'Times 100, then divide by 4: 25 × 7 = 700 ÷ 4 = 175.'
+};
+function hookFor(n){
+  if (HOOKS[n]) return HOOKS[n];
+  var base = n > 20 ? 20 : 10, r = n - base;
+  return 'Split it into ' + base + ' and ' + r + ': ' + n + ' × 7 = ' + (base * 7) + ' + ' + (r * 7) + ' = ' + (n * 7) + '.';
+}
+var SQ_HOOK = 'Ending in 5: multiply the first digit by the next number, then write 25, so 25² → 2 × 3 = 6 → 625. ' +
+  'For 11 to 19, split off the 10: 17² = 100 + 140 + 49 = 289. ' +
+  'Near 50: 53² → 25 + 3 = 28, then 3² = 09 → 2809; 47² → 25 − 3 = 22, then 09 → 2209. ' +
+  'For a square root, the last digit narrows it down: 289 ends in 9, so the root is 13 or 17.';
+function sqHint(n){
+  var p = n * n, t = Math.floor(n / 10), a = n % 10;
+  if (n <= 10) return n + ' × ' + n + ' = ' + p + ', straight from the ' + n + ' table.';
+  if (a === 0) return t + '² = ' + (t * t) + ', then add two zeros → ' + p + '.';
+  if (a === 5) return 'Ends in 5: ' + t + ' × ' + (t + 1) + ' = ' + (t * (t + 1)) + ', then write 25 → ' + p + '.';
+  if (n > 40 && n < 60) {
+    /* near 50: (50 ± x)² = (25 ± x) hundred + x² */
+    var x = n - 50, ax = Math.abs(x), sq = ax * ax;
+    return 'Near 50: 25 ' + (x > 0 ? '+ ' : '− ') + ax + ' = ' + (25 + x) + ', then ' + ax + '² = ' + (sq < 10 ? '0' + sq : sq) + ' → ' + p + '.';
+  }
+  return 'Split it into ' + (10 * t) + ' + ' + a + ': ' + (100 * t * t) + ' + ' + (20 * t * a) + ' + ' + (a * a) + ' = ' + p + '.';
+}
+var CU_HOOK = 'A cube’s last digit gives away its root: 1, 4, 5, 6, 9 and 0 stay the same, while 2 ↔ 8 and 3 ↔ 7 swap. ' +
+  'So ³√4913 ends in 7. Drop the last three digits and 4 is left: 1³ = 1 ≤ 4 < 8 = 2³, so the root starts with 1 → 17.';
+var CUBE_END = { 0: 0, 1: 1, 2: 8, 3: 7, 4: 4, 5: 5, 6: 6, 7: 3, 8: 2, 9: 9 };
+function cubeHint(n){
+  if (n <= 10) return n + ' × ' + n + ' = ' + (n * n) + ', then × ' + n + ' → ' + (n * n * n) + '.';
+  return n + '² = ' + (n * n) + ', then × ' + n + ' → ' + (n * n * n) + '. Check: it ends in ' + ((n * n * n) % 10) + ', like ' + (n % 10) + '³ = ' + Math.pow(n % 10, 3) + '.';
+}
+function cubeRootHint(n){
+  var p = n * n * n, L = p % 10, u = CUBE_END[L];
+  var ends = p + ' ends in ' + L + ', so the root ends in ' + u + (u !== L ? ' (2 ↔ 8 and 3 ↔ 7 swap)' : '') + '.';
+  if (p < 1000) return ends + ' ' + u + '³ = ' + p + '.';
+  var front = Math.floor(p / 1000), t = Math.floor(n / 10);
+  return ends + ' Drop the last three digits: ' + front + ' is between ' + t + '³ = ' + (t * t * t) + ' and ' + (t + 1) + '³ = ' + Math.pow(t + 1, 3) +
+    ', so it starts with ' + t + ' → ' + n + '.';
+}
+/* ================= percentage table ================= */
+/* Fact "p8" is the 1/8 row of the table. Multiples like 3/8 are asked once 1/8 is Strong. */
+function gcd(a, b){ while (b) { var t = a % b; a = b; b = t; } return a; }
+function pctTwo(x){ var s = (x / 100).toFixed(2); return s.replace(/\.?0+$/, ''); }
+/* Decimal form the class uses: cut at 2 places (16.66), plus the rounded form (16.67) also accepted. */
+function pctDec(k, d){ return pctTwo(Math.floor(10000 * k / d)); }
+function pctRound(k, d){ return pctTwo(Math.round(10000 * k / d)); }
+function pctAccept(k, d){ var a = pctDec(k, d), b = pctRound(k, d); return a === b ? [a] : [a, b]; }
+/* Mixed form: 1/7 -> {w:14, n:2, d:7} meaning 14 2/7 % */
+function pctMix(k, d){
+  var whole = Math.floor(100 * k / d), rem = 100 * k - whole * d, g = gcd(rem, d) || 1;
+  return { w: whole, n: rem / g, d: d / g };
+}
+function mixText(k, d){ var m = pctMix(k, d); return m.n ? m.w + ' ' + m.n + '/' + m.d : String(m.w); }
+function mixHTML(k, d){
+  var m = pctMix(k, d);
+  return m.w + (m.n ? '<span class="fr sm"><span>' + m.n + '</span><span>' + m.d + '</span></span>' : '');
+}
+function fracHTML(n, d){ return '<span class="fr"><span>' + n + '</span><span>' + d + '</span></span>'; }
+function normNum(s){ s = String(s); if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, ''); return s; }
+
+var PCT_FIVE_HOOK = 'Every 5% is 1/20, so 35% = 7/20. When the top and bottom can both be divided, make it smaller: ' +
+  '40% = 8/20 = 2/5. Then “x% of N” is one easy step: 35% of 600 = 7/20 × 600 = 210.';
+var PCT_HOOK = 'Each row is one number written two ways, not two things to learn. 12½% is exact; 12.5% is the same number in decimals. ' +
+  'The leftover part keeps the row’s own bottom number: 1/7 = 14 2/7%. ' +
+  'Learn it family by family: most rows are just the row above halved, and only four have to be learned by heart.';
+/* Rows grouped so each one comes from a row you already know. Covers 1/2 to 1/25 exactly once. */
+var PCT_FAMILIES = [
+  { name: 'Halves', rule: 'Start at 50% and halve each time.', rows: [2, 4, 8, 16] },
+  { name: 'Thirds', rule: 'Start at 33⅓% and halve each time. They all end in ⅓, ⅔ or ⅙.', rows: [3, 6, 12, 24] },
+  { name: 'Fifths', rule: 'The bottoms go 5, 10, 15, 20, 25, so just divide 20%: ÷2 = 10%, ÷3 = 6⅔%, ÷4 = 5%, ÷5 = 4%.', rows: [5, 10, 15, 20, 25] },
+  { name: 'Sevenths', rule: 'Learn 1/7 = 14.28%. Halve it for 1/14, divide it by 3 for 1/21.', rows: [7, 14, 21] },
+  { name: 'Ninths', rule: 'The digit repeats: 11.11%, and half of it is 5.55%.', rows: [9, 18] },
+  { name: 'Elevenths', rule: '09 repeats: 9.09%, and half of it is 4.54%.', rows: [11, 22] },
+  { name: 'Learn by heart', rule: 'No shortcut for these four. Say each one out loud a few times.', rows: [13, 17, 19, 23] }
+];
+/* Where a row comes from: [row it is built from, divide by]. */
+var PCT_FROM = { 4: [2, 2], 8: [4, 2], 16: [8, 2], 6: [3, 2], 12: [6, 2], 24: [12, 2], 15: [5, 3], 10: [5, 2], 20: [10, 2],
+  25: [5, 5], 14: [7, 2], 21: [7, 3], 18: [9, 2], 22: [11, 2] };
+function pctHow(div){ return div === 2 ? 'half of' : div === 3 ? 'a third of' : 'a fifth of'; }
+
+function pctHint(q){
+  var k = q.k2, d = q.d, dec = pctDec(k, d), mix = mixText(k, d);
+  if (q.five) {
+    /* every 5% is 1/20: 35% = 7/20, 40% = 8/20 = 2/5 */
+    var pc = 100 * k / d, tw = pc / 5;
+    return q.type === 'p2f' ? 'Every 5% is 1/20, so ' + pc + '% = ' + tw + '/20' + (d !== 20 ? ' = ' + k + '/' + d : '') + '.'
+      : k + '/' + d + (d !== 20 ? ' = ' + tw + '/20' : '') + ', and every 1/20 is 5%, so ' + tw + ' × 5% = ' + pc + '%.';
+  }
+  var form = mix === dec ? dec + '%' : mix + '% = ' + dec + '%';
+  var from = PCT_FROM[d];
+  if (q.type === 'f2m' || q.type === 'd2m') {
+    /* the long-division way the class used: 100 ÷ 7 = 14 remainder 2, so 14 2/7% */
+    var w = Math.floor(100 * k / d), rem = 100 * k - w * d;
+    var start = q.type === 'd2m' ? dec + '% is ' + k + '/' + d + '. ' : '';
+    if (!rem) return start + (100 * k) + ' ÷ ' + d + ' = ' + w + ' exactly, so it is ' + w + '%.';
+    return start + (100 * k) + ' ÷ ' + d + ' = ' + w + ' remainder ' + rem + ', so ' + w + ' ' + rem + '/' + d +
+      (pctMix(k, d).d !== d ? ' = ' + mix : '') + '%.';
+  }
+  if (q.type === 'm2d') {
+    var pm = pctMix(k, d), part = Math.floor(100 * pm.n / pm.d), sign = (100 * pm.n) % pm.d ? ' ≈ ' : ' = ';
+    return mix + '% = ' + pm.w + ' + ' + pm.n + '/' + pm.d + ', and ' + pm.n + '/' + pm.d + sign + pctTwo(part) + ', so ' + dec + '%.';
+  }
+  if (q.type === 'f2p') {
+    if (k === 1 && from) return '1/' + d + ' is ' + pctHow(from[1]) + ' 1/' + from[0] + ': ' + pctDec(1, from[0]) + ' ÷ ' + from[1] + ' = ' + dec + '%' +
+      (mix !== dec ? ' (exact: ' + mix + '%).' : '.');
+    if (k === 1) return '1/' + d + ' × 100 = ' + form + '.';
+    return '1/' + d + ' = ' + mixText(1, d) + '%, so ' + k + '/' + d + ' = ' + k + ' × ' + mixText(1, d) + '% = ' + form + '.';
+  }
+  if (q.type === 'p2f') {
+    if (k > 1) return dec + '% = ' + k + ' × ' + pctDec(1, d) + '%, and ' + pctDec(1, d) + '% = 1/' + d + ', so it is ' + k + '/' + d + '.';
+    if (from) return dec + '% is ' + pctHow(from[1]) + ' ' + pctDec(1, from[0]) + '%, which is 1/' + from[0] + ', so it is 1/' + d + '.';
+    var m = pctMix(1, d);
+    if (!m.n) return m.w + '% = ' + m.w + '/100 = 1/' + d + '.';
+    return form + ' = ' + (m.w * m.d + m.n) + '/' + m.d + ' × 1/100 = 1/' + d + '.';
+  }
+  if (q.type === 'of') return dec + '% = ' + k + '/' + d + ', so ' + q.N + ' ÷ ' + d + (k > 1 ? ' × ' + k : '') + ' = ' + q.ans + '.';
+  /* chg */
+  return dec + '% = ' + k + '/' + d + '. ' + (q.more ? 'More' : 'Less') + ': ' + d + (q.more ? ' + ' : ' − ') + k + ' = ' + q.ans +
+    ', so x : y = ' + q.ans + ' : ' + d + '.';
+}
+
+function powHint(q){
+  if (q.deg === 3) return q.type === 'root' ? cubeRootHint(q.n) : cubeHint(q.n);
+  return q.type === 'root' ? rootHint(q.n) : sqHint(q.n);
+}
+function rootHint(n){
+  var p = n * n, L = p % 10, t = Math.floor(n / 10), a = n % 10;
+  if (L === 0 || L === 5) return p + ' ends in ' + L + ', so the root ends in ' + L + ' too: ' + n + '² = ' + p + '.';
+  var lo = 10 * t + Math.min(a, 10 - a), hi = 10 * t + Math.max(a, 10 - a), mid = 10 * t + 5;
+  return p + ' ends in ' + L + ', so the root is ' + lo + ' or ' + hi + '. ' + p + ' is ' + (n > mid ? 'more' : 'less') +
+    ' than ' + mid + '² = ' + (mid * mid) + ', so √' + p + ' = ' + n + '.';
+}
+
+/* ================= sound ================= */
+var actx = null;
+function tone(ok){
+  if (!S.settings.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    var o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    if (ok) { o.type = 'sine'; o.frequency.setValueAtTime(880, t); o.frequency.exponentialRampToValueAtTime(1320, t + 0.08); }
+    else { o.type = 'triangle'; o.frequency.setValueAtTime(240, t); o.frequency.exponentialRampToValueAtTime(150, t + 0.2); }
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(ok ? 0.07 : 0.12, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (ok ? 0.13 : 0.26));
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + 0.3);
+  } catch (e) {}
+}
+function buzz(){ if (S.settings.vib && navigator.vibrate) { try { navigator.vibrate(90); } catch (e) {} } }
+
+/* ================= helpers ================= */
+function fmtRanges(arr){
+  if (!arr.length) return 'none';
+  var out = [], s = arr[0], p = arr[0];
+  for (var i = 1; i <= arr.length; i++) {
+    var x = arr[i];
+    if (x === p + 1) { p = x; continue; }
+    out.push(s === p ? String(s) : (p === s + 1 ? s + ', ' + p : s + '–' + p));
+    s = p = x;
+  }
+  return out.join(', ');
+}
+function wrongHTML(f, k){
+  var e = Object.keys(f.wr || {}).map(function(v){ return [v, f.wr[v]]; })
+    .sort(function(x, y){ return y[1] - x[1]; }).slice(0, 3);
+  return e.map(function(p){ return givenHTML(p[0], k) + (p[1] > 1 ? '<small>×' + p[1] + '</small>' : ''); }).join(' ');
+}
+function legendHTML(c){
+  return [4,3,2,1,0].map(function(l){
+    return '<span><i class="dot lv' + l + '"></i>' + LEVELS[l] + (c ? ' <b>' + c[l] + '</b>' : '') + '</span>';
+  }).join('');
+}
+function troubleList(limit){
+  var out = [];
+  allKeys().forEach(function(k){
+    var f = S.facts[k]; if (!f || !f.n) return;
+    var L = lv(k); if (L >= 4) return;
+    var wrong = f.n - f.c, rw = 0, rec = f.h.slice(-5);
+    for (var i = 0; i < rec.length; i++) if (rec[i] === '0') rw++;
+    var score = rw * 3 + wrong * 0.5 + (L === 1 ? 3 : 0) + (f.ms > readyMs(k) + 1500 ? 1.5 : 0);
+    if (score < 1) return;
+    out.push({ k: k, f: f, L: L, score: score });
+  });
+  out.sort(function(x, y){ return y.score - x.score || y.f.last - x.f.last; });
+  return out.slice(0, limit);
+}
+function troubleRow(t){
+  var f = t.f, note;
+  var w = wrongHTML(f, t.k);
+  if (w) note = 'you wrote ' + w;
+  else if (f.ms > readyMs(t.k) + 1500) note = 'slow · ' + (f.ms / 1000).toFixed(1) + ' s';
+  else note = (f.n - f.c) + ' of ' + f.n + ' wrong';
+  return '<li class="trow"><i class="dot lv' + t.L + '" title="' + LEVELS[t.L] + '"></i>' +
+    '<span class="teq">' + eqHTML(t.k) + '</span>' +
+    '<span class="tnote">' + note + '</span></li>';
+}
+function capital(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+/* ================= render: practice ================= */
+var POW_UI = {
+  s: { id: 'sq', mcq: 'Pick the right answer from close copies like 289, 298 and 324.',
+       examples: { root: 'You’ll see √289 = ? and type 17.', power: 'You’ll see 17² = ? and type 289.', mix: 'A mix of √289 = ? and 17² = ? questions.' } },
+  c: { id: 'cu', mcq: 'Pick the right answer from close copies like 4913, 4931 and 5832.',
+       examples: { root: 'You’ll see ³√4913 = ? and type 17.', power: 'You’ll see 17³ = ? and type 4913.', mix: 'A mix of ³√4913 = ? and 17³ = ? questions.' } },
+  p: { id: 'pct', mcq: 'Pick the right answer from close copies like 12.5%, 11.11% and 14.28%.',
+       examples: { mix: 'The six conversions below, in random order. Sums stay separate under “Using it in quick sums”.',
+                   f2d: 'You’ll see 1/8 and type 12.5. A decimal-point key appears.',
+                   f2m: 'You’ll see 1/8 and type 12½ the way you write it: 1, 2, 1, /, 2. After 12 the cursor moves up to the fraction by itself.',
+                   d2f: 'You’ll see 12.5% and type the fraction: 1, /, 8.',
+                   m2f: 'You’ll see 12½% and type the fraction: 1, /, 8.',
+                   d2m: 'You’ll see 12.5% and type 12½ the way you write it: 1, 2, 1, /, 2. After 12 the cursor moves up to the fraction by itself.',
+                   m2d: 'You’ll see 12½% and type 12.5.',
+                   use: 'You’ll see 7.14% of 2800 = ? (type 200) and “x is 25% less than y, so x : y = ? : 4” (type 3).' } }
+};
+var TB_EXAMPLES = {
+  mul: 'You’ll see 12 × 9 = ? and type 108.',
+  div: 'You’ll see 108 ÷ 12 = ? (type 9) or 108 ÷ 9 = ? (type 12), so 108 always reminds you of 12 × 9.',
+  mix: 'A mix of 12 × 9 = ? and 108 ÷ 12 = ? questions.'
+};
+function renderHome(){
+  var st = S.settings, L = TOPIC_LETTER[st.topic], P = L ? KIND[L] : null;
+  var keys = topicKeys(), c = levelCounts(keys), best = P ? S[P.bestKey] : S.best;
+  $('#sum-label').textContent = P ? 'Exam-ready ' + P.label : 'Exam-ready facts';
+  $('#sum-ready').textContent = c[4];
+  $('#sum-total').textContent = keys.length;
+  $('#sum-today').textContent = S.days[dayKey()] || 0;
+  var sk = streak();
+  $('#sum-streak').textContent = sk + (sk === 1 ? ' day' : ' days');
+  $('#sum-best').textContent = best.sprint || '–';
+
+  $('#topic-' + st.topic).checked = true;
+  $('#panel-tables').hidden = !!P;
+  ['s', 'c', 'p'].forEach(function(l){
+    var Q = KIND[l], id = POW_UI[l].id;
+    $('#panel-' + Q.topic).hidden = L !== l;
+    if (Q.uptoKey) $('#' + id + '-upto').innerHTML = Q.uptos.map(function(u){
+      return '<button type="button" data-upto="' + u + '" aria-pressed="' + (st[Q.uptoKey] === u) + '">' + u + '</button>';
+    }).join('');
+    $('#' + id + '-mode-' + st[Q.modeKey]).checked = true;
+    $('#' + id + '-example').textContent = POW_UI[l].examples[st[Q.modeKey]];
+  });
+  $('#pct-mult').checked = !!st.pctMult;
+  $('#tb-mode-' + st.tbMode).checked = true;
+  $('#len-pick').innerHTML = LEN_STEPS.map(function(x){
+    return '<button type="button" data-len="' + x + '" aria-pressed="' + (st.len === x) + '">' + x + '</button>';
+  }).join('');
+  $('#tb-example').textContent = TB_EXAMPLES[st.tbMode];
+  $('#levelbar').innerHTML = [4,3,2,1].filter(function(l){ return c[l]; }).map(function(l){
+    return '<span class="lv' + l + '" style="width:' + (c[l] / keys.length * 100) + '%"></span>';
+  }).join('');
+  $('#legend-home').innerHTML = legendHTML(c);
+
+  /* 25 tables in rows of five; the button at the start of a row picks the whole row */
+  var sel = selTables(), h = '';
+  for (var lo = 1; lo <= st.max; lo += 5) {
+    var on = 0;
+    for (var n = lo; n < lo + 5; n++) if (sel.indexOf(n) >= 0) on++;
+    h += '<button class="tblock" data-lo="' + lo + '" aria-pressed="' + (on === 5 ? 'true' : on ? 'mixed' : 'false') + '" aria-label="Tables ' + lo + ' to ' + (lo + 4) + '">' + lo + '–' + (lo + 4) + '</button>';
+    for (n = lo; n < lo + 5; n++) {
+      h += '<button class="tb" data-n="' + n + '" aria-pressed="' + (sel.indexOf(n) >= 0) + '" aria-label="Table of ' + n + '">' + n + '</button>';
+    }
+  }
+  $('#table-picker').innerHTML = h;
+  var none = !P && !sel.length;
+  $('#sel-note').hidden = !none;
+  $$('.mode').forEach(function(b){ b.disabled = none; });
+  var tl = L === 'p' ? 'percentage table 1/2–1/' + st.pctMax : P ? P.topic + ' 1–' + st[P.uptoKey]
+    : sel.length === st.max ? 'all tables' : (sel.length === 1 ? 'table ' : 'tables ') + fmtRanges(sel);
+  $('#meta-smart').textContent = st.len + ' questions · ' + tl;
+  $('#meta-mcq').textContent = st.len + ' questions';
+  $('#desc-mcq').textContent = P ? POW_UI[L].mcq : 'Pick the right answer from close copies like 46, 48 and 84.';
+  $('#meta-sprint').textContent = best.sprint ? 'Your best: ' + best.sprint : 'No best score yet';
+
+  var tr = troubleList(3);
+  $('#trouble-home').innerHTML = tr.map(troubleRow).join('');
+  $('#trouble-home').hidden = !tr.length;
+  $('#trouble-home-empty').hidden = !!tr.length;
+}
+
+/* ================= render: learn ================= */
+var learnHidden = false, revealed = {};
+function learnLetter(n){ return n === 0 ? 's' : n === -1 ? 'c' : n === -2 ? 'p' : null; }
+function renderLearn(){
+  var n = Math.min(S.settings.learn, S.settings.max), L = learnLetter(n), P = L ? KIND[L] : null;
+  var h = '<button class="tb tb-wide" data-n="-2" aria-pressed="' + (L === 'p') + '">Percent</button>' +
+          '<button class="tb tb-wide" data-n="0" aria-pressed="' + (L === 's') + '">Squares</button>' +
+          '<button class="tb tb-wide" data-n="-1" aria-pressed="' + (L === 'c') + '">Cubes</button>';
+  for (var i = 1; i <= S.settings.max; i++) {
+    h += '<button class="tb" data-n="' + i + '" aria-pressed="' + (i === n) + '" aria-label="Table of ' + i + '">' + i + '</button>';
+  }
+  var pick = $('#learn-picker');
+  pick.innerHTML = h;
+  var pv = S.settings.pctView;
+  $('#learn-title').textContent = L === 'p' ? (pv === 'five' ? 'Percent to fraction, 5% to 100%' : 'Percentage table 1/2 to 1/' + S.settings.pctMax)
+    : P ? capital(P.topic) + ' 1 to ' + topMax(P) : 'Table of ' + n;
+  $('#learn-hook-label').textContent = L === 'p' ? 'How to learn this table' : 'Memory hook';
+  $('#learn-hook').textContent = L === 'p' ? (pv === 'five' ? PCT_FIVE_HOOK : PCT_HOOK) : P ? (L === 's' ? SQ_HOOK : CU_HOOK) : hookFor(n);
+  $('#learn-drill').textContent = L === 'p' ? (pv === 'five' ? 'Drill 5% steps' : 'Drill the percentage table') : P ? 'Drill ' + P.topic : 'Drill table ' + n;
+  $('#learn-hide').setAttribute('aria-pressed', String(learnHidden));
+  $('#learn-hide').textContent = learnHidden ? 'Show answers' : 'Hide answers';
+  var rows = '', count = P ? topMax(P) : 10;
+  $('#pct-view').hidden = L !== 'p';
+  $('#pct-view-' + S.settings.pctView).checked = true;
+  if (L === 'p') { $('#learn-list').innerHTML = pv === 'order' ? pctOrderHTML() : pv === 'five' ? pctFiveHTML() : pctFamiliesHTML(); count = 0; }
+  for (var b = P ? P.first : 1; b <= count; b++) {
+    var k = P ? L + b : key(n, b), lvl = lv(k), val, q, said;
+    if (L === 'p') {
+      var mx = mixText(1, b), dec = pctDec(1, b);
+      val = dec + '%' + (mx !== dec ? '<span class="la-sub">' + mixHTML(1, b) + '%</span>' : '');
+      q = fracHTML(1, b); said = '1 over ' + b;
+    } else {
+      val = P ? Math.pow(b, P.deg) : n * b;
+      q = P ? b + '<sup class="pow">' + P.deg + '</sup>' : n + ' <span class="op">×</span> ' + b;
+      said = P ? b + (P.deg === 3 ? ' cubed' : ' squared') : n + ' × ' + b;
+    }
+    var ans = (learnHidden && !revealed[b])
+      ? '<button class="la-hidden" data-b="' + b + '" aria-label="Show answer for ' + said + '">?</button>'
+      : '<span class="la">' + val + '</span>';
+    rows += '<li class="lrow"><span class="lq">' + q + ' <span class="op">=</span></span>' + ans +
+      '<i class="dot lv' + lvl + '" title="' + LEVELS[lvl] + '"></i></li>';
+  }
+  if (L !== 'p') $('#learn-list').innerHTML = rows;
+  var cur = pick.querySelector('[aria-pressed="true"]');
+  if (cur && !$('#scr-learn').hidden) {
+    var left = cur.offsetLeft - pick.clientWidth / 2 + cur.clientWidth / 2;
+    pick.scrollLeft = Math.max(0, left);
+  }
+}
+
+/* One row of the percentage table: fraction | mixed | decimal | level dot. */
+function pctRowHTML(d){
+  var lvl = lv('p' + d), mx = mixText(1, d), dec = pctDec(1, d);
+  var cells = (learnHidden && !revealed[d])
+    ? '<button class="la-hidden" data-b="' + d + '" aria-label="Show 1 over ' + d + ' as a percentage">?</button>'
+    : mx === dec ? '<span class="pboth">' + dec + '%</span>'
+    : '<span class="pm">' + mixHTML(1, d) + '%</span><span class="pd">' + dec + '%</span>';
+  return '<li class="prow"><span class="pf">' + fracHTML(1, d) + '</span>' + cells + '<i class="dot lv' + lvl + '" title="' + LEVELS[lvl] + '"></i></li>';
+}
+var PCT_HEAD = '<li class="ptable-head" aria-hidden="true"><span>Fraction</span><span>Mixed fraction</span><span>Decimal</span></li>';
+/* The whole table straight through, for quick revision. */
+function pctOrderHTML(){
+  var h = PCT_HEAD;
+  for (var d = 2; d <= S.settings.pctMax; d++) h += pctRowHTML(d);
+  return h;
+}
+/* 5% to 100% in steps of 5, each as its simplest fraction (every 5% is 1/20). */
+var PCT_FIVE_HEAD = '<li class="ptable-head five" aria-hidden="true"><span>Percent</span><span>Fraction</span></li>';
+function pctFiveHTML(){
+  var h = PCT_FIVE_HEAD;
+  for (var pc = 5; pc <= 100; pc += 5) {
+    var g = gcd(pc, 100), n = pc / g, d = 100 / g, b = 'f' + pc;
+    var ans = (learnHidden && !revealed[b])
+      ? '<button class="la-hidden" data-b="' + b + '" aria-label="Show ' + pc + '% as a fraction">?</button>'
+      : '<span class="pfa">' + (d === 1 ? n : fracHTML(n, d)) + '</span>';
+    var lvl = pc < 100 ? lv(fiveKey(pc)) : -1;   /* 100% = 1 is never drilled, so it has no progress dot */
+    h += '<li class="prow five"><span class="pp">' + pc + '%</span>' + ans +
+      (lvl < 0 ? '<i></i>' : '<i class="dot lv' + lvl + '" title="' + LEVELS[lvl] + '"></i>') + '</li>';
+  }
+  return h;
+}
+function pctFamiliesHTML(){
+  var h = PCT_HEAD;
+  PCT_FAMILIES.forEach(function(F, fi){
+    h += '<li class="fam"><div class="fam-head"><h3>' + F.name + '</h3><button class="link fam-drill" data-fam="' + fi + '">Drill these ' + F.rows.length + '</button></div>' +
+      '<p class="fam-rule">' + F.rule + '</p><ol>';
+    F.rows.forEach(function(d){ h += pctRowHTML(d); });
+    h += '</ol></li>';
+  });
+  return h;
+}
+
+/* ================= render: progress ================= */
+var omrSel = null;
+var OMR_HINT = 'Each circle is one fact. Tap one to see how you do on it.';
+var OMR_POW_HINT = {
+  s: 'Each circle is a number. Tap one to see how you do on its square and square root.',
+  c: 'Each circle is a number. Tap one to see how you do on its cube and cube root.',
+  p: 'Each circle is one row of the table, like 1/8. Tap one to see how you do on it.'
+};
+function renderProgress(){
+  var keys = rangeKeys(), n = 0, c = 0;
+  allKeys().forEach(function(k){ var f = S.facts[k]; if (f) { n += f.n; c += f.c; } });
+  $('#st-answered').textContent = n;
+  $('#st-acc').textContent = n ? Math.round(c / n * 100) + '%' : '–';
+  $('#st-days').textContent = Object.keys(S.days).filter(function(d){ return S.days[d] > 0; }).length;
+
+  var h = '<span></span>';
+  for (var b = 1; b <= 10; b++) h += '<span class="omr-col">×' + b + '</span>';
+  for (var a = 1; a <= S.settings.max; a++) {
+    h += '<span class="omr-row">' + a + '</span>';
+    for (b = 1; b <= 10; b++) {
+      var k = key(a, b), L = lv(k);
+      h += '<button class="ob lv' + L + '" data-k="' + k + '" aria-pressed="' + (omrSel === k) + '" aria-label="' + a + ' × ' + b + ' = ' + (a * b) + ', ' + LEVELS[L] + '">' + (a * b) + '</button>';
+    }
+  }
+  $('#omr').innerHTML = h;
+  $('#legend-progress').innerHTML = legendHTML(levelCounts(keys));
+
+  ['s', 'c', 'p'].forEach(function(l){
+    var P = POW[l], sh = '';
+    powKeys(l).forEach(function(pk){
+      var m = powN(pk), lvl = lv(pk);
+      if (l === 'p') {
+        sh += '<button class="ob lv' + lvl + '" data-k="' + pk + '" aria-pressed="' + (omrSel === pk) + '" aria-label="1 over ' + m + ' = ' + pctDec(1, m) + '%, ' + LEVELS[lvl] + '"><span class="fr1">1/' + m + '</span></button>';
+        return;
+      }
+      sh += '<button class="ob lv' + lvl + '" data-k="' + pk + '" aria-pressed="' + (omrSel === pk) + '" aria-label="' + m + (P.deg === 3 ? ' cubed = ' : ' squared = ') + powVal(pk) + ', ' + LEVELS[lvl] + '">' + m + '</button>';
+    });
+    $('#omr-' + l).innerHTML = sh;
+    $('#legend-' + l).innerHTML = legendHTML(levelCounts(powKeys(l)));
+  });
+  showOmrDetails();
+
+  var tr = troubleList(10);
+  $('#trouble-full').innerHTML = tr.map(troubleRow).join('');
+  $('#trouble-full').hidden = !tr.length;
+  $('#trouble-full-empty').hidden = !!tr.length;
+  $('#drill-trouble').hidden = !tr.length;
+  $('#drill-trouble').textContent = tr.length === 1 ? 'Drill this fact' : 'Drill these ' + tr.length + ' facts';
+}
+function selInRange(k){
+  if (!k) return false;
+  var P = kindOf(k);
+  return P ? (isPct(k) ? pctParts(k).d : powN(k)) <= topMax(P) : parseKey(k)[0] <= S.settings.max;
+}
+function showOmrDetails(){
+  var ok = selInRange(omrSel), P = ok ? kindOf(omrSel) : null;
+  $('#omr-detail').innerHTML = ok && !P ? factDetail(omrSel) : OMR_HINT;
+  ['s', 'c', 'p'].forEach(function(l){
+    $('#omr-' + l + '-detail').innerHTML = ok && P && omrSel.charAt(0) === l ? factDetail(omrSel) : OMR_POW_HINT[l];
+  });
+}
+function factDetail(k){
+  var f = S.facts[k], L = lv(k);
+  var s = '<b>' + eqText(k) + '</b> · ' + LEVELS[L];
+  if (f && f.n) {
+    s += ' · ' + f.c + ' of ' + f.n + ' right';
+    if (f.ms) s += ' · usually ' + (f.ms / 1000).toFixed(1) + ' s';
+    var w = wrongHTML(f, k); if (w) s += ' · you wrote ' + w;
+  } else s += ' · not asked yet';
+  return s;
+}
+
+function renderAll(){ renderHome(); renderLearn(); renderProgress(); }
+
+/* ================= tabs ================= */
+function showTab(name){
+  ['practice','learn','progress'].forEach(function(t){ $('#scr-' + t).hidden = t !== name; });
+  $$('.tab').forEach(function(b){
+    if (b.dataset.tab === name) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+  if (name === 'learn') renderLearn();
+  if (name === 'progress') renderProgress();
+  window.scrollTo(0, 0);
+}
+$$('.tab').forEach(function(b){ b.addEventListener('click', function(){ showTab(b.dataset.tab); }); });
+$$('[data-goto]').forEach(function(b){ b.addEventListener('click', function(){ showTab(b.dataset.goto); }); });
+
+/* ================= practice screen events ================= */
+$('#table-picker').addEventListener('click', function(e){
+  var blk = e.target.closest('.tblock'), b = e.target.closest('.tb'), sel = selTables(), again;
+  if (blk) {
+    /* a row button: if the whole row is picked, unpick it; otherwise pick all five */
+    var lo = Number(blk.dataset.lo), row = [lo, lo + 1, lo + 2, lo + 3, lo + 4];
+    var full = row.every(function(x){ return sel.indexOf(x) >= 0; });
+    sel = full ? sel.filter(function(x){ return row.indexOf(x) < 0; }) : sel.concat(row.filter(function(x){ return sel.indexOf(x) < 0; }));
+    again = '[data-lo="' + lo + '"]';
+  } else if (b) {
+    var n = Number(b.dataset.n), i = sel.indexOf(n);
+    if (i >= 0) sel.splice(i, 1); else sel.push(n);
+    again = '[data-n="' + n + '"]';
+  } else return;
+  S.settings.sel = sel.sort(function(x, y){ return x - y; });
+  S.settingsAt = Date.now(); persist(); renderHome();
+  var el = $('#table-picker ' + again); if (el) el.focus();
+});
+$('#sel-all').addEventListener('click', function(){
+  var a = []; for (var n = 1; n <= S.settings.max; n++) a.push(n);
+  S.settings.sel = a; S.settingsAt = Date.now(); persist(); renderHome();
+});
+$('#sel-none').addEventListener('click', function(){
+  S.settings.sel = []; S.settingsAt = Date.now(); persist(); renderHome();
+});
+$$('.mode').forEach(function(b){
+  b.addEventListener('click', function(){
+    var L = TOPIC_LETTER[S.settings.topic];
+    if (L === 'p' && needsMixed(S.settings.pctMode)) {
+      startSession(b.dataset.mode, powKeys('p').filter(function(k){ return !pctExact(1, powN(k)); }), {}); return;
+    }
+    if (L) { startSession(b.dataset.mode, practiceKeys(L), {}); return; }
+    var sel = selTables(); if (!sel.length) return;
+    startSession(b.dataset.mode, tableKeys(sel), {});
+  });
+});
+$('#scr-practice').addEventListener('change', function(e){
+  var t = e.target, st = S.settings;
+  if (t.name === 'topic') st.topic = t.value;
+  else if (t.name === 'tb-mode') st.tbMode = t.value;
+  else if (t.name === 'sq-mode') st.sqMode = t.value;
+  else if (t.name === 'cu-mode') st.cuMode = t.value;
+  else if (t.name === 'pct-mode') st.pctMode = t.value;
+  else if (t.id === 'pct-mult') st.pctMult = t.checked;
+  else return;
+  S.settingsAt = Date.now(); persist(); renderAll();
+});
+
+$('#scr-practice').addEventListener('click', function(e){
+  var l = e.target.closest('[data-len]');
+  if (l) {
+    S.settings.len = Number(l.dataset.len); S.settingsAt = Date.now(); persist(); renderHome();
+    var a = $('#len-pick [data-len="' + l.dataset.len + '"]'); if (a) a.focus();
+    return;
+  }
+  var u = e.target.closest('[data-upto]'); if (!u) return;
+  var Q = POW[u.parentNode.id === 'sq-upto' ? 's' : 'c'];
+  S.settings[Q.uptoKey] = Number(u.dataset.upto); S.settingsAt = Date.now(); persist(); renderAll();
+  var again = $('#' + u.parentNode.id + ' [data-upto="' + u.dataset.upto + '"]'); if (again) again.focus();
+});
+
+/* ================= learn events ================= */
+$('#learn-picker').addEventListener('click', function(e){
+  var b = e.target.closest('.tb'); if (!b) return;
+  S.settings.learn = Number(b.dataset.n); S.settingsAt = Date.now(); persist();
+  revealed = {}; renderLearn();
+});
+$('#learn-hide').addEventListener('click', function(){ learnHidden = !learnHidden; revealed = {}; renderLearn(); });
+$('#pct-view').addEventListener('change', function(e){
+  S.settings.pctView = e.target.value; S.settingsAt = Date.now(); persist(); renderLearn();
+});
+$('#learn-list').addEventListener('click', function(e){
+  var fam = e.target.closest('.fam-drill');
+  if (fam) { openDrillSheet('fam', [Number(fam.dataset.fam)]); return; }
+  var b = e.target.closest('.la-hidden'); if (!b) return;
+  revealed[b.dataset.b] = true; renderLearn();
+});
+$('#learn-drill').addEventListener('click', function(){
+  var n = Math.min(S.settings.learn, S.settings.max), L = learnLetter(n);
+  if (L === 'p') { var pv = S.settings.pctView; openDrillSheet(pv === 'order' ? 'row' : pv === 'five' ? 'five' : 'fam'); return; }
+  if (L) { openPowSheet(L); return; }
+  openTableSheet(n);
+});
+
+/* ================= drill pop-up: pick the format, the drill starts ================= */
+/* 12½ rather than "12 1/2" where a single fraction symbol exists */
+var FRAC_GLYPH = { '1/2': '½', '1/3': '⅓', '2/3': '⅔', '1/4': '¼', '3/4': '¾', '1/6': '⅙', '1/8': '⅛' };
+function mixPretty(k, d){
+  var m = pctMix(k, d); if (!m.n) return String(m.w);
+  var g = FRAC_GLYPH[m.n + '/' + m.d];
+  return g ? m.w + g : m.w + ' ' + m.n + '/' + m.d;
+}
+function needsMixed(m){ return ['f2m', 'm2f', 'd2m', 'm2d'].indexOf(m) >= 0; }
+var DRILL_FORMATS = [
+  ['mix', 'All mixed', 'All six conversions, random order'],
+  ['f2d', 'Fraction → Decimal'], ['f2m', 'Fraction → Mixed fraction'],
+  ['d2f', 'Decimal → Fraction'], ['m2f', 'Mixed fraction → Fraction'],
+  ['d2m', 'Decimal → Mixed fraction'], ['m2d', 'Mixed fraction → Decimal']
+];
+/* The pop-up follows the Learn view. Families: pick families (the one you tapped starts selected).
+   In order and 5% steps: no picking, the drill covers the whole list.
+   Squares and cubes ('pow'): pick how far to go and what to be asked, the same choices as on Practice. */
+var drillKind = 'fam', drillSel = [], drillWant = 'mix', drillPow = 's', drillUpto = 20, drillLen = 20, drillTable = 8;
+/* a table: 8 × 7 → 56 and 56 ÷ 7 → 8 */
+function tblCards(){
+  var n = drillTable, p = n * 7;
+  return [['mix', 'Both', 'Multiply and divide, random order'],
+          ['mul', n + ' × 7 → ' + p, 'Multiply'],
+          ['div', p + ' ÷ 7 → ' + n, 'Divide']];
+}
+/* the cards show 17 (√289 → 17), or the top of a smaller range */
+function powCards(){
+  var P = POW[drillPow], n = drillUpto >= 17 ? 17 : drillUpto - 1, v = Math.pow(n, P.deg);
+  return [['mix', 'Both', capital(P.noun) + ' roots and ' + P.label + ', random order'],
+          ['root', P.rootSign + v + ' → ' + n, capital(P.noun) + ' root'],
+          ['power', n + P.sup + ' → ' + v, capital(P.noun)]];
+}
+var FIVE_STEPS = [];
+for (var fs = 5; fs < 100; fs += 5) FIVE_STEPS.push(fs);   /* 100% = 1 has nothing to drill */
+var FIVE_FORMATS = [
+  ['both', 'Both ways', 'Percent to fraction and back, random order'],
+  ['d2f', 'Percent → Fraction'], ['f2d', 'Fraction → Percent']
+];
+function fiveKey(pc){ var g = gcd(pc, 100), n = pc / g, d = 100 / g; return n === 1 ? 'p' + d : 'p' + n + '/' + d; }
+var DRILL_ALL = {
+  fam: function(){ return PCT_FAMILIES.map(function(F, i){ return i; }); },
+  row: function(){ var o = []; for (var d = 2; d <= S.settings.pctMax; d++) o.push(d); return o; },
+  five: function(){ return FIVE_STEPS.slice(); }
+};
+function allFams(){ return DRILL_ALL.fam(); }
+$('#drill-fams').innerHTML = PCT_FAMILIES.map(function(F, i){
+  return '<button type="button" data-id="' + i + '" aria-pressed="false">' + F.name + '</button>';
+}).join('');
+/* the 1/n rows behind the chosen families or rows */
+function drillRows(){
+  var rows = drillKind === 'row' ? drillSel.slice() : [];
+  if (drillKind === 'fam') drillSel.forEach(function(i){ rows = rows.concat(PCT_FAMILIES[i].rows); });
+  return rows.filter(function(d){ return d <= S.settings.pctMax; }).sort(function(a, b){ return a - b; });
+}
+function mixedRows(rows){ return rows.filter(function(d){ return !pctExact(1, d); }); }
+/* the chosen format, or All mixed while the chosen rows have no mixed fractions */
+function drillFmt(){
+  if (drillKind === 'five' || drillKind === 'pow' || drillKind === 'tbl') return drillWant;
+  var rows = drillRows(); return needsMixed(drillWant) && rows.length && !mixedRows(rows).length ? 'mix' : drillWant;
+}
+/* a percentage drill in full asks every row three times */
+function fullLen(n){ return n ? Math.max(n * 3, Math.min(8, n * 4)) : 0; }
+function drillPlan(fmt){
+  if (drillKind === 'tbl') return { keys: tableKeys([drillTable]), len: drillLen, full: 0 };
+  if (drillKind === 'pow') return { keys: powKeys(drillPow).filter(function(k){ return powN(k) <= drillUpto; }), len: drillLen, full: 0 };
+  var keys = drillKind === 'five' ? drillSel.map(fiveKey)
+    : (needsMixed(fmt) ? mixedRows(drillRows()) : drillRows()).map(function(d){ return 'p' + d; });
+  var full = fullLen(keys.length);
+  return { keys: keys, full: full, len: drillLen === 'all' || drillLen >= full ? full : drillLen };
+}
+/* the format cards show a real row from the selection, so they change when the selection does */
+function renderDrillModes(){
+  var cards;
+  if (drillKind === 'pow' || drillKind === 'tbl') {
+    cards = (drillKind === 'pow' ? powCards() : tblCards()).map(function(c){ return [c[0], c[1], c[2], false]; });
+  } else if (drillKind === 'five') {
+    var pick5 = drillSel.filter(function(pc){ return pctParts(fiveKey(pc)).k2 > 1; })[0] || drillSel[0] || 35;
+    var pt = pctParts(fiveKey(pick5)), fr5 = pt.k2 + '/' + pt.d, s5 = { d2f: pick5 + '% → ' + fr5, f2d: fr5 + ' → ' + pick5 + '%' };
+    cards = FIVE_FORMATS.map(function(f){ return [f[0], f[0] === 'both' ? f[1] : s5[f[0]], f[0] === 'both' ? f[2] : f[1], false]; });
+  } else {
+    var rows = drillRows(), mixed = mixedRows(rows);
+    var ex = mixed.length ? mixed[0] : rows.length ? rows[0] : 8, dec = pctDec(1, ex) + '%', mx = mixPretty(1, ex) + '%', fr = '1/' + ex;
+    var sample = { f2d: fr + ' → ' + dec, f2m: fr + ' → ' + mx, d2f: dec + ' → ' + fr, m2f: mx + ' → ' + fr, d2m: dec + ' → ' + mx, m2d: mx + ' → ' + dec };
+    cards = DRILL_FORMATS.map(function(f){
+      var off = needsMixed(f[0]) && rows.length && !mixed.length;
+      return [f[0], f[0] === 'mix' ? f[1] : sample[f[0]], off ? 'No mixed fractions in these rows' : f[0] === 'mix' ? f[2] : f[1], off];
+    });
+  }
+  $('#drill-modes').innerHTML = cards.map(function(c){
+    return '<button type="button" data-fmt="' + c[0] + '" class="' + (c[0] === 'mix' || c[0] === 'both' ? 'wide' : '') + '" aria-pressed="false"' +
+      (c[3] ? ' disabled' : '') + '><b>' + c[1] + '</b><small>' + c[2] + '</small></button>';
+  }).join('');
+  syncDrill();
+}
+function syncDrill(){
+  var n = drillSel.length, fmt = drillFmt(), plan = drillPlan(fmt), title, sub;
+  $$('#drill-fams button').forEach(function(b){ b.setAttribute('aria-pressed', String(drillSel.indexOf(Number(b.dataset.id)) >= 0)); });
+  $$('#drill-modes button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.fmt === fmt)); });
+  if (drillKind === 'fam') {
+    title = n === PCT_FAMILIES.length ? 'Drill the whole table' : n === 1 ? 'Drill ' + PCT_FAMILIES[drillSel[0]].name
+      : n ? 'Drill ' + n + ' families' : 'Drill';
+    sub = n ? drillRows().map(function(d){ return '1/' + d; }).join(' · ') : 'Pick at least one family.';
+  } else if (drillKind === 'row') {
+    title = 'Drill the whole table';
+    sub = 'All ' + n + ' rows, 1/2 to 1/' + S.settings.pctMax + '.';
+  } else if (drillKind === 'tbl') {
+    title = 'Drill table ' + drillTable;
+    sub = drillTable + ' × 1 to ' + drillTable + ' × 10.';
+  } else if (drillKind === 'pow') {
+    var P = POW[drillPow];
+    $$('#drill-upto button').forEach(function(b){ b.setAttribute('aria-pressed', String(Number(b.dataset.upto) === drillUpto)); });
+    title = 'Drill ' + P.label + ' 1–' + drillUpto;
+    sub = 'From 1' + P.sup + ' = 1 to ' + drillUpto + P.sup + ' = ' + Math.pow(drillUpto, P.deg) + '.';
+  } else {
+    title = 'Drill all 5% steps';
+    sub = 'All ' + n + ' steps, 5% to 95%. Every 5% is 1/20.';
+  }
+  $('#drill-title').textContent = title;
+  $('#drill-rows').textContent = sub;
+  renderLenChips(plan);
+  $('#drill-count').textContent = plan.len ? '· ' + plan.len + ' questions' : '';
+  $('#drill-go').disabled = !plan.len;
+}
+/* How many questions: 10–50 for squares, cubes and tables (the same choice as on Practice).
+   Percentage drills also offer "All", which asks every row three times; a drill of 20 or fewer shows no choice. */
+function renderLenChips(plan){
+  var pct = drillKind !== 'pow' && drillKind !== 'tbl';
+  var opts = pct ? LEN_STEPS.filter(function(x){ return x < plan.full; }).concat(['all']) : LEN_STEPS;
+  var cur = pct && (drillLen === 'all' || drillLen >= plan.full) ? 'all' : drillLen;
+  $('#drill-len-block').hidden = pct && plan.full <= 20;
+  $('#drill-len').innerHTML = opts.map(function(x){
+    return '<button type="button" data-len="' + x + '" aria-pressed="' + (x === cur) + '">' + (x === 'all' ? 'All ' + plan.full : x) + '</button>';
+  }).join('');
+}
+function openDrillSheet(kind, sel){
+  drillKind = kind; drillSel = (sel || DRILL_ALL[kind]()).slice();
+  drillWant = kind === 'five' ? S.settings.fiveMode : S.settings.drillMode; drillLen = 'all';
+  $('#drill-pick').hidden = kind !== 'fam';
+  $('#drill-upto-block').hidden = true;
+  renderDrillModes();
+  showDrillSheet();
+}
+/* Learn → Drill squares / Drill cubes */
+function openPowSheet(L){
+  var P = POW[L];
+  drillKind = 'pow'; drillPow = L; drillSel = [];
+  drillUpto = S.settings[P.uptoKey]; drillWant = S.settings[P.modeKey]; drillLen = S.settings.len;
+  $('#drill-pick').hidden = true;
+  $('#drill-upto-block').hidden = false;
+  $('#drill-upto-h').textContent = capital(P.topic) + ' up to';
+  $('#drill-upto').className = 'upto' + (P.uptos.length === 4 ? ' c4' : '');
+  $('#drill-upto').innerHTML = P.uptos.map(function(u){
+    return '<button type="button" data-upto="' + u + '" aria-pressed="false">' + u + '</button>';
+  }).join('');
+  renderDrillModes();
+  showDrillSheet();
+}
+/* Learn → Drill table 8 */
+function openTableSheet(n){
+  drillKind = 'tbl'; drillTable = n; drillSel = [];
+  drillWant = S.settings.tbMode; drillLen = S.settings.len;
+  $('#drill-pick').hidden = true;
+  $('#drill-upto-block').hidden = true;
+  renderDrillModes();
+  showDrillSheet();
+}
+function showDrillSheet(){
+  var sheet = $('#drill-sheet');
+  if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', '');
+  sheet.scrollTop = 0;
+}
+$('#drill-len').addEventListener('click', function(e){
+  var b = e.target.closest('[data-len]'); if (!b) return;
+  drillLen = b.dataset.len === 'all' ? 'all' : Number(b.dataset.len); syncDrill();
+});
+$('#drill-upto').addEventListener('click', function(e){
+  var b = e.target.closest('[data-upto]'); if (!b) return;
+  drillUpto = Number(b.dataset.upto); renderDrillModes();
+});
+function closeDrillSheet(){ var sh = $('#drill-sheet'); if (sh.close) sh.close(); else sh.removeAttribute('open'); }
+$('#drill-fams').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-id]'); if (!b) return;
+  var i = Number(b.dataset.id), at = drillSel.indexOf(i);
+  if (at >= 0) drillSel.splice(at, 1); else drillSel.push(i);
+  drillSel.sort(function(a, b){ return a - b; });
+  renderDrillModes();
+});
+$('#drill-all').addEventListener('click', function(){ drillSel = allFams(); renderDrillModes(); });
+$('#drill-none').addEventListener('click', function(){ drillSel = []; renderDrillModes(); });
+$('#drill-modes').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-fmt]'); if (!b || b.disabled) return;
+  drillWant = b.dataset.fmt; syncDrill();
+});
+$('#drill-go').addEventListener('click', function(){
+  var fmt = drillFmt(), plan = drillPlan(fmt); if (!plan.len) return;
+  if (drillKind === 'pow' || drillKind === 'tbl') {
+    /* the same choices as on Practice, so both places stay in step */
+    if (drillKind === 'pow') { var P = POW[drillPow]; S.settings[P.uptoKey] = drillUpto; S.settings[P.modeKey] = fmt; }
+    else S.settings.tbMode = fmt;
+    S.settings.len = drillLen;
+    S.settingsAt = Date.now(); persist(); renderAll();
+    closeDrillSheet();
+    startSession('smart', plan.keys, { len: plan.len });
+    return;
+  }
+  if (drillKind === 'five') S.settings.fiveMode = fmt; else S.settings.drillMode = fmt;
+  S.settingsAt = Date.now(); persist();
+  closeDrillSheet();
+  startSession('smart', plan.keys, { len: plan.len, pctMode: fmt, noMult: true, five: drillKind === 'five' });
+});
+$('#drill-close').addEventListener('click', closeDrillSheet);
+$('#drill-sheet').addEventListener('click', function(e){ if (e.target === $('#drill-sheet')) closeDrillSheet(); });
+
+/* ================= progress events ================= */
+function onOmrClick(e){
+  var b = e.target.closest('.ob'); if (!b) return;
+  omrSel = omrSel === b.dataset.k ? null : b.dataset.k;
+  $$('#omr .ob, #omr-s .ob, #omr-c .ob, #omr-p .ob').forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset.k === omrSel)); });
+  showOmrDetails();
+}
+['#omr', '#omr-s', '#omr-c', '#omr-p'].forEach(function(id){ $(id).addEventListener('click', onOmrClick); });
+$('#drill-trouble').addEventListener('click', function(){
+  var ks = troubleList(10).map(function(t){ return t.k; });
+  if (ks.length) startSession('smart', ks, { len: Math.min(30, Math.max(8, ks.length * 3)) });
+});
+
+/* ================= quiz ================= */
+var sess = null, sessSeq = 0, lastTrigger = null;
+var quizEl = $('#quiz'), qEl = $('#q'), stageEl = $('#stage'), fbEl = $('#feedback'), paceEl = $('#pace');
+
+function startSession(mode, pool, opts){
+  if (sess) clearTimers();
+  if (quizEl.hidden) lastTrigger = document.activeElement;
+  /* A round is "squares", "cubes" or "tables" when every fact is of that kind, else "mixed". */
+  var kinds = {};
+  pool.forEach(function(k){ var P = kindOf(k); kinds[P ? P.topic : 'tables'] = 1; });
+  var kl = Object.keys(kinds), topic = kl.length === 1 ? kl[0] : 'mixed';
+  sess = {
+    id: ++sessSeq, mode: mode, pool: pool.slice(), len: mode === 'sprint' ? Infinity : (opts.len || S.settings.len),
+    idx: 0, answered: 0, correct: 0, times: [], mistakes: [], retry: [], recent: [], lastK: null,
+    q: null, tokens: null, phase: 'ask', input: '', t0: 0, ends: 0, timer: 0, to: 0, opts: null,
+    topic: topic, startOpts: opts
+  };
+  sess.readyBefore = levelCounts(sessReadyKeys())[4];
+  quizEl.hidden = false;
+  document.documentElement.style.overflow = 'hidden';
+  $('#result').hidden = true;
+  stageEl.hidden = false;
+  $('#q-mode').textContent = MODE_NAMES[mode];
+  $('#quiz-fill').style.transition = mode === 'sprint' ? 'none' : '';
+  renderSoundBtn();
+  quizEl.focus();
+  if (mode === 'sprint') {
+    sess.ends = performance.now() + 60000;
+    sess.timer = setInterval(sprintTick, 100);
+    sprintTick();
+  }
+  next();
+}
+function sessReadyKeys(){
+  return sess.topic === 'mixed' ? allKeys() : topicKeys(sess.topic);
+}
+function clearTimers(){
+  if (!sess) return;
+  clearInterval(sess.timer); clearTimeout(sess.to);
+}
+function later(fn, ms){
+  var id = sess.id;
+  clearTimeout(sess.to);
+  sess.to = setTimeout(function(){ if (sess && sess.id === id) fn(); }, ms);
+}
+function sprintTick(){
+  if (!sess || sess.mode !== 'sprint' || sess.phase === 'done') return;
+  var left = Math.max(0, sess.ends - performance.now());
+  var s = Math.ceil(left / 1000);
+  $('#quiz-count').textContent = '0:' + String(s).padStart(2, '0') + ' · ' + sess.correct + ' right';
+  $('#quiz-fill').style.width = (left / 60000 * 100) + '%';
+  if (left <= 0 && sess.phase === 'ask') finish();
+}
+
+function pickKey(){
+  var upcoming = sess.idx + 1, i;
+  for (i = 0; i < sess.retry.length; i++) {
+    if (sess.retry[i].due <= upcoming && sess.retry[i].k !== sess.lastK) return sess.retry.splice(i, 1)[0].k;
+  }
+  var pool = sess.pool.filter(function(k){ return sess.recent.indexOf(k) < 0; });
+  if (!pool.length) pool = sess.pool.filter(function(k){ return k !== sess.lastK; });
+  if (!pool.length) pool = sess.pool;
+  var tot = 0, w = pool.map(function(k){ var x = weightOf(k); if (sess.mode === 'sprint') x = Math.sqrt(x); tot += x; return x; });
+  var r = Math.random() * tot;
+  for (i = 0; i < pool.length; i++) { r -= w[i]; if (r <= 0) return pool[i]; }
+  return pool[pool.length - 1];
+}
+function pick(list){ return list[Math.floor(Math.random() * list.length)]; }
+function makeQ(k){
+  var q = isPct(k) ? makePctQ(k) : makeCoreQ(k);
+  if (!q.accept) q.accept = [String(q.ans)];   /* every answer string that counts as right */
+  return q;
+}
+function makeCoreQ(k){
+  var P = powOf(k);
+  if (P) {
+    var n = powN(k), m = S.settings[P.modeKey], p = powVal(k);
+    var t = m === 'power' ? 'pow' : m === 'root' ? 'root' : (Math.random() < 0.5 ? 'pow' : 'root');
+    return { k: k, n: n, p: p, deg: P.deg, type: t, ans: t === 'pow' ? p : n };
+  }
+  var ab = parseKey(k), a = ab[0], b = ab[1], p = a * b, m = S.settings.tbMode;
+  var type = m === 'div' || (m === 'mix' && Math.random() < 0.5) ? 'div' : 'mul';
+  /* division both ways: 108 ÷ 12 = 9 and 108 ÷ 9 = 12 */
+  var by = Math.random() < 0.5 ? b : a;
+  return { k: k, a: a, b: b, p: p, type: type, by: by, ans: type === 'mul' ? p : p / by };
+}
+/* Percentage questions for row 1/d, by the format chosen in Practice:
+   f2p  1/8 = ?%  as a decimal        (typed with a decimal point; 16.66 and 16.67 both count)
+   f2m  1/8 = ?%  as a mixed fraction (typed as 12 1/2 with the space and / keys)
+   p2f  12.5% = 1/?  or  12½% = 1/?   (style picks which form is shown)
+   d2m  12.5% = ?%  as a mixed fraction
+   m2d  12½% = ?%  as a decimal
+   of   12.5% of 640 = ?
+   chg  x is 25% less than y, so x : y = ? : 4
+   Once a row is Strong, multiples like 3/8 or 5/11 start to appear. */
+var PCT_MODE_TYPES = { mix: ['f2d', 'f2m', 'd2f', 'm2f', 'd2m', 'm2d'], f2d: ['f2d'], f2m: ['f2m'],
+  d2f: ['d2f'], m2f: ['m2f'], d2m: ['d2m'], m2d: ['m2d'], use: ['of', 'chg'], both: ['f2d', 'd2f'] };
+function pctExact(k, d){ return mixText(k, d) === pctDec(k, d); }
+/* A typed mixed fraction like "14 2/7" or "25"; equal values count, so "8 4/12" is as good as "8 1/3". */
+function mixEquals(raw, k, d){
+  var m = /^(\d+)(?: (\d+)\/(\d+))?$/.exec(String(raw).trim());
+  if (!m) return false;
+  var w = +m[1], n = m[2] ? +m[2] : 0, dd = m[3] ? +m[3] : 1;
+  return dd > 0 && (w * dd + n) * d === 100 * k * dd;
+}
+/* Fractions and mixed fractions are typed straight through, the way they are written:
+   1/8 as 1 / 8, and 4 16/21 as 4 1 6 / 2 1. The whole number ends after as many digits as the right
+   one has (4.76% → 1 digit), then the cursor jumps up to the top of the fraction by itself. */
+function wholeLen(q){ return String(q.ans).split(' ')[0].length; }
+function readTyped(raw, q){
+  raw = String(raw).replace(/ /g, '');
+  var m = /^(\d*)(?:\/(\d*))?$/.exec(raw);
+  if (!m) return null;
+  var top = m[1], bar = raw.indexOf('/') >= 0, bot = m[2] || '';
+  if (q.fracAns) return { w: '', n: top, d: bot, bar: bar };
+  var wl = wholeLen(q);
+  return { w: top.slice(0, wl), n: top.slice(wl), d: bot, bar: bar };
+}
+function typedRight(t, q){
+  if (!t) return false;
+  if (q.fracAns) return !!(t.n && t.d) && +t.n * q.d === q.k2 * +t.d && (!q.five || gcd(+t.n, +t.d) === 1);
+  if (!t.w) return false;
+  if (!t.bar) return !t.n && +t.w * q.d === 100 * q.k2;
+  return !!(t.n && t.d) && (+t.w * +t.d + +t.n) * q.d === 100 * q.k2 * +t.d;
+}
+/* "12 1/2", "1/9" or "25": what was typed, written out */
+function typedText(raw, q){
+  var t = readTyped(raw, q);
+  if (!t) return String(raw);
+  if (q.fracAns) return t.n + (t.bar ? '/' + t.d : '');
+  return t.w + (t.n || t.bar ? ' ' + t.n + '/' + t.d : '');
+}
+/* The answer box while typing: the cursor shows where the next digit goes (whole, top, bottom). */
+function typedHTML(raw, q, live){
+  var t = readTyped(raw, q) || { w: '', n: '', d: '', bar: false }, ph = '<span class="ph">?</span>';
+  function part(v, active){ return '<span' + (active && live ? ' class="cur"' : '') + '>' + (v || (active && live ? '' : ph)) + '</span>'; }
+  if (q.fracAns) return '<span class="fr afr">' + part(t.n, !t.bar) + part(t.d, t.bar) + '</span>';
+  var onTop = t.n || t.bar || t.w.length >= wholeLen(q);
+  if (!onTop) return part(t.w, true) + (t.w || !live ? '<span class="fr afr ph"><span>?</span><span>?</span></span>' : '');
+  if (!live && !t.n && !t.bar) return '<span>' + t.w + '</span>';   /* a whole-number answer like 25 */
+  return '<span>' + t.w + '</span><span class="fr afr">' + part(t.n, !t.bar) + part(t.d, t.bar) + '</span>';
+}
+function fracStrHTML(v){ var m = /^(\d+)\/(\d+)$/.exec(v); return m ? fracHTML(m[1], m[2]) : v; }
+function isRight(q, raw){
+  if (q.mixAns || q.fracAns) return typedRight(readTyped(raw, q), q);
+  return q.accept.indexOf(normNum(raw)) >= 0;
+}
+function makePctQ(k){
+  var pp = pctParts(k), d = pp.d, m = (sess && sess.startOpts && sess.startOpts.pctMode) || S.settings.pctMode, k2 = pp.k2;
+  var multOk = S.settings.pctMult && !(sess && sess.startOpts && sess.startOpts.noMult);
+  if (pp.k2 === 1 && multOk && d >= 3 && d <= 12 && lv(k) >= 3 && Math.random() < 0.4) {
+    var nums = [];
+    for (var i = 2; i <= Math.min(d - 1, 9); i++) if (gcd(i, d) === 1) nums.push(i);
+    if (nums.length) k2 = pick(nums);
+  }
+  /* deal formats like cards: every format comes up once before any repeats */
+  var types = PCT_MODE_TYPES[m] || PCT_MODE_TYPES.mix, t;
+  if (sess) {
+    if (!sess.bag || !sess.bag.length || sess.bagMode !== m) { sess.bag = shuffle(types.slice()); sess.bagMode = m; }
+    t = sess.bag.pop();
+  } else t = pick(types);
+  var exact = pctExact(k2, d);
+  if (exact && (t === 'd2m' || t === 'm2d' || t === 'f2m')) {
+    /* 25% = 25%: nothing to convert, so save this format for the next row and use another one now */
+    var swap = sess && sess.bag ? sess.bag.filter(function(x){ return x !== 'd2m' && x !== 'm2d' && x !== 'f2m'; })[0] : null;
+    if (sess && sess.bag) sess.bag.unshift(t);
+    if (swap) { sess.bag.splice(sess.bag.indexOf(swap), 1); t = swap; } else t = pick(['f2d', 'd2f']);
+  }
+  var style = t === 'm2f' || t === 'm2d' ? 'mix' : t === 'd2f' || t === 'd2m' ? 'dec' : Math.random() < 0.35 ? 'mix' : 'dec';
+  if (exact) style = 'dec';
+  if (t === 'f2d') t = 'f2p';
+  if (t === 'd2f' || t === 'm2f') t = 'p2f';
+  var q = { k: k, d: d, k2: k2, type: t, style: style, five: !!(sess && sess.startOpts && sess.startOpts.five) };
+  if (t === 'f2p' || t === 'm2d') { q.accept = pctAccept(k2, d); q.ans = q.accept[0]; q.dec = true; }
+  else if (t === 'f2m' || t === 'd2m') { q.ans = mixText(k2, d); q.accept = [q.ans]; q.mixAns = true; }
+  else if (t === 'p2f') { q.ans = k2 + '/' + d; q.accept = [q.ans]; q.fracAns = true; }
+  else if (t === 'of') {
+    var mult = pick([10, 20, 25, 30, 40, 50, 60, 80, 100, 120, 150, 200].filter(function(x){ return d * x <= 5000 && d * x >= 40; }));
+    q.N = d * mult; q.ans = k2 * mult;
+  } else { q.more = Math.random() < 0.5; q.ans = q.more ? d + k2 : d - k2; }
+  return q;
+}
+/* 1/8 = 12½% = 12.5%: shown after a right answer so every question revisits all three forms */
+function pctRowHTML1(q){
+  if (!q || !isPct(q.k) || q.type === 'of' || q.type === 'chg') return '';
+  var dec = pctDec(q.k2, q.d), exact = pctExact(q.k2, q.d);
+  return '<span class="fb-row">' + fracHTML(q.k2, q.d) + ' = ' + (exact ? '' : mixHTML(q.k2, q.d) + '% = ') + dec + '%</span>';
+}
+function pctFormHTML(q){ return '<span class="pc">' + (q.style === 'mix' ? mixHTML(q.k2, q.d) : pctDec(q.k2, q.d)) + '%</span>'; }
+function pctFormText(q){ return (q.style === 'mix' ? mixText(q.k2, q.d) : pctDec(q.k2, q.d)) + '%'; }
+function answerText(q){
+  if (q.type === 'root') return powOf(q.k).rootSign + q.p + ' = ' + q.n;
+  if (q.type === 'f2p') return q.k2 + '/' + q.d + ' = ' + q.ans + '%';
+  if (q.type === 'f2m') return q.k2 + '/' + q.d + ' = ' + q.ans + '%';
+  if (q.type === 'd2m') return pctDec(q.k2, q.d) + '% = ' + q.ans + '%';
+  if (q.type === 'm2d') return mixText(q.k2, q.d) + '% = ' + q.ans + '%';
+  if (q.type === 'p2f') return pctFormText(q) + ' = ' + q.k2 + '/' + q.d;
+  if (q.type === 'of') return pctFormText(q) + ' of ' + q.N + ' = ' + q.ans;
+  if (q.type === 'chg') return 'x : y = ' + q.ans + ' : ' + q.d;
+  if (q.type === 'div') return q.p + ' ÷ ' + q.by + ' = ' + q.ans;
+  return eqText(q.k);
+}
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function makeOptions(q){
+  if (isPct(q.k)) return makePctOptions(q);
+  var set = [q.ans];
+  function add(x){ if (set.length < 4 && x > 0 && set.indexOf(x) < 0) set.push(x); }
+  if (q.type === 'mul') {
+    var p = q.p, a = q.a, b = q.b;
+    var s = String(p);
+    if (s.length === 2 && s[0] !== s[1] && s[1] !== '0') add(Number(s[1] + s[0]));
+    shuffle([a * (b + 1), a * (b - 1), (a + 1) * b, (a - 1) * b]).slice(0, 2).forEach(add);
+    shuffle(p % 2 === 0 ? [p + 2, p - 2] : [p + 1, p - 1, p + 2, p - 2]).forEach(add);
+    [p + 10, p - 10, p + 4, p - 4].forEach(add);
+  } else if (q.type === 'pow') {
+    /* 289 → 298 / 4913 → 4931 (swapped last digits), then the neighbouring squares or cubes */
+    var sp = String(q.p), n = q.n, L = sp.length, step = q.deg === 3 ? 100 : 10;
+    if (L >= 2 && sp[L - 1] !== sp[L - 2] && sp[L - 1] !== '0') add(Number(sp.slice(0, L - 2) + sp[L - 1] + sp[L - 2]));
+    shuffle([Math.pow(n - 1, q.deg), Math.pow(n + 1, q.deg)]).forEach(add);
+    shuffle([q.p + step, q.p - step, q.p + 2 * step, q.p - 2 * step]).forEach(add);
+  } else if (q.type === 'root') {
+    /* √289: 13 is the trap (13² and 17² both end in 9). ³√4913: 13 is the trap (forgetting 3 ↔ 7). */
+    var r = q.n, u = r % 10;
+    var twin = q.deg === 3 ? r - u + (q.p % 10) : r - u + (10 - u);
+    if (u !== 0 && u !== 5 && twin !== r) add(twin);
+    shuffle([r + 1, r - 1]).forEach(add);
+    [r + 2, r - 2, r + 10, r - 10].forEach(add);
+  } else {
+    shuffle([q.ans + 1, q.ans - 1, q.ans + 2, q.ans - 2]).forEach(add);
+    [q.ans + 3, q.ans + 4].forEach(add);
+  }
+  return shuffle(set);
+}
+function makePctOptions(q){
+  var d = q.d, k2 = q.k2, set = [String(q.ans)];
+  function add(x){
+    if (x == null || set.length >= 4) return;
+    var v = String(x);
+    if (!(Number(v) > 0) || q.accept.indexOf(normNum(v)) >= 0 || set.indexOf(v) >= 0) return;
+    set.push(v);
+  }
+  if (q.type === 'f2m' || q.type === 'd2m') {
+    /* neighbouring rows again, written as mixed fractions */
+    var addMix = function(x){ if (set.length < 4 && set.indexOf(x) < 0 && x !== q.ans) set.push(x); };
+    shuffle([d - 1, d + 1]).forEach(function(e){ if (e > k2) addMix(mixText(k2, e)); });
+    [d + 2, d - 2, d + 3, d + 4].forEach(function(e){ if (e > k2) addMix(mixText(k2, e)); });
+  } else if (q.type === 'f2p' || q.type === 'm2d') {
+    /* the neighbouring rows of the table are the real traps: 1/8 vs 1/7 vs 1/9 */
+    shuffle([d - 1, d + 1]).forEach(function(e){ if (e > k2) add(pctDec(k2, e)); });
+    var a = String(q.ans), dot = a.indexOf('.');
+    if (dot >= 0 && a.length - dot === 3 && a[a.length - 1] !== a[a.length - 2]) add(a.slice(0, -2) + a[a.length - 1] + a[a.length - 2]);
+    [d + 2, d - 2, d + 3].forEach(function(e){ if (e > k2) add(pctDec(k2, e)); });
+  } else if (q.type === 'p2f') {
+    /* whole fractions now: 1/8 against 1/7, 1/9 ... */
+    var addFr = function(e){ var v = k2 + '/' + e; if (e > k2 && set.length < 4 && set.indexOf(v) < 0) set.push(v); };
+    shuffle([d - 1, d + 1]).forEach(addFr);
+    [d + 2, d - 2, d + 3].forEach(addFr);
+  } else if (q.type === 'of') {
+    if (d > 2) add(Math.round(q.N / (d - 1) * k2));
+    add(Math.round(q.N / (d + 1) * k2));
+    if (q.N % 10 === 0) add(q.N / 10);
+    [q.ans * 2, q.ans + 10, q.ans - 10, q.ans + 5].forEach(add);
+  } else {
+    add(q.more ? d - k2 : d + k2);   /* more vs less mixed up */
+    [q.ans + 1, q.ans - 1, q.ans + 2].forEach(add);
+  }
+  return shuffle(set);
+}
+
+function next(){
+  if (!sess) return;
+  if (sess.mode === 'sprint' && performance.now() >= sess.ends) return finish();
+  if (sess.mode !== 'sprint' && sess.idx >= sess.len) return finish();
+  var k = pickKey();
+  sess.q = makeQ(k);
+  sess.idx++;
+  sess.lastK = k;
+  sess.recent.push(k);
+  var keep = Math.min(3, Math.max(0, sess.pool.length - 1));
+  while (sess.recent.length > keep) sess.recent.shift();
+  sess.input = '';
+  sess.phase = sess.mode === 'mcq' ? 'mcq' : 'ask';
+  renderQuestion();
+  sess.t0 = performance.now();
+}
+
+function renderQuestion(){
+  var q = sess.q;
+  var T = q.type === 'f2p' ? [{ note: q.five ? 'As a percent' : 'As a decimal' }, { frac: [q.k2, q.d] }, '=', null, '%']
+        : q.type === 'f2m' ? [{ note: 'As a mixed fraction' }, { frac: [q.k2, q.d] }, '=', null, '%']
+        : q.type === 'm2d' ? [{ note: 'As a decimal' }, { pct: 1 }, '=', null, '%']
+        : q.type === 'd2m' ? [{ note: 'As a mixed fraction' }, { pct: 1 }, '=', null, '%']
+        : q.type === 'p2f' ? [{ note: 'As a fraction' }, { pct: 1 }, '=', null]
+        : q.type === 'of' ? [{ pct: 1 }, { word: 'of' }, q.N, { brk: 1 }, '=', null]
+        : q.type === 'chg' ? [{ text: 'x is ' + pctFormHTML(q) + (q.more ? ' more' : ' less') + ' than y' }, 'x', ':', 'y', '=', null, ':', q.d]
+        : q.type === 'pow' ? [{ pow: q.n, deg: q.deg }, '=', null]
+        : q.type === 'root' ? [{ root: q.p, deg: q.deg }, '=', null]
+        : q.type === 'mul' ? [q.a, '×', q.b, '=', null]
+        : [q.p, '÷', q.by, '=', null];
+  sess.tokens = T;
+  var longest = Math.max.apply(null, q.accept.map(function(a){ return a.length; }));
+  sess.boxEm = q.mixAns || q.fracAns ? 2.8 : Math.max(2.6, longest * 0.62 + 0.4);
+  qEl.classList.toggle('multi', T.some(function(t){ return t && (t.brk || t.text || t.note); }));
+  qEl.innerHTML = T.map(function(t){
+    if (t === null) return '<span class="box is-empty" id="box"></span>';
+    if (typeof t === 'number') return '<span>' + t + '</span>';
+    if (typeof t === 'string') return '<span class="op">' + t + '</span>';
+    if (t.frac) return fracHTML(t.frac[0], t.frac[1]);
+    if (t.pct) return pctFormHTML(q);
+    if (t.word) return '<span class="word">' + t.word + '</span>';
+    if (t.brk) return '<span class="brk"></span>';
+    if (t.text) return '<span class="qtext">' + t.text + '</span>';
+    if (t.note) return '<span class="qnote"><span>' + t.note.replace(/^As (a|an) (.+)$/, 'Answer as $1 <b>$2</b>') + '</span></span>';
+    if (t.pow != null) return '<span>' + t.pow + '<sup class="pow">' + t.deg + '</sup></span>';
+    return '<span class="rt"><span class="op">' + rootHTML(t.deg) + '</span>' + t.root + '</span>';
+  }).join('');
+  qEl.setAttribute('aria-label', T.map(function(t){
+    if (t === null) return 'blank';
+    if (typeof t !== 'object') return t;
+    if (t.frac) return t.frac[0] + ' over ' + t.frac[1];
+    if (t.pct) return pctFormText(q);
+    if (t.word) return t.word;
+    if (t.brk) return '';
+    if (t.text) return 'x is ' + pctFormText(q) + (q.more ? ' more' : ' less') + ' than y.';
+    if (t.note) return 'Answer ' + t.note.toLowerCase() + ':';
+    var word = t.deg === 3 ? 'cube' : 'square';
+    return t.pow != null ? t.pow + (t.deg === 3 ? ' cubed' : ' squared') : word + ' root of ' + t.root;
+  }).join(' '));
+  $('#keypad').classList.toggle('dec', !!q.dec);
+  $('#keypad').classList.toggle('frac', !!(q.mixAns || q.fracAns));
+  if (q.mixAns || q.fracAns) renderBox();
+  fitQ();
+  fbEl.innerHTML = '';
+  var mcq = sess.mode === 'mcq';
+  $('#keypad').hidden = mcq;
+  $('#options').hidden = !mcq;
+  if (mcq) {
+    sess.opts = makeOptions(q);
+    $('#options').innerHTML = sess.opts.map(function(v, i){
+      var shown = q.mixAns ? mixStrHTML(v) : q.fracAns ? fracStrHTML(v) : v;
+      return '<button class="opt" data-i="' + i + '"><span class="bub">' + 'ABCD'[i] + '</span><span class="val">' + shown + (q.dec || q.mixAns ? '%' : '') + '</span></button>';
+    }).join('');
+  }
+  paceEl.hidden = sess.mode === 'sprint';
+  restartPace();
+  if (sess.mode !== 'sprint') {
+    $('#quiz-count').textContent = sess.idx + ' / ' + sess.len;
+    $('#quiz-fill').style.width = ((sess.idx - 1) / sess.len * 100) + '%';
+  }
+}
+function restartPace(){
+  paceEl.classList.remove('run', 'paused');
+  paceEl.firstElementChild.style.animationDuration = (readyMs(sess.q.k) / 1000) + 's';
+  void paceEl.offsetWidth;
+  paceEl.classList.add('run');
+}
+function stopPace(){ paceEl.classList.add('paused'); }
+function fitQ(){
+  if (!sess || !sess.tokens) return;
+  var q = sess.q, lines = [0], count = [0];
+  sess.tokens.forEach(function(t){
+    var e = 0;
+    if (t && t.brk) { lines.push(0); count.push(0); return; }
+    if (t && (t.text || t.note)) return;   /* the sentence or note sits on its own line */
+    if (t === null) e = sess.boxEm || 2.6;
+    else if (typeof t === 'number') e = String(t).length * 0.6;
+    else if (typeof t === 'string') e = t === ':' || t === '/' ? 0.4 : 0.62;
+    else if (t.frac) e = Math.max(String(t.frac[0]).length, String(t.frac[1]).length) * 0.38 + 0.3;
+    else if (t.pct) e = (q.style === 'mix' ? String(pctMix(q.k2, q.d).w).length * 0.6 + 0.75 : pctDec(q.k2, q.d).length * 0.58) + 0.75;
+    else if (t.word) e = 0.9;
+    else if (t.pow != null) e = String(t.pow).length * 0.6 + 0.4;
+    else e = String(t.root).length * 0.6 + (t.deg === 3 ? 0.9 : 0.66);
+    lines[lines.length - 1] += e; count[count.length - 1]++;
+  });
+  var em = Math.max.apply(null, lines.map(function(l, i){ return l + Math.max(0, count[i] - 1) * 0.26; }));
+  var w = stageEl.clientWidth || 340;
+  qEl.style.fontSize = Math.max(30, Math.min(92, Math.floor(w / em))) + 'px';
+}
+window.addEventListener('resize', fitQ);
+
+/* "14 2/7" -> 14 with a small stacked 2/7 */
+function mixStrHTML(v){
+  var m = /^(\d+) (\d+)\/(\d+)$/.exec(v);
+  return m ? m[1] + '<span class="fr sm"><span>' + m[2] + '</span><span>' + m[3] + '</span></span>' : v;
+}
+function boxEl(){ return document.getElementById('box'); }
+function renderBox(state){
+  var b = boxEl(); if (!b) return;
+  if (sess.q && (sess.q.mixAns || sess.q.fracAns)) {
+    b.innerHTML = typedHTML(sess.input, sess.q, !state && (sess.phase === 'ask' || sess.phase === 'fix'));
+    b.classList.add('fx');
+    b.classList.remove('is-empty');
+  } else {
+    b.textContent = sess.input;
+    b.classList.toggle('is-empty', !sess.input);
+  }
+  b.classList.remove('ok', 'bad', 'shake');
+  if (state) { void b.offsetWidth; b.classList.add(state); if (state === 'bad') b.classList.add('shake'); }
+}
+
+/* Typing a fraction or mixed fraction: digits and one "/". */
+function pressFrac(d){
+  var q = sess.q, bar = sess.input.indexOf('/') >= 0, tail = sess.input.split('/').pop();
+  if (d === 'slash') {
+    if (bar || !/\d$/.test(sess.input)) return;
+    if (q.mixAns && !readTyped(sess.input, q).n) return;
+    sess.input += '/';
+  } else if (/^\d$/.test(d)) {
+    if ((d === '0' && !tail) || tail.length >= (bar ? 3 : 4)) return;
+    sess.input += d;
+  } else return;
+  renderBox();
+  if (!S.settings.auto) return;
+  /* check when it is right, or once the bottom number is as long as the right one */
+  var bot = sess.input.indexOf('/') >= 0 ? sess.input.split('/')[1] : null, want = String(q.ans).split('/')[1];
+  var t = readTyped(sess.input, q), proper = !!(t && t.bar && t.d && +t.n < +t.d);   /* 8 4/1… is not finished yet */
+  if (isRight(q, sess.input) || (bot != null && want && bot.length >= want.length && proper) ||
+      (!want && bot == null && sess.input.length >= String(q.ans).length)) submit();
+}
+function press(d){
+  if (!sess || (sess.phase !== 'ask' && sess.phase !== 'fix')) return;
+  if (d === 'del') { sess.input = sess.input.slice(0, -1); renderBox(); return; }
+  if ((sess.q.mixAns || sess.q.fracAns) && d !== 'ok') { pressFrac(d); return; }
+  if (d === 'ok') {
+    if (sess.input) submit();
+    else if (sess.phase === 'fix') next();
+    return;
+  }
+  var q = sess.q, last = sess.input.slice(-1);
+  if (d === 'dot') {
+    if (!q.dec || sess.input.indexOf('.') >= 0) return;
+    d = sess.input ? '.' : '0.';
+  } else if (d === 'slash' || d === 'sp') {
+    return;
+  } else if (d === '0' && !sess.input) return;
+  if (sess.input.length >= 6) return;
+  sess.input += d;
+  renderBox();
+  if (!S.settings.auto) return;
+  /* check as soon as the answer is complete: an exact match, or as many characters as the longest right answer */
+  var longest = Math.max.apply(null, q.accept.map(function(a){ return a.length; }));
+  if (q.accept.indexOf(sess.input) >= 0 || sess.input.length >= longest) submit();
+}
+
+function submit(){
+  var q = sess.q, raw = sess.input, val = q.mixAns || q.fracAns ? typedText(raw, q) : q.dec ? normNum(raw) : parseInt(raw, 10);
+  var right = isRight(q, raw);
+  if (sess.phase === 'fix') {
+    if (right) { sess.phase = 'busy'; renderBox('ok'); tone(true); later(next, 320); }
+    else {
+      renderBox('bad'); sess.input = ''; buzz();
+      later(function(){ if (sess.phase === 'fix' && !sess.input) renderBox(); }, 600);
+    }
+    return;
+  }
+  var dt = performance.now() - sess.t0, ok = right;
+  record(q.k, ok, dt, givenKey(q, val), true);
+  sess.answered++;
+  sess.times.push(dt);
+  stopPace();
+  if (ok) {
+    sess.correct++;
+    sess.phase = 'busy';
+    renderBox('ok');
+    tone(true);
+    var row = sess.mode === 'sprint' ? '' : pctRowHTML1(q);
+    fbEl.innerHTML = '<span class="fb-ok">Right · ' + (dt / 1000).toFixed(1) + ' s</span>' + row;
+    if (sess.mode === 'sprint') sprintTick();
+    later(next, sess.mode === 'sprint' ? 200 : row ? 1100 : 420);
+    return;
+  }
+  tone(false); buzz();
+  renderBox('bad');
+  sess.mistakes.push({ k: q.k, given: givenKey(q, val), type: q.type });
+  if (sess.mode === 'smart') {
+    queueRetry(q.k, [3, 8]);
+    sess.phase = 'fix';
+    sess.input = '';
+    fbEl.innerHTML = fixHTML(q, val, true);
+    var skip = $('#skip-fix'); if (skip) skip.addEventListener('click', function(){ if (sess && sess.phase === 'fix') next(); });
+    later(function(){ if (sess.phase === 'fix' && !sess.input) renderBox(); }, 900);
+  } else {
+    sess.phase = 'busy';
+    fbEl.innerHTML = '<span class="fb-bad">' + answerText(q) + '</span>';
+    later(next, 1000);
+  }
+}
+function queueRetry(k, gaps){
+  sess.retry = sess.retry.filter(function(r){ return r.k !== k; });
+  gaps.forEach(function(g){ sess.retry.push({ k: k, due: sess.idx + g }); });
+}
+function fixHTML(q, given, retype){
+  var sub = q.type === 'div' ? '<div class="fix-sub">so ' + q.p + ' ÷ ' + q.by + ' = <b>' + q.ans + '</b></div>'
+          : q.type === 'root' ? '<div class="fix-sub">so ' + powOf(q.k).rootSign + q.p + ' = <b>' + q.n + '</b></div>' : '';
+  var showYou = given != null && given !== '' && (q.mixAns || q.fracAns || !isNaN(given));
+  var you = showYou ? '<div class="fix-you">You wrote <s class="scrawl">' + given + (q.dec || q.mixAns ? '%' : '') + '</s></div>' : '';
+  var todo = retype ? '<div class="fix-do">Type ' + q.accept[0] + ' to lock it in · <button class="link" id="skip-fix">Skip</button></div>' : '';
+  var tip = isPct(q.k) ? pctHint(q) : q.type === 'pow' || q.type === 'root' ? powHint(q) : hint(q.a, q.b);
+  var eq = q.type === 'f2p' ? fracHTML(q.k2, q.d) + ' = <b>' + (mixText(q.k2, q.d) === q.ans ? '' : mixHTML(q.k2, q.d) + '% = ') + q.ans + '%</b>'
+         : q.type === 'f2m' ? fracHTML(q.k2, q.d) + ' = <b>' + mixHTML(q.k2, q.d) + '%</b>' + (pctExact(q.k2, q.d) ? '' : ' = ' + pctDec(q.k2, q.d) + '%')
+         : q.type === 'd2m' ? pctDec(q.k2, q.d) + '% = <b>' + mixHTML(q.k2, q.d) + '%</b>'
+         : q.type === 'm2d' ? mixHTML(q.k2, q.d) + '% = <b>' + q.ans + '%</b>'
+         : q.type === 'p2f' ? pctFormHTML(q) + ' = <b>' + fracHTML(q.k2, q.d) + '</b>'
+         : q.type === 'of' ? pctFormHTML(q) + ' of ' + q.N + ' = <b>' + q.ans + '</b>'
+         : q.type === 'chg' ? 'x : y = <b>' + q.ans + ' : ' + q.d + '</b>'
+         : eqHTML(q.k);
+  return '<div class="fix">' + you + '<div class="fix-eq">' + eq + '</div>' + sub +
+    '<div class="fix-hint">' + tip + '</div>' + todo + '</div>';
+}
+
+/* multiple choice */
+function choose(i){
+  if (!sess || sess.phase !== 'mcq' || !sess.opts || i >= sess.opts.length) return;
+  var q = sess.q, val = sess.opts[i], dt = performance.now() - sess.t0, ok = q.mixAns || q.fracAns ? String(val) === q.ans : isRight(q, String(val));
+  record(q.k, ok, dt, givenKey(q, val), false);
+  sess.answered++;
+  sess.times.push(dt);
+  stopPace();
+  var btns = $$('#options .opt');
+  btns[i].classList.add('picked');
+  var b = boxEl(); if (b) { if (q.mixAns || q.fracAns) b.innerHTML = q.mixAns ? mixStrHTML(String(val)) : fracStrHTML(String(val)); else b.textContent = val; b.classList.remove('is-empty'); }
+  btns.forEach(function(x, j){ if (q.mixAns || q.fracAns ? String(sess.opts[j]) === q.ans : isRight(q, String(sess.opts[j]))) x.classList.add('right'); });
+  if (ok) {
+    sess.correct++;
+    sess.phase = 'busy';
+    if (b) b.classList.add('ok');
+    tone(true);
+    var mrow = pctRowHTML1(q);
+    fbEl.innerHTML = '<span class="fb-ok">Right · ' + (dt / 1000).toFixed(1) + ' s</span>' + mrow;
+    later(next, mrow ? 1100 : 650);
+    return;
+  }
+  btns[i].classList.add('wrong');
+  if (b) b.classList.add('bad');
+  tone(false); buzz();
+  sess.mistakes.push({ k: q.k, given: givenKey(q, val), type: q.type });
+  queueRetry(q.k, [3]);
+  sess.phase = 'mcq-wait';
+  fbEl.innerHTML = fixHTML(q, null, false);
+  var nb = document.createElement('button');
+  nb.className = 'btn btn-primary'; nb.id = 'mcq-next'; nb.textContent = 'Next question';
+  nb.addEventListener('click', function(){ if (sess && sess.phase === 'mcq-wait') next(); });
+  $('#options').appendChild(nb);
+}
+
+/* results */
+function finish(){
+  if (!sess || sess.phase === 'done') return;
+  clearTimers();
+  sess.phase = 'done';
+  stopPace();
+  var answered = sess.answered, correct = sess.correct;
+  var acc = answered ? Math.round(correct / answered * 100) : 0;
+  var avg = sess.times.length ? sess.times.reduce(function(x, y){ return x + y; }, 0) / sess.times.length / 1000 : 0;
+  var newBest = false;
+  if (sess.mode === 'sprint') {
+    var TL = TOPIC_LETTER[sess.topic], bestKey = TL ? KIND[TL].bestKey : 'best';
+    if (correct > S[bestKey].sprint) { S[bestKey] = { sprint: correct, at: Date.now() }; newBest = true; persist(); }
+  }
+  var readyNow = levelCounts(sessReadyKeys())[4];
+
+  stageEl.hidden = true; $('#keypad').hidden = true; $('#options').hidden = true;
+  $('#result').hidden = false;
+  $('#result').scrollTop = 0;
+  $('#quiz-count').textContent = MODE_NAMES[sess.mode];
+  $('#quiz-fill').style.width = '100%';
+
+  $('#res-kicker').textContent = sess.mode === 'sprint' ? 'Time up' : (sess.endedEarly ? 'Round ended' : 'Round complete');
+  $('#res-big').textContent = correct;
+  $('#res-of').textContent = sess.mode === 'sprint' ? 'right in 60 s' : '/ ' + answered + ' right';
+  $('#res-line').innerHTML = answered
+    ? '<b>' + acc + '%</b> accuracy · <b>' + avg.toFixed(1) + ' s</b> per answer'
+    : 'No answers this round.';
+  $('#res-ready').innerHTML = (TOPIC_LETTER[sess.topic] ? 'Exam-ready ' + KIND[TOPIC_LETTER[sess.topic]].label + ': ' : 'Exam-ready facts: ') +
+    '<b>' + sess.readyBefore + '</b> → <b>' + readyNow + '</b>';
+  var stamp = $('#res-stamp');
+  var word = newBest ? 'New best' : (answered >= 5 && acc === 100) ? 'Pakka!' : acc >= 85 ? 'Almost pakka' : 'Keep going';
+  stamp.hidden = !answered;
+  stamp.textContent = word;
+  stamp.style.animation = 'none'; void stamp.offsetWidth; stamp.style.animation = '';
+
+  var seen = {}, rows = [];
+  sess.mistakes.forEach(function(m){
+    if (!seen[m.k]) { seen[m.k] = { k: m.k, given: [], types: {} }; rows.push(seen[m.k]); }
+    if (m.given && seen[m.k].given.indexOf(m.given) < 0) seen[m.k].given.push(m.given);
+    seen[m.k].types[m.type] = true;
+  });
+  $('#res-list').innerHTML = rows.map(function(r){
+    var L = lv(r.k), note;
+    if (r.given.length) note = 'you wrote ' + r.given.map(function(g){ return givenHTML(g, r.k); }).join(' ');
+    else { var ab = parseKey(r.k); note = r.types.div ? 'asked as ' + (ab[0] * ab[1]) + ' ÷ ?' : 'asked as ' + ab[0] + ' × ' + ab[1]; }
+    return '<li class="trow"><i class="dot lv' + L + '"></i><span class="teq">' + eqHTML(r.k) + '</span><span class="tnote">' + note + '</span></li>';
+  }).join('');
+  $('#res-list').hidden = !rows.length;
+  $('#res-empty').hidden = !!rows.length;
+  $('#res-drill').hidden = !rows.length;
+  sess.mistakeKeys = rows.map(function(r){ return r.k; });
+  renderAll();
+  $('#res-done').focus({ preventScroll: true });
+}
+function closeQuiz(){
+  if (sess && sess.phase !== 'done' && sess.answered > 0) { sess.endedEarly = true; finish(); return; }
+  clearTimers();
+  sess = null;
+  quizEl.hidden = true;
+  document.documentElement.style.overflow = '';
+  renderAll();
+  if (lastTrigger && document.body.contains(lastTrigger)) { try { lastTrigger.focus({ preventScroll: true }); } catch (e) {} }
+}
+$('#quiz-close').addEventListener('click', closeQuiz);
+$('#res-done').addEventListener('click', closeQuiz);
+$('#res-again').addEventListener('click', function(){
+  if (!sess) return; var s = sess; startSession(s.mode, s.pool, s.startOpts || {});
+});
+$('#res-drill').addEventListener('click', function(){
+  if (!sess || !sess.mistakeKeys || !sess.mistakeKeys.length) return;
+  var ks = sess.mistakeKeys;
+  startSession('smart', ks, { len: Math.min(30, Math.max(8, ks.length * 3)), pctMode: sess.startOpts && sess.startOpts.pctMode, noMult: sess.startOpts && sess.startOpts.noMult, five: sess.startOpts && sess.startOpts.five });
+});
+$('#keypad').addEventListener('click', function(e){
+  var b = e.target.closest('.key'); if (!b) return;
+  press(b.dataset.k);
+});
+$('#options').addEventListener('click', function(e){
+  var b = e.target.closest('.opt'); if (!b) return;
+  choose(Number(b.dataset.i));
+});
+
+var SPEAKER_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+var SPEAKER_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>';
+function renderSoundBtn(){
+  var b = $('#quiz-sound');
+  b.innerHTML = S.settings.sound ? SPEAKER_ON : SPEAKER_OFF;
+  b.setAttribute('aria-pressed', String(S.settings.sound));
+  b.setAttribute('aria-label', S.settings.sound ? 'Sound on' : 'Sound off');
+}
+$('#quiz-sound').addEventListener('click', function(){
+  S.settings.sound = !S.settings.sound; S.settingsAt = Date.now(); persist(); renderSoundBtn();
+});
+
+document.addEventListener('keydown', function(e){
+  if (quizEl.hidden || !sess || $('#settings').open) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeQuiz(); return; }
+  if (sess.phase === 'done') return;
+  if (sess.mode === 'mcq') {
+    if (/^[1-4]$/.test(e.key)) { e.preventDefault(); choose(Number(e.key) - 1); return; }
+    var m = 'abcd'.indexOf(e.key.toLowerCase());
+    if (e.key.length === 1 && m >= 0) { e.preventDefault(); choose(m); return; }
+    if (e.key === 'Enter' && sess.phase === 'mcq-wait') { e.preventDefault(); next(); }
+    return;
+  }
+  if (/^\d$/.test(e.key)) { e.preventDefault(); press(e.key); }
+  else if (e.key === 'Backspace') { e.preventDefault(); press('del'); }
+  else if (e.key === '.') { e.preventDefault(); press('dot'); }
+  else if (e.key === '/') { e.preventDefault(); press('slash'); }
+  else if (e.key === 'Enter') { e.preventDefault(); press('ok'); }
+});
+
+/* ================= settings ================= */
+var dlg = $('#settings');
+function fillSettings(){
+  var st = S.settings;
+  $('#set-auto').checked = st.auto;
+  $('#set-sound').checked = st.sound;
+  $('#set-vib').checked = st.vib;
+}
+$('#btn-settings').addEventListener('click', function(){
+  fillSettings();
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+});
+$('#settings-close').addEventListener('click', function(){ if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); });
+dlg.addEventListener('click', function(e){ if (e.target === dlg && dlg.close) dlg.close(); });
+dlg.addEventListener('change', function(e){
+  var t = e.target, st = S.settings;
+  if (t.id === 'set-auto') st.auto = t.checked;
+  else if (t.id === 'set-sound') st.sound = t.checked;
+  else if (t.id === 'set-vib') st.vib = t.checked;
+  S.settingsAt = Date.now();
+  persist();
+  renderAll();
+});
+var resetBtn = $('#reset'), armT = 0;
+function disarm(){ resetBtn.classList.remove('armed'); resetBtn.textContent = 'Reset all progress'; }
+resetBtn.addEventListener('click', function(){
+  if (!resetBtn.classList.contains('armed')) {
+    resetBtn.classList.add('armed');
+    resetBtn.textContent = 'Tap again to erase all progress';
+    clearTimeout(armT); armT = setTimeout(disarm, 4000);
+    return;
+  }
+  clearTimeout(armT);
+  var st = S.settings, now = Date.now();
+  S = fresh(); S.settings = st; S.settingsAt = now; S.resetAt = now;
+  omrSel = null;
+  persist(); renderAll();
+  resetBtn.classList.remove('armed');
+  resetBtn.textContent = 'Progress erased';
+  armT = setTimeout(disarm, 2500);
+});
+
+/* ================= Android back button (used by the APK) ================= */
+window.pakkaBack = function(){
+  if (dlg.open) { dlg.close(); return true; }
+  if ($('#drill-sheet').open) { closeDrillSheet(); return true; }
+  if (!quizEl.hidden) { closeQuiz(); return true; }
+  if ($('#scr-practice').hidden) { showTab('practice'); return true; }
+  return false;
+};
+
+/* ================= boot ================= */
+renderAll();
+})();
+</script>

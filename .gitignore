@@ -1,0 +1,23 @@
+# Build tools (JDK, Android build-tools and platform, ffmpeg, adb), set up locally, see README
+.tools/
+
+# Signing key and its password: keep them safe and out of git
+android/pakka-release.keystore
+android/keystore.properties
+*.keystore
+*.jks
+
+# Build output
+android/build/
+android/dist/
+android/app/assets/index.html
+
+# Promo video: rendered output and Node packages
+ad/out/
+ad/node_modules/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
