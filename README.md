@@ -8,7 +8,7 @@ percentage–fraction table. Drill until the answer comes before the doubt:
 The whole app is one HTML file. It runs in any modern browser and ships to Android as a
 small WebView app (about 165 KB) that works fully offline.
 
-Current version: **1.31**
+Current version: **1.32**
 
 ---
 

@@ -1544,12 +1544,12 @@ var DRILL_FORMATS = [
    In order and 5% steps: no picking, the drill covers the whole list.
    Squares and cubes ('pow'): pick how far to go and what to be asked, the same choices as on Practice. */
 var drillKind = 'fam', drillSel = [], drillWant = 'mix', drillPow = 's', drillUpto = 20, drillLen = 20, drillTable = 8;
-/* a table: 8 × 7 → 56 and 56 ÷ 7 → 8 */
+/* a table: 8 × 7 → 56 and 56 ÷ 8 → 7 */
 function tblCards(){
   var n = drillTable, p = n * 7;
   return [['mix', 'Both', 'Multiply and divide, random order'],
           ['mul', n + ' × 7 → ' + p, 'Multiply'],
-          ['div', p + ' ÷ 7 → ' + n, 'Divide']];
+          ['div', p + ' ÷ ' + n + ' → 7', 'Divide']];
 }
 /* the cards show 17 (√289 → 17), or the top of a smaller range */
 function powCards(){
@@ -1763,11 +1763,13 @@ function startSession(mode, pool, opts){
   var kinds = {};
   pool.forEach(function(k){ var P = kindOf(k); kinds[P ? P.topic : 'tables'] = 1; });
   var kl = Object.keys(kinds), topic = kl.length === 1 ? kl[0] : 'mixed';
+  var tables = {};
+  if (topic === 'tables') pool.forEach(function(k){ tables[parseKey(k)[0]] = 1; });
   sess = {
     id: ++sessSeq, mode: mode, pool: pool.slice(), len: mode === 'sprint' ? Infinity : (opts.len || S.settings.len),
     idx: 0, answered: 0, correct: 0, times: [], mistakes: [], retry: [], recent: [], lastK: null,
     q: null, tokens: null, phase: 'ask', input: '', t0: 0, ends: 0, timer: 0, to: 0, opts: null,
-    topic: topic, startOpts: opts
+    topic: topic, startOpts: opts, oneTable: Object.keys(tables).length === 1
   };
   sess.readyBefore = levelCounts(sessReadyKeys())[4];
   quizEl.hidden = false;
@@ -1834,8 +1836,9 @@ function makeCoreQ(k){
   }
   var ab = parseKey(k), a = ab[0], b = ab[1], p = a * b, m = S.settings.tbMode;
   var type = m === 'div' || (m === 'mix' && Math.random() < 0.5) ? 'div' : 'mul';
-  /* division both ways: 108 ÷ 12 = 9 and 108 ÷ 9 = 12 */
-  var by = Math.random() < 0.5 ? b : a;
+  /* division both ways: 108 ÷ 12 = 9 and 108 ÷ 9 = 12. A drill of one table always divides by that table:
+     12 is no answer when you already know it is the 12 table. */
+  var by = sess && sess.oneTable ? a : Math.random() < 0.5 ? b : a;
   return { k: k, a: a, b: b, p: p, type: type, by: by, ans: type === 'mul' ? p : p / by };
 }
 /* Percentage questions for row 1/d, by the format chosen in Practice:
