@@ -186,8 +186,9 @@ install. Fonts come from Google Fonts. Progress is saved in that browser.
 
 ## Build the Android app
 
-The build script is written for **Windows with Git Bash** (it calls the `.exe` and `.bat`
-tools of the Windows Android build tools).
+The build script is written for **Windows with Git Bash** (it calls the `.exe` tools of the
+Windows Android build tools, and runs d8 and apksigner from their jars so that paths with
+spaces work).
 
 ### 1. Tools
 

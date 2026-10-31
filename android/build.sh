@@ -33,7 +33,9 @@ echo "4/7  Compiling Java"
 
 echo "5/7  Converting to Android bytecode"
 mapfile -t CLASSES < <(find "$OUT/classes" -name '*.class')
-"$BT/d8.bat" --release --min-api 24 --lib "$ANDROID_JAR" --output "$OUT" "${CLASSES[@]}"
+# d8 and apksigner run straight from their jars: the .bat wrappers fail when the path has a space
+JAVA="$JAVA_HOME/bin/java.exe"
+"$JAVA" -Xmx1024M -cp "$BT/lib/d8.jar" com.android.tools.r8.D8 --release --min-api 24 --lib "$ANDROID_JAR" --output "$OUT" "${CLASSES[@]}"
 python - "$OUT/unsigned.apk" "$OUT/classes.dex" <<'PY'
 import sys, zipfile
 with zipfile.ZipFile(sys.argv[1], "a", zipfile.ZIP_DEFLATED) as z:
@@ -53,8 +55,8 @@ if [ ! -f "$KS" ]; then
     -storepass "$PW" -keypass "$PW" -dname "CN=Pakka Tables" >/dev/null 2>&1
 fi
 PW="$(sed -n 's/^storePassword=//p' "$PROPS")"
-"$BT/apksigner.bat" sign --ks "$KS" --ks-key-alias pakka --ks-pass "pass:$PW" --key-pass "pass:$PW" \
+"$JAVA" -jar "$BT/lib/apksigner.jar" sign --ks "$KS" --ks-key-alias pakka --ks-pass "pass:$PW" --key-pass "pass:$PW" \
   --out "$DIST/PakkaTables.apk" "$OUT/aligned.apk"
-"$BT/apksigner.bat" verify --verbose "$DIST/PakkaTables.apk" | head -5
+"$JAVA" -jar "$BT/lib/apksigner.jar" verify --verbose "$DIST/PakkaTables.apk" | head -5
 
 ls -la "$DIST/PakkaTables.apk"
