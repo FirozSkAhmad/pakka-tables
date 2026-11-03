@@ -213,6 +213,8 @@ h1{font-size:25px;font-weight:800;letter-spacing:-.025em;font-variation-settings
 .q .rt .op{margin-right:.05em}
 .idx{font-size:.42em;vertical-align:1.05em;line-height:0;margin-right:-.3em;font-weight:600}
 .seg-lg label{padding:11px 0;font-size:15.5px}
+/* five topics share one row: on small phones the names get a little smaller so each keeps some room */
+@media (max-width:400px){.seg-lg{gap:2px}.seg-lg label{font-size:14px}}
 .sq-opts{display:grid;gap:16px}
 .scroller .tb.tb-wide{width:auto;padding:0 16px;border-radius:22px;aspect-ratio:auto;white-space:nowrap;font-family:var(--f-ui);font-size:15px}
 
@@ -310,6 +312,26 @@ h1{font-size:25px;font-weight:800;letter-spacing:-.025em;font-variation-settings
 .pfa{font-family:var(--f-hand);font-weight:700;font-size:26px;color:var(--ink);line-height:1;text-align:center}
 .pfa .fr{font-size:.82em}
 .prow.five .la-hidden{grid-column:4;justify-self:center}
+
+/* ---------- add & subtract ---------- */
+.upto.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.upto.c5 button{font-size:14px;padding:0 2px;white-space:nowrap}
+.lcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;column-gap:18px}
+.lcols .lrow{gap:8px;min-height:46px}
+.lcols .lrow.top{border-top:1px dashed var(--print-soft)}
+.lcols .lq{font-size:20px;white-space:nowrap}
+.lcols .la{font-size:25px;min-width:0}
+.lcols .la-hidden{width:34px;height:34px}
+.ex-row{display:grid;gap:2px;padding:9px 2px;border-top:1px solid var(--line)}
+.ex-q{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.ex-q b{font-family:var(--f-hand);font-weight:700;color:var(--ink);font-size:1.15em}
+.ex-how{font-size:14.5px;color:var(--muted);line-height:1.4}
+.omr9{grid-template-columns:2em repeat(9,minmax(0,1fr))}
+.omr9 .ob{font-size:clamp(10px,3vw,12.5px)}
+.omr-h{font-size:14px;font-weight:700;margin-bottom:-6px}
+.skills .tnote small{display:block;margin:2px 0 0}
+.fix-eq.long{font-size:24px}
+.teq.long{white-space:normal}
 
 /* ---------- tab bar ---------- */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -448,6 +470,7 @@ legend{padding:0;margin-bottom:8px}
       <input type="radio" name="topic" id="topic-squares" value="squares"><label for="topic-squares">Squares</label>
       <input type="radio" name="topic" id="topic-cubes" value="cubes"><label for="topic-cubes">Cubes</label>
       <input type="radio" name="topic" id="topic-percent" value="percent"><label for="topic-percent">Percent</label>
+      <input type="radio" name="topic" id="topic-addsub" value="addsub"><label for="topic-addsub">Add/Sub</label>
     </div>
     <div class="block" id="panel-tables">
       <div class="block-head">
@@ -513,6 +536,21 @@ legend{padding:0;margin-bottom:8px}
       <p class="fine" id="pct-example"></p>
       <label class="switch-row" for="pct-mult"><span>Include multiples<small>Once a row is strong, also ask 3/8 = 37.5% or 5/11 = 45.45%</small></span><input type="checkbox" class="sw" id="pct-mult" role="switch"></label>
     </div>
+    <div class="sq-opts" id="panel-addsub" hidden>
+      <fieldset>
+        <legend class="label">Level</legend>
+        <div class="upto c5" id="as-level" role="group" aria-label="Level"></div>
+      </fieldset>
+      <fieldset>
+        <legend class="label">Ask me</legend>
+        <div class="seg">
+          <input type="radio" name="as-mode" id="as-mode-add" value="add"><label for="as-mode-add">Add</label>
+          <input type="radio" name="as-mode" id="as-mode-sub" value="sub"><label for="as-mode-sub">Subtract</label>
+          <input type="radio" name="as-mode" id="as-mode-mix" value="mix"><label for="as-mode-mix">Both</label>
+        </div>
+      </fieldset>
+      <p class="fine" id="as-example"></p>
+    </div>
   </section>
 
   <section class="block" aria-labelledby="h-len">
@@ -567,6 +605,10 @@ legend{padding:0;margin-bottom:8px}
       <input type="radio" name="pct-view" id="pct-view-order" value="order"><label for="pct-view-order">In order</label>
       <input type="radio" name="pct-view" id="pct-view-five" value="five"><label for="pct-view-five">5% steps</label>
     </div>
+    <div class="seg" id="as-view" role="radiogroup" aria-label="What to show" hidden>
+      <input type="radio" name="as-view" id="as-view-methods" value="methods"><label for="as-view-methods">Methods</label>
+      <input type="radio" name="as-view" id="as-view-facts" value="facts"><label for="as-view-facts">Facts to learn</label>
+    </div>
     <ol id="learn-list"></ol>
     <button class="btn btn-primary" id="learn-drill">Drill table 8</button>
   </section>
@@ -585,7 +627,7 @@ legend{padding:0;margin-bottom:8px}
     <div class="omr" id="omr"></div>
     <p class="omr-detail" id="omr-detail" aria-live="polite">Each circle is one fact. Tap one to see how you do on it.</p>
     <div class="legend" id="legend-progress"></div>
-    <p class="fine">Exam-ready means right three times in a row, typed in under 3 seconds (4 for squares, 5 for cubes and percentages).</p>
+    <p class="fine">Exam-ready means right three times in a row, typed in under 3 seconds (4 for squares, 5 for cubes and percentages, 5 to 10 for longer sums).</p>
   </section>
   <section class="card sheet-card" aria-labelledby="h-sheet-sq">
     <h2 class="label" id="h-sheet-sq">Squares answer sheet</h2>
@@ -604,6 +646,17 @@ legend{padding:0;margin-bottom:8px}
     <div class="omr omr-sq" id="omr-p" data-letter="p"></div>
     <p class="omr-detail" id="omr-p-detail" aria-live="polite"></p>
     <div class="legend" id="legend-p"></div>
+  </section>
+  <section class="card sheet-card" aria-labelledby="h-sheet-as">
+    <h2 class="label" id="h-sheet-as">Add &amp; subtract answer sheet</h2>
+    <h3 class="omr-h">Adding</h3>
+    <div class="omr omr9" id="omr-a-add"></div>
+    <h3 class="omr-h">Taking away</h3>
+    <div class="omr omr9" id="omr-a-sub"></div>
+    <p class="omr-detail" id="omr-a-detail" aria-live="polite"></p>
+    <h3 class="omr-h">Longer sums</h3>
+    <ol class="trouble skills" id="omr-a-skills"></ol>
+    <div class="legend" id="legend-a"></div>
   </section>
   <section class="block" aria-labelledby="h-trouble-all">
     <h2 class="label" id="h-trouble-all">Trouble spots</h2>
@@ -746,12 +799,35 @@ var POW = {
 };
 /* The percentage table: fact "p8" is the row 1/8 = 12½% = 12.5%. */
 var PCT = { topic: 'percent', label: 'percentages', maxKey: 'pctMax', modeKey: 'pctMode', ready: 5000, bestKey: 'bestPct', learn: -2, first: 2 };
+/* Adding and subtracting. Facts: "a8+5" is 8 + 5 (bigger number first) and "a13-5" is 13 − 5.
+   Longer sums are one key per kind, with new numbers every time: "a2+" 2-digit adding, "a3-" 3-digit
+   subtracting, "ac+" four numbers added in a row, "ac-" a row that also takes away. */
+var AS = { topic: 'addsub', label: 'sums', modeKey: 'asMode', ready: 3000, bestKey: 'bestAs', learn: -3 };
+var AS_SKILLS = ['2+', '2-', '3+', '3-', 'c+', 'c-'];
+var AS_SKILL = { '2+': ['2-digit adding', 5000], '2-': ['2-digit subtracting', 6000], '3+': ['3-digit adding', 8000],
+  '3-': ['3-digit subtracting', 10000], 'c+': ['Adding chains', 9000], 'c-': ['Mixed chains', 10000] };
+/* Practice levels, easiest first. add and sub are the examples for Ask me: Add and Ask me: Subtract. */
+var AS_LEVELS = [
+  { id: 'f10', name: 'To 10', title: 'facts to 10', add: ['6 + 3', 9], sub: ['9 − 3', 6],
+    about: 'Every fact up to 10, and the pairs that make 10.' },
+  { id: 'f20', name: 'To 20', title: 'facts to 20', add: ['8 + 5', 13], sub: ['13 − 5', 8],
+    about: 'Every fact up to 9 + 9 and 18 − 9. The ones that cross 10 come up most.' },
+  { id: 'd2', name: '2-digit', title: '2-digit sums', add: ['47 + 38', 85], sub: ['82 − 47', 35],
+    about: 'Two 2-digit numbers. Most of them carry or borrow, like the exam.' },
+  { id: 'd3', name: '3-digit', title: '3-digit sums', add: ['347 + 285', 632], sub: ['503 − 278', 225],
+    about: 'Two 3-digit numbers. Some start from 1000, some cross a 0 like 503 − 278.' },
+  { id: 'ch', name: 'Chains', title: 'chains', add: ['47 + 38 + 19 + 26', 130], sub: ['74 + 38 − 19 − 26', 67],
+    about: 'Four 2-digit numbers in a row. Keep a running total.' }
+];
+var AS_LEVEL = {};
+AS_LEVELS.forEach(function(v){ AS_LEVEL[v.id] = v; });
 /* Every non-table topic, by the letter its fact keys start with. */
-var KIND = { s: POW.s, c: POW.c, p: PCT };
-var TOPIC_LETTER = { squares: 's', cubes: 'c', percent: 'p' };
-/* learn: table number to show on the Learn tab; 0 = squares, -1 = cubes, -2 = percentage table */
+var KIND = { s: POW.s, c: POW.c, p: PCT, a: AS };
+var TOPIC_LETTER = { squares: 's', cubes: 'c', percent: 'p', addsub: 'a' };
+/* learn: table number to show on the Learn tab; 0 = squares, -1 = cubes, -2 = percentage table, -3 = add & subtract */
 var DEF = { max: 25, len: 20, tbMode: 'mul', auto: true, sound: true, vib: true, sel: [1,2,3,4,5,6,7,8,9,10], learn: 8,
-  topic: 'tables', sqUpto: 20, sqMode: 'root', cuUpto: 20, cuMode: 'root', pctMax: 25, pctMode: 'mix', pctView: 'family', pctMult: false, drillMode: 'mix', fiveMode: 'both' };
+  topic: 'tables', sqUpto: 20, sqMode: 'root', cuUpto: 20, cuMode: 'root', pctMax: 25, pctMode: 'mix', pctView: 'family', pctMult: false, drillMode: 'mix', fiveMode: 'both',
+  asLevel: 'f20', asMode: 'mix', asView: 'methods' };
 
 function $(s){ return document.querySelector(s); }
 function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
@@ -759,7 +835,7 @@ function num(x, d){ x = Number(x); return isFinite(x) ? x : d; }
 
 /* ================= state ================= */
 function fresh(){
-  return { v: 1, facts: {}, days: {}, best: { sprint: 0, at: 0 }, bestSq: { sprint: 0, at: 0 }, bestCu: { sprint: 0, at: 0 }, bestPct: { sprint: 0, at: 0 },
+  return { v: 1, facts: {}, days: {}, best: { sprint: 0, at: 0 }, bestSq: { sprint: 0, at: 0 }, bestCu: { sprint: 0, at: 0 }, bestPct: { sprint: 0, at: 0 }, bestAs: { sprint: 0, at: 0 },
     settings: Object.assign({}, DEF, { sel: DEF.sel.slice() }), settingsAt: 0, resetAt: 0 };
 }
 function cleanBest(b){
@@ -780,7 +856,7 @@ function normalize(s){
   var b = fresh();
   if (!s || typeof s !== 'object') return b;
   if (s.facts && typeof s.facts === 'object') Object.keys(s.facts).forEach(function(k){
-    if (/^(\d{1,2}x\d{1,2}|[scp]\d{1,2}|p\d{1,2}\/\d{1,3})$/.test(k)) { var c = cleanFact(s.facts[k]); if (c) b.facts[k] = c; }
+    if (/^(\d{1,2}x\d{1,2}|[scp]\d{1,2}|p\d{1,2}\/\d{1,3}|a\d{1,2}[+-]\d|a[23c][+-])$/.test(k)) { var c = cleanFact(s.facts[k]); if (c) b.facts[k] = c; }
   });
   if (s.days && typeof s.days === 'object') Object.keys(s.days).forEach(function(k){
     if (/^\d{4}-\d{2}-\d{2}$/.test(k)) b.days[k] = Math.max(0, num(s.days[k], 0) | 0);
@@ -789,6 +865,7 @@ function normalize(s){
   b.bestSq = cleanBest(s.bestSq);
   b.bestCu = cleanBest(s.bestCu);
   b.bestPct = cleanBest(s.bestPct);
+  b.bestAs = cleanBest(s.bestAs);
   if (s.settings && typeof s.settings === 'object') {
     var t = s.settings, o = b.settings;
     if ([10,20,30,50].indexOf(t.len) >= 0) o.len = t.len;
@@ -796,8 +873,8 @@ function normalize(s){
     if (['mul','div','mix'].indexOf(t.tbMode) >= 0) o.tbMode = t.tbMode;
     else if (t.mix === true) o.tbMode = 'mix';   /* up to 1.28: the "Mix in ÷ and missing numbers" switch */
     if (Array.isArray(t.sel)) o.sel = t.sel.map(Number).filter(function(n){ return n >= 1 && n <= 25 && Math.floor(n) === n; });
-    if (Math.floor(t.learn) === t.learn && t.learn >= -2 && t.learn <= 25) o.learn = t.learn;
-    if (['tables','squares','cubes','percent'].indexOf(t.topic) >= 0) o.topic = t.topic;
+    if (Math.floor(t.learn) === t.learn && t.learn >= -3 && t.learn <= 25) o.learn = t.learn;
+    if (['tables','squares','cubes','percent','addsub'].indexOf(t.topic) >= 0) o.topic = t.topic;
     if (POW.s.uptos.indexOf(t.sqUpto) >= 0) o.sqUpto = t.sqUpto;
     else if (t.sqMax === 20 || t.sqMax === 30) o.sqUpto = t.sqMax;   /* up to 1.26: "squares up to" 20 or 30 */
     if (POW.c.uptos.indexOf(t.cuUpto) >= 0) o.cuUpto = t.cuUpto;
@@ -811,6 +888,9 @@ function normalize(s){
     if (typeof t.pctMult === 'boolean') o.pctMult = t.pctMult;
     if (['mix','f2d','f2m','d2f','m2f','d2m','m2d'].indexOf(t.drillMode) >= 0) o.drillMode = t.drillMode;
     if (['both','d2f','f2d'].indexOf(t.fiveMode) >= 0) o.fiveMode = t.fiveMode;
+    if (AS_LEVEL[t.asLevel]) o.asLevel = t.asLevel;
+    if (['add','sub','mix'].indexOf(t.asMode) >= 0) o.asMode = t.asMode;
+    if (t.asView === 'methods' || t.asView === 'facts') o.asView = t.asView;
   }
   b.settingsAt = num(s.settingsAt, 0);
   b.resetAt = num(s.resetAt, 0);
@@ -844,18 +924,25 @@ function parseKey(k){ var p = k.split('x'); return [Number(p[0]), Number(p[1])];
 function powOf(k){ return POW[k.charAt(0)] || null; }    /* squares and cubes only */
 function kindOf(k){ return KIND[k.charAt(0)] || null; }  /* any non-table topic */
 function isPct(k){ return k.charAt(0) === 'p'; }
+function isAs(k){ return k.charAt(0) === 'a'; }
+/* "a13-5" → { x: 13, op: '-', y: 5 }; a longer sum like "a2+" has no fixed numbers and gives null */
+function asFact(k){ var m = /^a(\d{1,2})([+-])(\d)$/.exec(k); return m ? { x: +m[1], op: m[2], y: +m[3] } : null; }
+function asFactAns(f){ return f.op === '+' ? f.x + f.y : f.x - f.y; }
+function isAsSkill(k){ return isAs(k) && !asFact(k); }
 /* "p8" is the row 1/8; a 5% step that is not a 1/n row is "p7/20" (35% = 7/20) */
 function pctParts(k){ var s = k.slice(1), i = s.indexOf('/'); return i < 0 ? { k2: 1, d: +s } : { k2: +s.slice(0, i), d: +s.slice(i + 1) }; }
 function powN(k){ return Number(k.slice(1)); }
 function powVal(k){ return Math.pow(powN(k), powOf(k).deg); }
-function readyMs(k){ var P = kindOf(k); return P ? P.ready : READY_MS; }
+function readyMs(k){ var P = kindOf(k); return isAsSkill(k) ? AS_SKILL[k.slice(1)][1] : P ? P.ready : READY_MS; }
 function eqText(k){
+  if (isAs(k)) { var af = asFact(k); return af ? af.x + (af.op === '+' ? ' + ' : ' − ') + af.y + ' = ' + asFactAns(af) : AS_SKILL[k.slice(1)][0]; }
   if (isPct(k)) { var t = pctParts(k), m = mixText(t.k2, t.d), dc = pctDec(t.k2, t.d); return t.k2 + '/' + t.d + ' = ' + (m === dc ? '' : m + '% = ') + dc + '%'; }
   var P = powOf(k);
   if (P) return powN(k) + P.sup + ' = ' + powVal(k);
   var ab = parseKey(k); return ab[0] + ' × ' + ab[1] + ' = ' + (ab[0] * ab[1]);
 }
 function eqHTML(k){
+  if (isAs(k)) { var af = asFact(k); return af ? af.x + (af.op === '+' ? ' + ' : ' − ') + af.y + ' = <b>' + asFactAns(af) + '</b>' : AS_SKILL[k.slice(1)][0]; }
   if (isPct(k)) { var t = pctParts(k); return fracHTML(t.k2, t.d) + ' = <b>' + pctDec(t.k2, t.d) + '%</b>'; }
   var P = powOf(k);
   if (P) return powN(k) + '<sup class="pow">' + P.deg + '</sup> = <b>' + powVal(k) + '</b>';
@@ -877,7 +964,7 @@ function lv(k){ return level(S.facts[k], readyMs(k)); }
    "r13" a root guess; "f12.6" a percent for a fraction; "d9" a denominator; "c5" a ratio part. */
 function givenKey(q, val){
   if (val === '' || val == null || (typeof val === 'number' && isNaN(val))) return null;
-  if (q.type === 'mul' || q.type === 'pow' || q.type === 'of') return String(val);
+  if (q.type === 'mul' || q.type === 'pow' || q.type === 'of' || q.nums) return String(val);
   if (q.type === 'root') return 'r' + val;
   if (q.type === 'div') return 'v' + val;
   if (q.type === 'f2p' || q.type === 'm2d') return 'f' + normNum(val);
@@ -902,7 +989,7 @@ function record(k, ok, ms, given, timed){
   f.n++; if (ok) f.c++;
   f.h = (f.h + (ok ? '1' : '0')).slice(-8);
   if (ok && timed) { var t = Math.min(ms, 15000); f.ms = f.ms ? Math.round(f.ms * 0.6 + t * 0.4) : Math.round(t); }
-  if (!ok && given) {
+  if (!ok && given && !isAsSkill(k)) {   /* a longer sum has new numbers every time, so its wrong answers are not kept */
     f.wr[given] = (f.wr[given] || 0) + 1;
     var ks = Object.keys(f.wr).sort(function(x, y){ return f.wr[y] - f.wr[x]; });
     ks.slice(5).forEach(function(x){ delete f.wr[x]; });
@@ -917,6 +1004,9 @@ function weightOf(k){
   if (f && f.ms > readyMs(k) + 1500 && L >= 2) w += 2;
   if (f && f.last && Date.now() - f.last > 20 * 3600e3) w *= 1.5;
   if (!kindOf(k)) { var ab = parseKey(k); if (ab[0] === 1 || ab[0] === 10 || ab[1] === 1 || ab[1] === 10) w *= 0.15; }
+  /* facts that stay under 10, and + 1 or − 1, are easy: they come up less */
+  var af = isAs(k) && asFact(k);
+  if (af) { if ((af.op === '+' ? af.x + af.y : af.x) <= 10) w *= 0.4; if (af.y === 1) w *= 0.4; }
   return w;
 }
 function rangeKeys(){
@@ -933,14 +1023,29 @@ function powKeys(letter){
 }
 /* what Practice drills: squares and cubes only up to the number picked for today */
 function practiceKeys(letter){
+  if (letter === 'a') return asLevelKeys(S.settings.asLevel, S.settings.asMode);
   var K = KIND[letter], up = K.uptoKey ? S.settings[K.uptoKey] : 0;
   return powKeys(letter).filter(function(k){ return !up || powN(k) <= up; });
 }
 function topicKeys(topic){
   var L = TOPIC_LETTER[topic || S.settings.topic];
-  return L ? powKeys(L) : rangeKeys();
+  return L === 'a' ? asKeys() : L ? powKeys(L) : rangeKeys();
 }
-function allKeys(){ return rangeKeys().concat(powKeys('s'), powKeys('c'), powKeys('p')); }
+function allKeys(){ return rangeKeys().concat(powKeys('s'), powKeys('c'), powKeys('p'), asKeys()); }
+/* the add & subtract facts or longer sums of a level, for Ask me: add, sub or mix */
+function asLevelKeys(level, mode){
+  var out = [], lim = level === 'f10' ? 10 : 18, a, b;
+  if (level === 'f10' || level === 'f20') {
+    if (mode !== 'sub') for (a = 1; a <= 9; a++) for (b = 1; b <= a; b++) if (a + b <= lim) out.push('a' + a + '+' + b);
+    if (mode !== 'add') for (a = 1; a <= 9; a++) for (b = 1; b <= 9; b++) if (a + b <= lim) out.push('a' + (a + b) + '-' + b);
+    return out;
+  }
+  var L = level === 'd2' ? '2' : level === 'd3' ? '3' : 'c';
+  if (mode !== 'sub') out.push('a' + L + '+');
+  if (mode !== 'add') out.push('a' + L + '-');
+  return out;
+}
+function asKeys(){ return asLevelKeys('f20', 'mix').concat(AS_SKILLS.map(function(s){ return 'a' + s; })); }
 function tableKeys(list){
   var out = [];
   list.forEach(function(a){ for (var b = 1; b <= 10; b++) out.push(key(a, b)); });
@@ -1114,6 +1219,184 @@ function rootHint(n){
     ' than ' + mid + '² = ' + (mid * mid) + ', so √' + p + ' = ' + n + '.';
 }
 
+/* ================= add & subtract ================= */
+function rnd(lo, hi){ return lo + Math.floor(Math.random() * (hi - lo + 1)); }
+/* a 2- or 3-digit number that does not end in 0, so no sum is a giveaway */
+function asNum(dg){ var n; do n = rnd(dg === 3 ? 101 : 11, dg === 3 ? 999 : 99); while (n % 10 === 0); return n; }
+/* does adding carry, or taking away borrow, in one of the lowest `cols` columns */
+function carries(x, y, cols){
+  for (var i = 0; i < cols; i++, x = Math.floor(x / 10), y = Math.floor(y / 10)) if (x % 10 + y % 10 >= 10) return true;
+  return false;
+}
+function borrows(x, y, cols){
+  for (var i = 0; i < cols; i++, x = Math.floor(x / 10), y = Math.floor(y / 10)) if (x % 10 < y % 10) return true;
+  return false;
+}
+/* A question is a row of numbers with a sign each: 47 + 38 − 19 + 26 is nums [47, 38, 19, 26], signs [1, 1, -1, 1]. */
+function asQ(k, nums, signs){
+  var toks = [nums[0]], ans = nums[0];
+  for (var i = 1; i < nums.length; i++) { toks.push(signs[i] > 0 ? '+' : '−', nums[i]); ans += signs[i] * nums[i]; }
+  if (nums.length > 2) toks.push({ brk: 1 });   /* a chain has the first line to itself */
+  toks.push('=', null);
+  return { k: k, type: nums.length > 2 ? 'chain' : signs[1] > 0 ? 'add' : 'sub', nums: nums, signs: signs, toks: toks, ans: ans };
+}
+function asText(q){
+  var s = String(q.nums[0]);
+  for (var i = 1; i < q.nums.length; i++) s += (q.signs[i] > 0 ? ' + ' : ' − ') + q.nums[i];
+  return s;
+}
+/* About 7 in 10 longer sums carry or borrow, since those are the ones that cost time in the exam. */
+function makeAsQ(k){
+  var f = asFact(k), s = k.slice(1), want = Math.random() < 0.7, x, y, i;
+  if (f) {
+    if (f.op === '-') return asQ(k, [f.x, f.y], [1, -1]);
+    var flip = f.x !== f.y && Math.random() < 0.5;   /* 8 + 5 and 5 + 8 */
+    return asQ(k, flip ? [f.y, f.x] : [f.x, f.y], [1, 1]);
+  }
+  if (s.charAt(0) === 'c') return asChainQ(k, s === 'c-');
+  var dg = s.charAt(0) === '3' ? 3 : 2;
+  if (s.charAt(1) === '+') {
+    for (i = 0; i < 60; i++) { x = asNum(dg); y = asNum(dg); if (carries(x, y, dg - 1) === want) break; }
+    return asQ(k, [x, y], [1, 1]);
+  }
+  var r = Math.random();
+  if (r < (dg === 3 ? 0.15 : 0.1)) return asQ(k, [dg === 3 ? 1000 : 100, asNum(dg)], [1, -1]);   /* 1000 − 368 */
+  for (i = 0; ; i++) {
+    if (dg === 3 && r < 0.3) { x = asNum(3); y = x - rnd(6, 45); }                             /* close together: count up */
+    else if (dg === 3 && want && r < 0.5) { x = rnd(2, 9) * 100 + rnd(1, 9); y = asNum(3); }   /* across a 0: 503 − 278 */
+    else { x = asNum(dg); y = asNum(dg); }
+    if (y >= (dg === 3 ? 101 : 11) && y % 10 && x - y >= 2 && (i > 60 || borrows(x, y, dg) === want)) break;
+  }
+  return asQ(k, [x, y], [1, -1]);
+}
+/* four 2-digit numbers; with taking away, the running total never drops below 6 */
+function asChainQ(k, takeAway){
+  for (;;) {
+    var nums = [asNum(2)], signs = [1], t = nums[0], minus = 0;
+    for (var i = 1; i < 4; i++) {
+      var sg = takeAway && t > 25 && Math.random() < 0.5 ? -1 : 1, v;
+      do v = sg < 0 ? rnd(11, Math.min(99, t - 6)) : asNum(2); while (v % 10 === 0);
+      nums.push(v); signs.push(sg); t += sg * v; if (sg < 0) minus++;
+    }
+    if (!takeAway || minus) return asQ(k, nums, signs);
+  }
+}
+/* 47 + 38 → "In parts: 47 + 30 = 77, then + 8 = 85." */
+function asParts(x, y, sign){
+  var ds = String(y), t = x, out = [];
+  for (var i = 0; i < ds.length; i++) {
+    var v = +ds[i] * Math.pow(10, ds.length - 1 - i); if (!v) continue;
+    out.push((out.length ? '' : t + ' ') + (sign > 0 ? '+ ' : '− ') + v + ' = ' + (t += sign * v));
+  }
+  return 'In parts: ' + out.join(', then ') + '.';
+}
+/* 503 − 478: 478 → 480 → 500 → 503 is 2 + 20 + 3 */
+function asCountUp(y, x){
+  var t = y, to, steps = [], gaps = [];
+  while (t < x) {
+    to = t % 10 && Math.ceil(t / 10) * 10 <= x ? Math.ceil(t / 10) * 10
+       : t % 100 && Math.ceil(t / 100) * 100 <= x ? Math.ceil(t / 100) * 100 : x;
+    steps.push('to ' + to + ' is ' + (to - t)); gaps.push(to - t); t = to;
+  }
+  if (gaps.length < 2) return '';
+  return 'Count up from ' + y + ': ' + steps.join(', ') + ', so ' + gaps.join(' + ') + ' = ' + (x - y) + '.';
+}
+function asHint(q){
+  var n = q.nums, s = q.signs, x = n[0], y = n[1], ans = q.ans, i;
+  if (n.length > 2) {
+    var t = x, run = [];
+    for (i = 1; i < n.length; i++) run.push((s[i] > 0 ? '+ ' : '− ') + n[i] + ' = ' + (t += s[i] * n[i]));
+    var tip = 'Keep a running total: ' + x + ' ' + run.join(', ') + '.';
+    if (s.indexOf(-1) < 0) for (i = 0; i < n.length; i++) for (var j = i + 1; j < n.length; j++) {
+      if ((n[i] + n[j]) % 10 === 0) return tip + ' Or add ' + n[i] + ' + ' + n[j] + ' = ' + (n[i] + n[j]) + ' first: a round number is easier to carry along.';
+    }
+    return tip;
+  }
+  if (asFact(q.k)) {
+    if (s[1] < 0) {
+      if (x > 10) return 'Back to 10: ' + x + ' − ' + (x - 10) + ' = 10, then take away ' + (y - x + 10) + ' more → ' + ans + '.';
+      return y === 1 ? 'One less than ' + x + ' is ' + ans + '.' : y + ' + ' + ans + ' = ' + x + ', so ' + x + ' − ' + y + ' = ' + ans + '.';
+    }
+    var a = Math.max(x, y), b = Math.min(x, y);
+    if (a === b) return 'Double ' + a + ' is ' + ans + '.';
+    if (a - b === 1) return 'Nearly a double: ' + b + ' + ' + b + ' = ' + (2 * b) + ', and one more is ' + ans + '.';
+    if (ans === 10) return a + ' and ' + b + ' make 10. The pairs to know: 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5.';
+    if (ans < 10) { var seq = []; for (i = a + 1; i <= ans; i++) seq.push(i); return 'Start from ' + a + ' and count on ' + b + ': ' + seq.join(', ') + '.'; }
+    return 'Make 10: ' + a + ' + ' + (10 - a) + ' = 10, then add ' + (b - 10 + a) + ' more → ' + ans + '.';
+  }
+  if (s[1] > 0) {
+    var big = y % 10 >= 8 ? y : x % 10 >= 8 ? x : 0;
+    if (big) {
+      var other = big === y ? x : y, up = Math.ceil(big / 10) * 10;
+      return 'Round and fix: ' + big + ' is ' + up + ' − ' + (up - big) + ', so ' + other + ' + ' + up + ' = ' + (other + up) + ', then − ' + (up - big) + ' → ' + ans + '.';
+    }
+    return asParts(x, y, 1);
+  }
+  if (x === 100 || x === 1000) return 'From ' + x + ': take each digit of ' + y + ' from 9, and the last one from 10 → ' + ans + '.';
+  var cu = x - y <= 30 ? asCountUp(y, x) : '';
+  if (cu) return cu;
+  if (y % 10 >= 8) {
+    var up2 = Math.ceil(y / 10) * 10;
+    return 'Round and fix: ' + y + ' is ' + up2 + ' − ' + (up2 - y) + ', so ' + x + ' − ' + up2 + ' = ' + (x - up2) + ', then add ' + (up2 - y) + ' back → ' + ans + '.';
+  }
+  return asParts(x, y, -1);
+}
+var AS_HOOK = 'Facts first: every sum up to 9 + 9 should come without counting, because every longer sum is built from them. ' +
+  'Then the methods below for 2-digit and 3-digit sums and chains. Each one has its own drill.';
+var AS_FACTS_HOOK = 'These are the facts that cross 10, where most of the time goes. Hide the answers and say each one out loud. ' +
+  'Facts under 10 are in the drills too, just less often.';
+/* name, level and Ask me for its drill, the rule, then examples: [question, how, answer] */
+var AS_METHODS = [
+  { name: 'Make 10', level: 'f20', mode: 'add', rule: 'Adding across 10: fill up to 10 first, then add what is left.',
+    ex: [['8 + 5', '8 + 2 = 10, then 3 more', 13], ['7 + 6', '7 + 3 = 10, then 3 more', 13]] },
+  { name: 'Back to 10', level: 'f20', mode: 'sub', rule: 'Taking away across 10: go back to 10 first, then take away the rest.',
+    ex: [['13 − 5', '13 − 3 = 10, then 2 more', 8], ['15 − 7', '15 − 5 = 10, then 2 more', 8]] },
+  { name: 'In parts', level: 'd2', mode: 'mix', rule: 'Add or take away the tens first, then the ones. Nothing to carry in your head.',
+    ex: [['47 + 38', '47 + 30 = 77, then + 8', 85], ['82 − 47', '82 − 40 = 42, then − 7', 35]] },
+  { name: 'Round and fix', level: 'd2', mode: 'mix', rule: 'A number ending in 8 or 9 is nearly a round one. Use the round number, then fix the difference.',
+    ex: [['47 + 38', '47 + 40 = 87, then − 2', 85], ['82 − 48', '82 − 50 = 32, then + 2', 34], ['456 + 298', '456 + 300 = 756, then − 2', 754]] },
+  { name: 'Count up', level: 'd3', mode: 'sub', rule: 'When two numbers are close, count up from the smaller one instead of taking away.',
+    ex: [['503 − 478', '478 → 480 → 500 → 503 is 2 + 20 + 3', 25], ['91 − 86', '86 → 90 → 91 is 4 + 1', 5]] },
+  { name: 'From 100 or 1000', level: 'd3', mode: 'sub', rule: 'Take every digit from 9, and the last one from 10.',
+    ex: [['100 − 37', '9 − 3 = 6, 10 − 7 = 3', 63], ['1000 − 368', '9 − 3 = 6, 9 − 6 = 3, 10 − 8 = 2', 632]] },
+  { name: 'Running total', level: 'ch', mode: 'mix', rule: 'Keep one number in your head and change it step by step. Add numbers that make a round ten first.',
+    ex: [['47 + 38 − 19 + 26', '85, then 66, then 92', 92], ['36 + 28 + 14', '36 + 14 = 50, then + 28', 78]] }
+];
+var AS_DRILL_NAME = { f20: 'to 20', d2: '2-digit', d3: '3-digit', ch: 'chains' };
+function opsHTML(s){ return s.replace(/ ([+−]) /g, ' <span class="op">$1</span> '); }
+function asMethodsHTML(){
+  return AS_METHODS.map(function(M){
+    return '<li class="fam"><div class="fam-head"><h3>' + M.name + '</h3><button class="link as-drill" data-level="' + M.level + '" data-mode="' + M.mode + '">Drill ' +
+      AS_DRILL_NAME[M.level] + '</button></div><p class="fam-rule">' + M.rule + '</p><ol>' + M.ex.map(function(e){
+        return '<li class="ex-row"><span class="ex-q">' + opsHTML(e[0]) + ' = <b>' + e[2] + '</b></span><span class="ex-how">' + e[1] + '</span></li>';
+      }).join('') + '</ol></li>';
+  }).join('');
+}
+/* the 20 adding and 36 taking-away facts that cross 10, in two columns that read downwards */
+function asFactsHTML(){
+  var add = [], sub = [], a, b, m;
+  for (a = 6; a <= 9; a++) for (b = 11 - a; b <= a; b++) add.push('a' + a + '+' + b);
+  for (m = 11; m <= 18; m++) for (b = m - 9; b <= 9; b++) sub.push('a' + m + '-' + b);
+  function rows(keys){
+    var half = Math.ceil(keys.length / 2);
+    return keys.map(function(k, i){
+      var f = asFact(k), lvl = lv(k), said = f.x + (f.op === '+' ? ' plus ' : ' minus ') + f.y;
+      var ans = (learnHidden && !revealed[k])
+        ? '<button class="la-hidden" data-b="' + k + '" aria-label="Show answer for ' + said + '">?</button>'
+        : '<span class="la">' + asFactAns(f) + '</span>';
+      return '<li class="lrow' + (i === half ? ' top' : '') + '"><span class="lq">' + f.x + ' <span class="op">' + (f.op === '+' ? '+' : '−') + '</span> ' + f.y + ' <span class="op">=</span></span>' +
+        ans + '<i class="dot lv' + lvl + '" title="' + LEVELS[lvl] + '"></i></li>';
+    }).join('');
+  }
+  function group(title, mode, rule, keys){
+    return '<li class="fam"><div class="fam-head"><h3>' + title + '</h3><button class="link as-drill" data-level="f20" data-mode="' + mode + '">Drill ' +
+      (mode === 'add' ? 'adding' : 'taking away') + '</button></div><p class="fam-rule">' + rule + '</p><ol class="lcols" style="grid-template-rows:repeat(' +
+      Math.ceil(keys.length / 2) + ',auto)">' + rows(keys) + '</ol></li>';
+  }
+  return group('Adding across 10', 'add', 'Fill up to 10 first: 8 + 5 → 8 + 2 = 10, then 3 more.', add) +
+    group('Taking away across 10', 'sub', 'Go back to 10 first: 13 − 5 → 13 − 3 = 10, then 2 more.', sub);
+}
+
 /* ================= sound ================= */
 var actx = null;
 function tone(ok){
@@ -1183,6 +1466,7 @@ function capital(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 
 /* ================= render: practice ================= */
 var POW_UI = {
+  a: { mcq: 'Pick the right answer from close copies like 85, 75 and 58.' },
   s: { id: 'sq', mcq: 'Pick the right answer from close copies like 289, 298 and 324.',
        examples: { root: 'You’ll see √289 = ? and type 17.', power: 'You’ll see 17² = ? and type 289.', mix: 'A mix of √289 = ? and 17² = ? questions.' } },
   c: { id: 'cu', mcq: 'Pick the right answer from close copies like 4913, 4931 and 5832.',
@@ -1202,6 +1486,11 @@ var TB_EXAMPLES = {
   div: 'You’ll see 108 ÷ 12 = ? (type 9) or 108 ÷ 9 = ? (type 12), so 108 always reminds you of 12 × 9.',
   mix: 'A mix of 12 × 9 = ? and 108 ÷ 12 = ? questions.'
 };
+function asExample(level, mode){
+  var V = AS_LEVEL[level];
+  return (mode === 'mix' ? 'A mix of ' + V.add[0] + ' = ? and ' + V.sub[0] + ' = ?.'
+    : 'You’ll see ' + V[mode][0] + ' = ? and type ' + V[mode][1] + '.') + ' ' + V.about;
+}
 function renderHome(){
   var st = S.settings, L = TOPIC_LETTER[st.topic], P = L ? KIND[L] : null;
   var keys = topicKeys(), c = levelCounts(keys), best = P ? S[P.bestKey] : S.best;
@@ -1225,6 +1514,12 @@ function renderHome(){
     $('#' + id + '-example').textContent = POW_UI[l].examples[st[Q.modeKey]];
   });
   $('#pct-mult').checked = !!st.pctMult;
+  $('#panel-addsub').hidden = L !== 'a';
+  $('#as-level').innerHTML = AS_LEVELS.map(function(v){
+    return '<button type="button" data-level="' + v.id + '" aria-pressed="' + (st.asLevel === v.id) + '">' + v.name + '</button>';
+  }).join('');
+  $('#as-mode-' + st.asMode).checked = true;
+  $('#as-example').textContent = asExample(st.asLevel, st.asMode);
   $('#tb-mode-' + st.tbMode).checked = true;
   $('#len-pick').innerHTML = LEN_STEPS.map(function(x){
     return '<button type="button" data-len="' + x + '" aria-pressed="' + (st.len === x) + '">' + x + '</button>';
@@ -1249,7 +1544,7 @@ function renderHome(){
   var none = !P && !sel.length;
   $('#sel-note').hidden = !none;
   $$('.mode').forEach(function(b){ b.disabled = none; });
-  var tl = L === 'p' ? 'percentage table 1/2–1/' + st.pctMax : P ? P.topic + ' 1–' + st[P.uptoKey]
+  var tl = L === 'a' ? AS_LEVEL[st.asLevel].title : L === 'p' ? 'percentage table 1/2–1/' + st.pctMax : P ? P.topic + ' 1–' + st[P.uptoKey]
     : sel.length === st.max ? 'all tables' : (sel.length === 1 ? 'table ' : 'tables ') + fmtRanges(sel);
   $('#meta-smart').textContent = st.len + ' questions · ' + tl;
   $('#meta-mcq').textContent = st.len + ' questions';
@@ -1264,29 +1559,34 @@ function renderHome(){
 
 /* ================= render: learn ================= */
 var learnHidden = false, revealed = {};
-function learnLetter(n){ return n === 0 ? 's' : n === -1 ? 'c' : n === -2 ? 'p' : null; }
+function learnLetter(n){ return n === 0 ? 's' : n === -1 ? 'c' : n === -2 ? 'p' : n === -3 ? 'a' : null; }
 function renderLearn(){
   var n = Math.min(S.settings.learn, S.settings.max), L = learnLetter(n), P = L ? KIND[L] : null;
   var h = '<button class="tb tb-wide" data-n="-2" aria-pressed="' + (L === 'p') + '">Percent</button>' +
           '<button class="tb tb-wide" data-n="0" aria-pressed="' + (L === 's') + '">Squares</button>' +
-          '<button class="tb tb-wide" data-n="-1" aria-pressed="' + (L === 'c') + '">Cubes</button>';
+          '<button class="tb tb-wide" data-n="-1" aria-pressed="' + (L === 'c') + '">Cubes</button>' +
+          '<button class="tb tb-wide" data-n="-3" aria-pressed="' + (L === 'a') + '">Add &amp; Sub</button>';
   for (var i = 1; i <= S.settings.max; i++) {
     h += '<button class="tb" data-n="' + i + '" aria-pressed="' + (i === n) + '" aria-label="Table of ' + i + '">' + i + '</button>';
   }
   var pick = $('#learn-picker');
   pick.innerHTML = h;
-  var pv = S.settings.pctView;
-  $('#learn-title').textContent = L === 'p' ? (pv === 'five' ? 'Percent to fraction, 5% to 100%' : 'Percentage table 1/2 to 1/' + S.settings.pctMax)
+  var pv = S.settings.pctView, av = S.settings.asView;
+  $('#learn-title').textContent = L === 'a' ? 'Add & subtract' : L === 'p' ? (pv === 'five' ? 'Percent to fraction, 5% to 100%' : 'Percentage table 1/2 to 1/' + S.settings.pctMax)
     : P ? capital(P.topic) + ' 1 to ' + topMax(P) : 'Table of ' + n;
-  $('#learn-hook-label').textContent = L === 'p' ? 'How to learn this table' : 'Memory hook';
-  $('#learn-hook').textContent = L === 'p' ? (pv === 'five' ? PCT_FIVE_HOOK : PCT_HOOK) : P ? (L === 's' ? SQ_HOOK : CU_HOOK) : hookFor(n);
-  $('#learn-drill').textContent = L === 'p' ? (pv === 'five' ? 'Drill 5% steps' : 'Drill the percentage table') : P ? 'Drill ' + P.topic : 'Drill table ' + n;
+  $('#learn-hook-label').textContent = L === 'p' ? 'How to learn this table' : L === 'a' ? 'How to practise' : 'Memory hook';
+  $('#learn-hook').textContent = L === 'a' ? (av === 'facts' ? AS_FACTS_HOOK : AS_HOOK) : L === 'p' ? (pv === 'five' ? PCT_FIVE_HOOK : PCT_HOOK) : P ? (L === 's' ? SQ_HOOK : CU_HOOK) : hookFor(n);
+  $('#learn-drill').textContent = L === 'a' ? 'Drill add & subtract' : L === 'p' ? (pv === 'five' ? 'Drill 5% steps' : 'Drill the percentage table') : P ? 'Drill ' + P.topic : 'Drill table ' + n;
   $('#learn-hide').setAttribute('aria-pressed', String(learnHidden));
   $('#learn-hide').textContent = learnHidden ? 'Show answers' : 'Hide answers';
+  $('#learn-hide').hidden = L === 'a' && av === 'methods';   /* the methods are worked examples, nothing to hide */
   var rows = '', count = P ? topMax(P) : 10;
   $('#pct-view').hidden = L !== 'p';
   $('#pct-view-' + S.settings.pctView).checked = true;
   if (L === 'p') { $('#learn-list').innerHTML = pv === 'order' ? pctOrderHTML() : pv === 'five' ? pctFiveHTML() : pctFamiliesHTML(); count = 0; }
+  $('#as-view').hidden = L !== 'a';
+  $('#as-view-' + av).checked = true;
+  if (L === 'a') { $('#learn-list').innerHTML = av === 'facts' ? asFactsHTML() : asMethodsHTML(); count = 0; }
   for (var b = P ? P.first : 1; b <= count; b++) {
     var k = P ? L + b : key(n, b), lvl = lv(k), val, q, said;
     if (L === 'p') {
@@ -1304,7 +1604,7 @@ function renderLearn(){
     rows += '<li class="lrow"><span class="lq">' + q + ' <span class="op">=</span></span>' + ans +
       '<i class="dot lv' + lvl + '" title="' + LEVELS[lvl] + '"></i></li>';
   }
-  if (L !== 'p') $('#learn-list').innerHTML = rows;
+  if (L !== 'p' && L !== 'a') $('#learn-list').innerHTML = rows;
   var cur = pick.querySelector('[aria-pressed="true"]');
   if (cur && !$('#scr-learn').hidden) {
     var left = cur.offsetLeft - pick.clientWidth / 2 + cur.clientWidth / 2;
@@ -1360,7 +1660,9 @@ var OMR_HINT = 'Each circle is one fact. Tap one to see how you do on it.';
 var OMR_POW_HINT = {
   s: 'Each circle is a number. Tap one to see how you do on its square and square root.',
   c: 'Each circle is a number. Tap one to see how you do on its cube and cube root.',
-  p: 'Each circle is one row of the table, like 1/8. Tap one to see how you do on it.'
+  p: 'Each circle is one row of the table, like 1/8. Tap one to see how you do on it.',
+  a: 'Adding: each circle is a sum, so 13 in the 8 row is 8 + 5. Taking away: each circle is the number you start from, ' +
+     'so 13 in the −5 row is 13 − 5. Tap one to see how you do on it.'
 };
 function renderProgress(){
   var keys = rangeKeys(), n = 0, c = 0;
@@ -1394,6 +1696,27 @@ function renderProgress(){
     $('#omr-' + l).innerHTML = sh;
     $('#legend-' + l).innerHTML = legendHTML(levelCounts(powKeys(l)));
   });
+
+  /* add & subtract: an addition square (8 + 5 and 5 + 8 are one fact), rows of − 1 to − 9, then the longer sums */
+  var ah = '<span></span>', sh2 = '';
+  for (b = 1; b <= 9; b++) ah += '<span class="omr-col">+' + b + '</span>';
+  for (a = 1; a <= 9; a++) {
+    ah += '<span class="omr-row">' + a + '</span>';
+    for (b = 1; b <= 9; b++) ah += asCell('a' + Math.max(a, b) + '+' + Math.min(a, b), a + b, a + ' + ' + b + ' = ' + (a + b));
+  }
+  for (b = 1; b <= 9; b++) {
+    sh2 += '<span class="omr-row">−' + b + '</span>';
+    for (var d = 1; d <= 9; d++) sh2 += asCell('a' + (d + b) + '-' + b, d + b, (d + b) + ' − ' + b + ' = ' + d);
+  }
+  $('#omr-a-add').innerHTML = ah;
+  $('#omr-a-sub').innerHTML = sh2;
+  $('#omr-a-skills').innerHTML = AS_SKILLS.map(function(s){
+    var sk = 'a' + s, f = S.facts[sk], L = lv(sk);
+    var note = f && f.n ? f.c + ' of ' + f.n + ' right' + (f.ms ? ' · ' + (f.ms / 1000).toFixed(1) + ' s' : '') : 'Not tried';
+    return '<li class="trow"><i class="dot lv' + L + '" title="' + LEVELS[L] + '"></i><span class="teq">' + AS_SKILL[s][0] + '</span>' +
+      '<span class="tnote">' + note + '<small>aim: under ' + (AS_SKILL[s][1] / 1000) + ' s</small></span></li>';
+  }).join('');
+  $('#legend-a').innerHTML = legendHTML(levelCounts(asKeys()));
   showOmrDetails();
 
   var tr = troubleList(10);
@@ -1403,15 +1726,20 @@ function renderProgress(){
   $('#drill-trouble').hidden = !tr.length;
   $('#drill-trouble').textContent = tr.length === 1 ? 'Drill this fact' : 'Drill these ' + tr.length + ' facts';
 }
+function asCell(k, label, said){
+  var L = lv(k);
+  return '<button class="ob lv' + L + '" data-k="' + k + '" aria-pressed="' + (omrSel === k) + '" aria-label="' + said + ', ' + LEVELS[L] + '">' + label + '</button>';
+}
 function selInRange(k){
   if (!k) return false;
+  if (isAs(k)) return true;
   var P = kindOf(k);
   return P ? (isPct(k) ? pctParts(k).d : powN(k)) <= topMax(P) : parseKey(k)[0] <= S.settings.max;
 }
 function showOmrDetails(){
   var ok = selInRange(omrSel), P = ok ? kindOf(omrSel) : null;
   $('#omr-detail').innerHTML = ok && !P ? factDetail(omrSel) : OMR_HINT;
-  ['s', 'c', 'p'].forEach(function(l){
+  ['s', 'c', 'p', 'a'].forEach(function(l){
     $('#omr-' + l + '-detail').innerHTML = ok && P && omrSel.charAt(0) === l ? factDetail(omrSel) : OMR_POW_HINT[l];
   });
 }
@@ -1485,6 +1813,7 @@ $('#scr-practice').addEventListener('change', function(e){
   else if (t.name === 'cu-mode') st.cuMode = t.value;
   else if (t.name === 'pct-mode') st.pctMode = t.value;
   else if (t.id === 'pct-mult') st.pctMult = t.checked;
+  else if (t.name === 'as-mode') st.asMode = t.value;
   else return;
   S.settingsAt = Date.now(); persist(); renderAll();
 });
@@ -1494,6 +1823,12 @@ $('#scr-practice').addEventListener('click', function(e){
   if (l) {
     S.settings.len = Number(l.dataset.len); S.settingsAt = Date.now(); persist(); renderHome();
     var a = $('#len-pick [data-len="' + l.dataset.len + '"]'); if (a) a.focus();
+    return;
+  }
+  var lvb = e.target.closest('[data-level]');
+  if (lvb) {
+    S.settings.asLevel = lvb.dataset.level; S.settingsAt = Date.now(); persist(); renderAll();
+    var lb = $('#as-level [data-level="' + lvb.dataset.level + '"]'); if (lb) lb.focus();
     return;
   }
   var u = e.target.closest('[data-upto]'); if (!u) return;
@@ -1512,15 +1847,21 @@ $('#learn-hide').addEventListener('click', function(){ learnHidden = !learnHidde
 $('#pct-view').addEventListener('change', function(e){
   S.settings.pctView = e.target.value; S.settingsAt = Date.now(); persist(); renderLearn();
 });
+$('#as-view').addEventListener('change', function(e){
+  S.settings.asView = e.target.value; S.settingsAt = Date.now(); persist(); renderLearn();
+});
 $('#learn-list').addEventListener('click', function(e){
   var fam = e.target.closest('.fam-drill');
   if (fam) { openDrillSheet('fam', [Number(fam.dataset.fam)]); return; }
+  var asd = e.target.closest('.as-drill');
+  if (asd) { openAsSheet(asd.dataset.level, asd.dataset.mode); return; }
   var b = e.target.closest('.la-hidden'); if (!b) return;
   revealed[b.dataset.b] = true; renderLearn();
 });
 $('#learn-drill').addEventListener('click', function(){
   var n = Math.min(S.settings.learn, S.settings.max), L = learnLetter(n);
   if (L === 'p') { var pv = S.settings.pctView; openDrillSheet(pv === 'order' ? 'row' : pv === 'five' ? 'five' : 'fam'); return; }
+  if (L === 'a') { openAsSheet(); return; }
   if (L) { openPowSheet(L); return; }
   openTableSheet(n);
 });
@@ -1558,6 +1899,15 @@ function powCards(){
           ['root', P.rootSign + v + ' → ' + n, capital(P.noun) + ' root'],
           ['power', n + P.sup + ' → ' + v, capital(P.noun)]];
 }
+/* add & subtract: the cards follow the level picked above them */
+function asCards(){
+  var V = AS_LEVEL[drillUpto];
+  if (drillUpto === 'ch') return [['mix', 'Both', 'Adding only and with taking away, random order'],
+    ['add', '47 + 38 + 26', 'Adding only'], ['sub', '74 + 38 − 19', 'With taking away']];
+  return [['mix', 'Both', 'Adding and subtracting, random order'],
+          ['add', V.add[0] + ' → ' + V.add[1], 'Add'],
+          ['sub', V.sub[0] + ' → ' + V.sub[1], 'Subtract']];
+}
 var FIVE_STEPS = [];
 for (var fs = 5; fs < 100; fs += 5) FIVE_STEPS.push(fs);   /* 100% = 1 has nothing to drill */
 var FIVE_FORMATS = [
@@ -1583,13 +1933,14 @@ function drillRows(){
 function mixedRows(rows){ return rows.filter(function(d){ return !pctExact(1, d); }); }
 /* the chosen format, or All mixed while the chosen rows have no mixed fractions */
 function drillFmt(){
-  if (drillKind === 'five' || drillKind === 'pow' || drillKind === 'tbl') return drillWant;
+  if (drillKind === 'five' || drillKind === 'pow' || drillKind === 'tbl' || drillKind === 'as') return drillWant;
   var rows = drillRows(); return needsMixed(drillWant) && rows.length && !mixedRows(rows).length ? 'mix' : drillWant;
 }
 /* a percentage drill in full asks every row three times */
 function fullLen(n){ return n ? Math.max(n * 3, Math.min(8, n * 4)) : 0; }
 function drillPlan(fmt){
   if (drillKind === 'tbl') return { keys: tableKeys([drillTable]), len: drillLen, full: 0 };
+  if (drillKind === 'as') return { keys: asLevelKeys(drillUpto, fmt), len: drillLen, full: 0 };
   if (drillKind === 'pow') return { keys: powKeys(drillPow).filter(function(k){ return powN(k) <= drillUpto; }), len: drillLen, full: 0 };
   var keys = drillKind === 'five' ? drillSel.map(fiveKey)
     : (needsMixed(fmt) ? mixedRows(drillRows()) : drillRows()).map(function(d){ return 'p' + d; });
@@ -1599,8 +1950,8 @@ function drillPlan(fmt){
 /* the format cards show a real row from the selection, so they change when the selection does */
 function renderDrillModes(){
   var cards;
-  if (drillKind === 'pow' || drillKind === 'tbl') {
-    cards = (drillKind === 'pow' ? powCards() : tblCards()).map(function(c){ return [c[0], c[1], c[2], false]; });
+  if (drillKind === 'pow' || drillKind === 'tbl' || drillKind === 'as') {
+    cards = (drillKind === 'pow' ? powCards() : drillKind === 'as' ? asCards() : tblCards()).map(function(c){ return [c[0], c[1], c[2], false]; });
   } else if (drillKind === 'five') {
     var pick5 = drillSel.filter(function(pc){ return pctParts(fiveKey(pc)).k2 > 1; })[0] || drillSel[0] || 35;
     var pt = pctParts(fiveKey(pick5)), fr5 = pt.k2 + '/' + pt.d, s5 = { d2f: pick5 + '% → ' + fr5, f2d: fr5 + ' → ' + pick5 + '%' };
@@ -1624,6 +1975,7 @@ function syncDrill(){
   var n = drillSel.length, fmt = drillFmt(), plan = drillPlan(fmt), title, sub;
   $$('#drill-fams button').forEach(function(b){ b.setAttribute('aria-pressed', String(drillSel.indexOf(Number(b.dataset.id)) >= 0)); });
   $$('#drill-modes button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.fmt === fmt)); });
+  $$('#drill-upto button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.upto === String(drillUpto))); });
   if (drillKind === 'fam') {
     title = n === PCT_FAMILIES.length ? 'Drill the whole table' : n === 1 ? 'Drill ' + PCT_FAMILIES[drillSel[0]].name
       : n ? 'Drill ' + n + ' families' : 'Drill';
@@ -1636,9 +1988,11 @@ function syncDrill(){
     sub = drillTable + ' × 1 to ' + drillTable + ' × 10.';
   } else if (drillKind === 'pow') {
     var P = POW[drillPow];
-    $$('#drill-upto button').forEach(function(b){ b.setAttribute('aria-pressed', String(Number(b.dataset.upto) === drillUpto)); });
     title = 'Drill ' + P.label + ' 1–' + drillUpto;
     sub = 'From 1' + P.sup + ' = 1 to ' + drillUpto + P.sup + ' = ' + Math.pow(drillUpto, P.deg) + '.';
+  } else if (drillKind === 'as') {
+    title = 'Drill ' + AS_LEVEL[drillUpto].title;
+    sub = AS_LEVEL[drillUpto].about;
   } else {
     title = 'Drill all 5% steps';
     sub = 'All ' + n + ' steps, 5% to 95%. Every 5% is 1/20.';
@@ -1652,7 +2006,7 @@ function syncDrill(){
 /* How many questions: 10–50 for squares, cubes and tables (the same choice as on Practice).
    Percentage drills also offer "All", which asks every row three times; a drill of 20 or fewer shows no choice. */
 function renderLenChips(plan){
-  var pct = drillKind !== 'pow' && drillKind !== 'tbl';
+  var pct = drillKind !== 'pow' && drillKind !== 'tbl' && drillKind !== 'as';
   var opts = pct ? LEN_STEPS.filter(function(x){ return x < plan.full; }).concat(['all']) : LEN_STEPS;
   var cur = pct && (drillLen === 'all' || drillLen >= plan.full) ? 'all' : drillLen;
   $('#drill-len-block').hidden = pct && plan.full <= 20;
@@ -1692,6 +2046,20 @@ function openTableSheet(n){
   renderDrillModes();
   showDrillSheet();
 }
+/* Learn → Drill add & subtract, or a method's own Drill link */
+function openAsSheet(level, mode){
+  drillKind = 'as'; drillSel = [];
+  drillUpto = level || S.settings.asLevel; drillWant = mode || S.settings.asMode; drillLen = S.settings.len;
+  $('#drill-pick').hidden = true;
+  $('#drill-upto-block').hidden = false;
+  $('#drill-upto-h').textContent = 'Level';
+  $('#drill-upto').className = 'upto c5';
+  $('#drill-upto').innerHTML = AS_LEVELS.map(function(v){
+    return '<button type="button" data-upto="' + v.id + '" aria-pressed="false">' + v.name + '</button>';
+  }).join('');
+  renderDrillModes();
+  showDrillSheet();
+}
 function showDrillSheet(){
   var sheet = $('#drill-sheet');
   if (typeof sheet.showModal === 'function') sheet.showModal(); else sheet.setAttribute('open', '');
@@ -1703,7 +2071,7 @@ $('#drill-len').addEventListener('click', function(e){
 });
 $('#drill-upto').addEventListener('click', function(e){
   var b = e.target.closest('[data-upto]'); if (!b) return;
-  drillUpto = Number(b.dataset.upto); renderDrillModes();
+  drillUpto = drillKind === 'as' ? b.dataset.upto : Number(b.dataset.upto); renderDrillModes();
 });
 function closeDrillSheet(){ var sh = $('#drill-sheet'); if (sh.close) sh.close(); else sh.removeAttribute('open'); }
 $('#drill-fams').addEventListener('click', function(e){
@@ -1721,9 +2089,10 @@ $('#drill-modes').addEventListener('click', function(e){
 });
 $('#drill-go').addEventListener('click', function(){
   var fmt = drillFmt(), plan = drillPlan(fmt); if (!plan.len) return;
-  if (drillKind === 'pow' || drillKind === 'tbl') {
+  if (drillKind === 'pow' || drillKind === 'tbl' || drillKind === 'as') {
     /* the same choices as on Practice, so both places stay in step */
     if (drillKind === 'pow') { var P = POW[drillPow]; S.settings[P.uptoKey] = drillUpto; S.settings[P.modeKey] = fmt; }
+    else if (drillKind === 'as') { S.settings.asLevel = drillUpto; S.settings.asMode = fmt; }
     else S.settings.tbMode = fmt;
     S.settings.len = drillLen;
     S.settingsAt = Date.now(); persist(); renderAll();
@@ -1743,10 +2112,10 @@ $('#drill-sheet').addEventListener('click', function(e){ if (e.target === $('#dr
 function onOmrClick(e){
   var b = e.target.closest('.ob'); if (!b) return;
   omrSel = omrSel === b.dataset.k ? null : b.dataset.k;
-  $$('#omr .ob, #omr-s .ob, #omr-c .ob, #omr-p .ob').forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset.k === omrSel)); });
+  $$('#omr .ob, #omr-s .ob, #omr-c .ob, #omr-p .ob, #omr-a-add .ob, #omr-a-sub .ob').forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset.k === omrSel)); });
   showOmrDetails();
 }
-['#omr', '#omr-s', '#omr-c', '#omr-p'].forEach(function(id){ $(id).addEventListener('click', onOmrClick); });
+['#omr', '#omr-s', '#omr-c', '#omr-p', '#omr-a-add', '#omr-a-sub'].forEach(function(id){ $(id).addEventListener('click', onOmrClick); });
 $('#drill-trouble').addEventListener('click', function(){
   var ks = troubleList(10).map(function(t){ return t.k; });
   if (ks.length) startSession('smart', ks, { len: Math.min(30, Math.max(8, ks.length * 3)) });
@@ -1810,8 +2179,9 @@ function sprintTick(){
 
 function pickKey(){
   var upcoming = sess.idx + 1, i;
+  sess.again = null;
   for (i = 0; i < sess.retry.length; i++) {
-    if (sess.retry[i].due <= upcoming && sess.retry[i].k !== sess.lastK) return sess.retry.splice(i, 1)[0].k;
+    if (sess.retry[i].due <= upcoming && sess.retry[i].k !== sess.lastK) { var r = sess.retry.splice(i, 1)[0]; sess.again = r.q; return r.k; }
   }
   var pool = sess.pool.filter(function(k){ return sess.recent.indexOf(k) < 0; });
   if (!pool.length) pool = sess.pool.filter(function(k){ return k !== sess.lastK; });
@@ -1823,7 +2193,7 @@ function pickKey(){
 }
 function pick(list){ return list[Math.floor(Math.random() * list.length)]; }
 function makeQ(k){
-  var q = isPct(k) ? makePctQ(k) : makeCoreQ(k);
+  var q = isAs(k) ? makeAsQ(k) : isPct(k) ? makePctQ(k) : makeCoreQ(k);
   if (!q.accept) q.accept = [String(q.ans)];   /* every answer string that counts as right */
   return q;
 }
@@ -1946,6 +2316,7 @@ function pctRowHTML1(q){
 function pctFormHTML(q){ return '<span class="pc">' + (q.style === 'mix' ? mixHTML(q.k2, q.d) : pctDec(q.k2, q.d)) + '%</span>'; }
 function pctFormText(q){ return (q.style === 'mix' ? mixText(q.k2, q.d) : pctDec(q.k2, q.d)) + '%'; }
 function answerText(q){
+  if (q.nums) return asText(q) + ' = ' + q.ans;
   if (q.type === 'root') return powOf(q.k).rootSign + q.p + ' = ' + q.n;
   if (q.type === 'f2p') return q.k2 + '/' + q.d + ' = ' + q.ans + '%';
   if (q.type === 'f2m') return q.k2 + '/' + q.d + ' = ' + q.ans + '%';
@@ -1982,6 +2353,16 @@ function makeOptions(q){
     if (u !== 0 && u !== 5 && twin !== r) add(twin);
     shuffle([r + 1, r - 1]).forEach(add);
     [r + 2, r - 2, r + 10, r - 10].forEach(add);
+  } else if (q.nums) {
+    /* 47 + 38: 75 forgets the carry, 95 carries twice and 58 swaps the digits. Facts get near misses only. */
+    var A = q.ans, sa = String(A), n = sa.length;
+    if (!asFact(q.k)) {
+      var trap = [A - 10, A + 10]; if (A >= 200) trap.push(A - 100, A + 100);
+      shuffle(trap).slice(0, 2).forEach(add);
+      if (n >= 2 && sa[n - 1] !== sa[n - 2] && (n > 2 || sa[1] !== '0')) add(Number(sa.slice(0, n - 2) + sa[n - 1] + sa[n - 2]));
+    }
+    shuffle([A + 1, A - 1, A + 2, A - 2]).forEach(add);
+    [A + 3, A - 3].forEach(add);
   } else {
     shuffle([q.ans + 1, q.ans - 1, q.ans + 2, q.ans - 2]).forEach(add);
     [q.ans + 3, q.ans + 4].forEach(add);
@@ -2029,11 +2410,12 @@ function next(){
   if (sess.mode === 'sprint' && performance.now() >= sess.ends) return finish();
   if (sess.mode !== 'sprint' && sess.idx >= sess.len) return finish();
   var k = pickKey();
-  sess.q = makeQ(k);
+  sess.q = sess.again && sess.again.k === k ? sess.again : makeQ(k);
   sess.idx++;
   sess.lastK = k;
   sess.recent.push(k);
-  var keep = Math.min(3, Math.max(0, sess.pool.length - 1));
+  /* a longer sum is one key with new numbers each time, so it may come twice in a row */
+  var keep = sess.pool.every(isAsSkill) ? 0 : Math.min(3, Math.max(0, sess.pool.length - 1));
   while (sess.recent.length > keep) sess.recent.shift();
   sess.input = '';
   sess.phase = sess.mode === 'mcq' ? 'mcq' : 'ask';
@@ -2043,7 +2425,8 @@ function next(){
 
 function renderQuestion(){
   var q = sess.q;
-  var T = q.type === 'f2p' ? [{ note: q.five ? 'As a percent' : 'As a decimal' }, { frac: [q.k2, q.d] }, '=', null, '%']
+  var T = q.toks ? q.toks
+        : q.type === 'f2p' ? [{ note: q.five ? 'As a percent' : 'As a decimal' }, { frac: [q.k2, q.d] }, '=', null, '%']
         : q.type === 'f2m' ? [{ note: 'As a mixed fraction' }, { frac: [q.k2, q.d] }, '=', null, '%']
         : q.type === 'm2d' ? [{ note: 'As a decimal' }, { pct: 1 }, '=', null, '%']
         : q.type === 'd2m' ? [{ note: 'As a mixed fraction' }, { pct: 1 }, '=', null, '%']
@@ -2228,9 +2611,9 @@ function submit(){
   }
   tone(false); buzz();
   renderBox('bad');
-  sess.mistakes.push({ k: q.k, given: givenKey(q, val), type: q.type });
+  sess.mistakes.push({ k: q.k, given: givenKey(q, val), type: q.type, q: q });
   if (sess.mode === 'smart') {
-    queueRetry(q.k, [3, 8]);
+    queueRetry(q.k, [3, 8], q);
     sess.phase = 'fix';
     sess.input = '';
     fbEl.innerHTML = fixHTML(q, val, true);
@@ -2242,9 +2625,10 @@ function submit(){
     later(next, 1000);
   }
 }
-function queueRetry(k, gaps){
+function queueRetry(k, gaps, q){
   sess.retry = sess.retry.filter(function(r){ return r.k !== k; });
-  gaps.forEach(function(g){ sess.retry.push({ k: k, due: sess.idx + g }); });
+  /* a longer sum comes back first with the same numbers, then with new ones */
+  gaps.forEach(function(g, i){ sess.retry.push({ k: k, due: sess.idx + g, q: i === 0 && isAsSkill(k) ? q : null }); });
 }
 function fixHTML(q, given, retype){
   var sub = q.type === 'div' ? '<div class="fix-sub">so ' + q.p + ' ÷ ' + q.by + ' = <b>' + q.ans + '</b></div>'
@@ -2252,8 +2636,9 @@ function fixHTML(q, given, retype){
   var showYou = given != null && given !== '' && (q.mixAns || q.fracAns || !isNaN(given));
   var you = showYou ? '<div class="fix-you">You wrote <s class="scrawl">' + given + (q.dec || q.mixAns ? '%' : '') + '</s></div>' : '';
   var todo = retype ? '<div class="fix-do">Type ' + q.accept[0] + ' to lock it in · <button class="link" id="skip-fix">Skip</button></div>' : '';
-  var tip = isPct(q.k) ? pctHint(q) : q.type === 'pow' || q.type === 'root' ? powHint(q) : hint(q.a, q.b);
-  var eq = q.type === 'f2p' ? fracHTML(q.k2, q.d) + ' = <b>' + (mixText(q.k2, q.d) === q.ans ? '' : mixHTML(q.k2, q.d) + '% = ') + q.ans + '%</b>'
+  var tip = q.nums ? asHint(q) : isPct(q.k) ? pctHint(q) : q.type === 'pow' || q.type === 'root' ? powHint(q) : hint(q.a, q.b);
+  var eq = q.nums ? opsHTML(asText(q)) + ' = <b>' + q.ans + '</b>'
+         : q.type === 'f2p' ? fracHTML(q.k2, q.d) + ' = <b>' + (mixText(q.k2, q.d) === q.ans ? '' : mixHTML(q.k2, q.d) + '% = ') + q.ans + '%</b>'
          : q.type === 'f2m' ? fracHTML(q.k2, q.d) + ' = <b>' + mixHTML(q.k2, q.d) + '%</b>' + (pctExact(q.k2, q.d) ? '' : ' = ' + pctDec(q.k2, q.d) + '%')
          : q.type === 'd2m' ? pctDec(q.k2, q.d) + '% = <b>' + mixHTML(q.k2, q.d) + '%</b>'
          : q.type === 'm2d' ? mixHTML(q.k2, q.d) + '% = <b>' + q.ans + '%</b>'
@@ -2261,7 +2646,7 @@ function fixHTML(q, given, retype){
          : q.type === 'of' ? pctFormHTML(q) + ' of ' + q.N + ' = <b>' + q.ans + '</b>'
          : q.type === 'chg' ? 'x : y = <b>' + q.ans + ' : ' + q.d + '</b>'
          : eqHTML(q.k);
-  return '<div class="fix">' + you + '<div class="fix-eq">' + eq + '</div>' + sub +
+  return '<div class="fix">' + you + '<div class="fix-eq' + (q.type === 'chain' ? ' long' : '') + '">' + eq + '</div>' + sub +
     '<div class="fix-hint">' + tip + '</div>' + todo + '</div>';
 }
 
@@ -2290,8 +2675,8 @@ function choose(i){
   btns[i].classList.add('wrong');
   if (b) b.classList.add('bad');
   tone(false); buzz();
-  sess.mistakes.push({ k: q.k, given: givenKey(q, val), type: q.type });
-  queueRetry(q.k, [3]);
+  sess.mistakes.push({ k: q.k, given: givenKey(q, val), type: q.type, q: q });
+  queueRetry(q.k, [3], q);
   sess.phase = 'mcq-wait';
   fbEl.innerHTML = fixHTML(q, null, false);
   var nb = document.createElement('button');
@@ -2338,20 +2723,22 @@ function finish(){
 
   var seen = {}, rows = [];
   sess.mistakes.forEach(function(m){
-    if (!seen[m.k]) { seen[m.k] = { k: m.k, given: [], types: {} }; rows.push(seen[m.k]); }
-    if (m.given && seen[m.k].given.indexOf(m.given) < 0) seen[m.k].given.push(m.given);
-    seen[m.k].types[m.type] = true;
+    var id = isAsSkill(m.k) ? m.k + ' ' + asText(m.q) : m.k;   /* every longer sum has its own numbers, so each one gets a row */
+    if (!seen[id]) { seen[id] = { k: m.k, q: m.q, given: [], types: {} }; rows.push(seen[id]); }
+    if (m.given && seen[id].given.indexOf(m.given) < 0) seen[id].given.push(m.given);
+    seen[id].types[m.type] = true;
   });
   $('#res-list').innerHTML = rows.map(function(r){
-    var L = lv(r.k), note;
+    var L = lv(r.k), note = '', sk = isAsSkill(r.k);
     if (r.given.length) note = 'you wrote ' + r.given.map(function(g){ return givenHTML(g, r.k); }).join(' ');
-    else { var ab = parseKey(r.k); note = r.types.div ? 'asked as ' + (ab[0] * ab[1]) + ' ÷ ?' : 'asked as ' + ab[0] + ' × ' + ab[1]; }
-    return '<li class="trow"><i class="dot lv' + L + '"></i><span class="teq">' + eqHTML(r.k) + '</span><span class="tnote">' + note + '</span></li>';
+    else if (!kindOf(r.k)) { var ab = parseKey(r.k); note = r.types.div ? 'asked as ' + (ab[0] * ab[1]) + ' ÷ ?' : 'asked as ' + ab[0] + ' × ' + ab[1]; }
+    var eq = sk ? opsHTML(asText(r.q)) + ' = <b>' + r.q.ans + '</b>' : eqHTML(r.k);
+    return '<li class="trow"><i class="dot lv' + L + '"></i><span class="teq' + (sk && r.q.nums.length > 2 ? ' long' : '') + '">' + eq + '</span><span class="tnote">' + note + '</span></li>';
   }).join('');
   $('#res-list').hidden = !rows.length;
   $('#res-empty').hidden = !!rows.length;
   $('#res-drill').hidden = !rows.length;
-  sess.mistakeKeys = rows.map(function(r){ return r.k; });
+  sess.mistakeKeys = rows.map(function(r){ return r.k; }).filter(function(k, i, all){ return all.indexOf(k) === i; });
   renderAll();
   $('#res-done').focus({ preventScroll: true });
 }

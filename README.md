@@ -1,14 +1,14 @@
 # Pakka Tables
 
 An offline practice app for the arithmetic that bank exams (IBPS, SBI, RRB) lean on:
-multiplication tables, squares and square roots, cubes and cube roots, and the
-percentage–fraction table. Drill until the answer comes before the doubt:
+multiplication tables, squares and square roots, cubes and cube roots, the
+percentage–fraction table, and fast adding and subtracting. Drill until the answer comes before the doubt:
 **8 × 6 = 48, every time.**
 
 The whole app is one HTML file. It runs in any modern browser and ships to Android as a
 small WebView app (about 165 KB) that works fully offline.
 
-Current version: **1.32**
+Current version: **1.33**
 
 ---
 
@@ -35,13 +35,15 @@ Current version: **1.32**
 | **Squares** | 1² to 60² | **Squares up to** 5, 10, 15 … 60. **Ask me:** square roots, squares or both |
 | **Cubes** | 1³ to 20³ | **Cubes up to** 5, 10, 15, 20. **Ask me:** cube roots, cubes or both |
 | **Percent** | The table 1/2 to 1/25 | Six conversions between fraction, mixed fraction and decimal, or quick sums (x% of N, "x is 25% less than y") |
+| **Add/Sub** | Every fact up to 9 + 9 and 18 − 9, 2-digit and 3-digit sums, and chains of four numbers | **Level:** To 10, To 20, 2-digit, 3-digit, Chains. **Ask me:** Add, Subtract or Both |
 
 - **Questions per round:** 10, 20, 30 or 50, chosen right above the drills.
 - **Drills:**
   - **Smart practice** asks the facts you miss more often and brings every mistake back later in the round until you get it right.
   - **60-second sprint** asks as many as you can answer in a minute and keeps your best score per topic.
-  - **Look-alike quiz** is multiple choice, with near-miss options such as 46, 48 and 84, or 289, 298 and 324.
-- **Easy facts come up rarely:** the tables of 1 and 10, and × 1 or × 10 in any table.
+  - **Look-alike quiz** is multiple choice, with near-miss options such as 46, 48 and 84, 289, 298 and 324, or 85, 75 and 58.
+- **Easy facts come up rarely:** the tables of 1 and 10, × 1 or × 10 in any table, and adding or subtracting facts that stay under 10 or are only ± 1.
+- **Longer sums are new every time.** About 7 in 10 carry or borrow, some 3-digit ones start from 1000 or cross a 0 (503 − 278), and a chain's running total never drops below zero. A missed sum comes back first with the same numbers, then with new ones.
 - **After a mistake** you see the right answer, a short way to work it out (for example "Near 50: 25 − 2 = 23, then 2² = 04 → 2304"), and you retype it to lock it in.
 - **Fractions are typed the way they are written.** 4 16/21 is typed 4, 1, 6, /, 2, 1: after the whole number the cursor moves up to the fraction by itself. Fraction answers in the 5% steps drill must be in lowest terms.
 
@@ -53,14 +55,17 @@ Current version: **1.32**
   - **Families:** halves, thirds, fifths, sevenths, ninths, elevenths, and the four to learn by heart, each with its rule.
   - **In order:** 1/2 to 1/25 straight through.
   - **5% steps:** 5% = 1/20 up to 100% = 1, the values "x% of N" sums use most.
+- **Add & subtract**, in two views:
+  - **Methods:** make 10, back to 10, in parts, round and fix, count up, from 100 or 1000, and a running total for chains. Each one has worked examples and its own drill.
+  - **Facts to learn:** the 20 adding and 36 subtracting facts that cross 10, where most of the time goes.
 - **Hide answers** turns any list into a self-test: say the answer, then tap to check.
 - **Every Drill button opens a pop-up.** It shows the same choices as Practice (range, how to ask, how many questions), so a drill starts exactly as you want it.
 
 ### Progress
 
 - Every fact has a level: **Not tried, Weak, Learning, Strong, Exam-ready**.
-- **Exam-ready** means right three times in a row, typed in under 3 seconds (4 for squares, 5 for cubes and percentages).
-- Answer sheets for all 250 table facts, 60 squares, 20 cubes and 24 percentage rows. Tap any circle to see how you are doing on it.
+- **Exam-ready** means right three times in a row, typed in under 3 seconds (4 for squares, 5 for cubes and percentages, 5 to 10 for longer sums).
+- Answer sheets for all 250 table facts, 60 squares, 20 cubes, 24 percentage rows, and the 45 adding and 81 subtracting facts. Tap any circle to see how you are doing on it. The six kinds of longer sums are listed with their accuracy, usual time and target time.
 - **Trouble spots** list the facts you get wrong most, with the answers you typed, and can be drilled in one tap.
 - Today's count, a day streak and best sprint scores.
 
@@ -120,6 +125,9 @@ Every fact has a short key, and progress is stored per key.
 | `c17` | 17³ = 4913, asked as 17³ = ? or ³√4913 = ? |
 | `p8` | the 1/8 row of the percentage table: 1/8 = 12½% = 12.5% |
 | `p7/20` | a 5% step that is not a 1/n row: 35% = 7/20 |
+| `a8+5` | 8 + 5 = 13, bigger number first in the key; asked as 8 + 5 or 5 + 8 |
+| `a13-5` | 13 − 5 = 8 |
+| `a2+` | 2-digit adding. One key per kind of longer sum (`a2+`, `a2-`, `a3+`, `a3-`, `ac+`, `ac-`), with new numbers every time |
 
 ### Saved state
 
@@ -156,7 +164,9 @@ Every fact has a short key, and progress is stored per key.
   | `chg` | x is 25% less than y, so x : y = ? : 4 |
 
   Formats are dealt like cards, so every format comes up once before any repeats.
-- `pctHint()`, `sqHint()`, `rootHint()`, `cubeHint()`, `cubeRootHint()` and `hint()` write
+- `makeAsQ()` builds add and subtract questions as a row of numbers with a sign each, so a
+  fact, a 3-digit sum and a chain of four are drawn, checked and explained the same way.
+- `pctHint()`, `sqHint()`, `rootHint()`, `cubeHint()`, `cubeRootHint()`, `asHint()` and `hint()` write
   the short explanation shown after a mistake.
 
 ### Typing answers
@@ -172,7 +182,8 @@ Every fact has a short key, and progress is stored per key.
 - `renderHome()` draws the Practice tab, `renderLearn()` the Learn tab and
   `renderProgress()` the Progress tab.
 - The drill pop-up is shared by every Learn drill: `openDrillSheet()` for the percentage
-  views, `openPowSheet()` for squares and cubes, and `openTableSheet()` for a single table.
+  views, `openPowSheet()` for squares and cubes, `openTableSheet()` for a single table, and
+  `openAsSheet()` for add and subtract.
 - `startSession()`, `next()`, `submit()` and `finish()` run a round and its results screen.
 
 ---
